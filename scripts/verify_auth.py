@@ -196,7 +196,7 @@ def main():
                 ROOT / "scripts/db_config.py",
                 ROOT / "scripts/dev_db.py",
                 ROOT / "scripts/import_data.py",
-                ROOT / "docs/数据库设计.md",
+                ROOT / "docs/数据库设计.pdf",
                 ROOT / "scripts/verify_import.py",
                 ROOT / "scripts/verify_auth.py",
                 ROOT / "requirements-web.txt",

@@ -20,3 +20,8 @@ __pycache__/
 /docs/screenshots/report/
 # AI 使用日志保存在本地
 /docs/AI日志.md
+# 课程文档只发布两份 PDF，保留本地可编辑原稿
+/docs/数据库设计.md
+/docs/数据库设计*.docx
+/docs/测试用例.md
+/docs/测试用例*.docx

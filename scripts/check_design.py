@@ -1,4 +1,4 @@
-"""只读核对第 06 轮提交文件。针对本项目 DDL 格式，不是通用 SQL 解析器。"""
+"""核验发布的设计 PDF 和实测证据。本地有 Markdown 原稿时额外核对逐字段说明。"""
 import hashlib
 import json
 import re
@@ -7,6 +7,13 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# 发布版不包含 Markdown 原稿。以已核对的文件摘要识别版本，不将其当作 PDF 文本解析。
+RELEASE_HASHES = {
+    "docs/数据库设计.pdf": "c1bd7c2360f7d606fa5a3aed88bb2cbd644da4f6d0e9c971d8a86e52a4edc843",
+    "docs/ER.mmd": "42a3d6bf929182d3aad91a78c6f00b7b8f0552ca451d9f4ffe1f8cbcfc13530b",
+    "docs/第06轮实测.json": "347072f76a6db088bacf6014b2d78a9e05d5eac506d49a8b4f9dc18d74341912",
+}
 
 # 第 08 轮经本人明确批准的最小权限变更：
 # - sql/roles.sql 收紧 new_douban_app 的 users 表权限；
@@ -125,21 +132,8 @@ def inspect_tables(doc, ddl, cat, graph):
     verify(sorted(foreign)==sorted(r[:4] for r in rows(doc) if len(r)==5 and r[2]=="NO ACTION"),"FK actions")
 
 
-def main():
-    doc, graph, ddl = read("docs/数据库设计.md"),read("docs/ER.mmd"),read("schema.sql")
-    old = json.loads(read("docs/第05轮验收.json"))
-    live = json.loads(read("docs/第06轮实测.json"))
+def inspect_manuscript(doc, graph, ddl, live):
     cat = live["catalog"]
-    verify(old["catalog"]==cat and not live["changed_inputs"] and not live["case_deltas"],"prior run")
-    for f,h in live["files05_before"].items():
-        # 旧验收记录含本地日志摘要，仓库副本不需要这份日志。
-        if f == "docs/AI日志.md" and not (ROOT / f).exists():
-            continue
-        data = (ROOT / f).read_bytes()
-        verify(data,f)
-        if f not in ("docs/AI日志.md","docs/进度.md","docs/需求对照.md"):
-            expected = ROUND08_APPROVED_HASHES.get(f, h)
-            verify(hashlib.sha256(data).hexdigest()==expected,f)
     verify(graph.strip() in doc,"embedded diagram")
     inspect_tables(doc,ddl,cat,graph)
     lines = rows(doc)
@@ -156,6 +150,49 @@ def main():
                and r[2].split()[0] in tr["definition"] and tr["name"] in ddl,tr)
     verify(live["view_columns"]==[r[:3] for r in lines if r[0] in cat["views"]],"views")
     verify(all(p["policyname"] in doc for p in cat["policies"]),"policies")
+    queries = live["queries"]
+    for key,q in queries.items():
+        if key!="titles":
+            verify(q["sql"]+";" in doc,key)
+        if "plan" in q:
+            verify(q["plan"][-1].split(": ")[1] in doc,key)
+    mapping = {r[0] for r in rows(doc.split("## 8. ")[1].split("## 9. ")[0])[1:] if len(r)==3}
+    return mapping - {"comments[].source_id", "comments[].text"}
+
+
+def main():
+    for name, expected in RELEASE_HASHES.items():
+        verify(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected,
+               f"{name} 与已核对的版本不同，请重新核对设计和验收依据")
+    graph, ddl = read("docs/ER.mmd"), read("schema.sql")
+    manuscript = "docs/数据库设计.md"
+    link_sources = ["docs/第06轮核对.md"]
+    old = json.loads(read("docs/第05轮验收.json"))
+    live = json.loads(read("docs/第06轮实测.json"))
+    cat = live["catalog"]
+    verify(old["catalog"]==cat and not live["changed_inputs"] and not live["case_deltas"],"prior run")
+    for f,h in live["files05_before"].items():
+        # 旧验收记录含本地日志摘要，仓库副本不需要这份日志。
+        if f == "docs/AI日志.md" and not (ROOT / f).exists():
+            continue
+        data = (ROOT / f).read_bytes()
+        verify(data,f)
+        if f not in ("docs/AI日志.md","docs/进度.md","docs/需求对照.md"):
+            expected = ROUND08_APPROVED_HASHES.get(f, h)
+            verify(hashlib.sha256(data).hexdigest()==expected,f)
+    if (ROOT / manuscript).is_file():
+        mapping = inspect_manuscript(read(manuscript), graph, ddl, live)
+        link_sources.append(manuscript)
+        print("Local Markdown: dictionary, constraints, queries and plans OK")
+    else:
+        # PDF 第 18 页的输入字段。保留标准库独立运行，不要求安装数据库驱动。
+        mapping = {
+            "douban_id", "title", "raw_title", "original_title", "title_status",
+            "release_year", "directors", "genres", "summary", "douban_rating",
+            "rating_scale", "comments", "source_url", "source_mode", "time_basis",
+            "sha256", "captured_at",
+        }
+        print("PDF release: verified file digests; local Markdown checks not run")
     verify([row[2:] for row in live["schema_access"]] == [
         ["lab_app", True, False, True, False],
         ["lab_import", True, False, True, False],
@@ -178,12 +215,6 @@ def main():
             verify(updates == (["body","updated_at"] if (role,table)==("lab_app","reviews")
                                else []), (role,table,updates))
     verify({x[0] for x in live["dependencies"]}=={"movie_id","origin"},"generated column")
-    queries = live["queries"]
-    for key,q in queries.items():
-        if key!="titles":
-            verify(q["sql"]+";" in doc,key)
-        if "plan" in q:
-            verify(q["plan"][-1].split(": ")[1] in doc,key)
     verify(len(live["cases"])==len(old["cases"])==217 and live["rejections"]==98,"cases")
     for run in (old,live):
         cases = {x["id"]:x for x in run["cases"]}
@@ -193,9 +224,8 @@ def main():
             result = cases[f"D06-{i:02}"]["actual"][0]
             verify(sum(result[3:])==result[2]==len(cases[f"D06-{i-1:02}"]["actual"]),"distribution")
     data = json.loads(read("data/clean/movies.json"))
-    mapping = {r[0] for r in rows(doc.split("## 8. ")[1].split("## 9. ")[0])[1:] if len(r)==3}
     comments = [c for m in data for c in m["comments"]]
-    verify(all(set(m)==mapping-{"comments[].source_id","comments[].text"} for m in data),"mapping")
+    verify(all(set(m)==mapping for m in data),"mapping")
     verify(all(set(c)=={"source_id","text"} for c in comments),"comment keys")
     verify(len({m["douban_id"] for m in data})==len(data)==10 and
            len({c["source_id"] for c in comments})==len(comments)==30,"source IDs")
@@ -210,13 +240,13 @@ def main():
         root = ET.fromstring(read("docs/"+f+".svg"))
         for tag,n in (("node",nt),("relationshipLine",ne)):
             verify(sum(tag in a.get("class","").split() for a in root.iter())==n,(f,tag))
-    for f in ("docs/数据库设计.md","docs/第06轮核对.md"):
+    for f in link_sources:
         s = read(f)
         verify(not re.search(r"[A-Za-z]:[\\/](?!/)|postgres(?:ql)?://|PGPASSWORD",s),f)
         for link in re.findall(r"\]\(([^)]+)\)",s):
             p = (ROOT/"docs"/link).resolve()
             verify(p.is_relative_to(ROOT) and p.is_file(),link)
-    print("DDL, dictionary, ER, keys, indexes, views, policies, SQL, sources, links OK")
+    print("PDF, DDL and ER digests, permissions, recorded cases, sources, links OK")
 
 
 if __name__ == "__main__":

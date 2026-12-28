@@ -6,12 +6,12 @@
 
 | 材料 | 文件 |
 | --- | --- |
-| 数据库设计 | [在线阅读](docs/数据库设计.md) · [ER 图](docs/ER.svg) · [PDF](docs/数据库设计（黑白版）.pdf) · [Word](docs/数据库设计（黑白版）.docx) |
-| 测试用例 | [PDF](docs/测试用例（无页脚日期版）.pdf) · [Word](docs/测试用例（无页脚日期版）.docx)，含 40 个场景和蓝色主题实测截图 |
+| 数据库设计 | [数据库设计.pdf](docs/数据库设计.pdf)，含完整 ER 图、字段字典、约束与索引说明 |
+| 测试用例 | [测试用例.pdf](docs/测试用例.pdf)，含 40 个场景和蓝色主题实测截图 |
 | 开发记录 | [设计决策](docs/设计决策.md) · [需求对照](docs/需求对照.md) |
 | 代码与数据 | [建表脚本](schema.sql) · [授权脚本](sql/roles.sql) · [清洗数据](data/clean/movies.json) · [导入程序](scripts/import_data.py) · [采集说明](docs/采集说明.md) · [清洗说明](docs/数据清洗说明.md) |
 
-项目完成报告单独提交至水杉。下方分轮记录保留当时的测试环境和界面，当前网页使用蓝色主题。
+项目完成报告及其中的 AI 使用日志单独提交至水杉。下方分轮记录保留当时的测试环境和界面，当前网页使用蓝色主题。
 
 ### 快速演示（Windows PowerShell）
 
@@ -28,7 +28,7 @@ py -3.12 -m venv .venv
 **从[本机首页](http://127.0.0.1:8000/)开始操作。** 首次建库、导入见下文，常规服务启动见 §6.4。双账号演示用 §13 的临时数据库，不需要打开接口文档。
 
 - 老师任务书最高依据：《大作业二：豆瓣系统开发.pdf》7 页，原件不在仓库中。
-- [数据库设计](docs/数据库设计.md) · [需求对照](docs/需求对照.md) · [开发进度](docs/进度.md)
+- [数据库设计](docs/数据库设计.pdf) · [需求对照](docs/需求对照.md) · [开发进度](docs/进度.md)
 - [第 14 轮网页验收及截图](docs/第14轮验收.md) · [实测结果](docs/第14轮验收.json)
 - [第 13 轮社区互动验收](docs/第13轮验收.md) · [实测结果](docs/第13轮验收.json)
 - [第 12 轮片单验收](docs/第12轮验收.md) · [实测结果](docs/第12轮验收.json)
@@ -125,7 +125,7 @@ python -B -X utf8 scripts/dev_db.py stop
 
 第 08.1 轮起，凭据子进程单独使用系统 Windows PowerShell 5.1 的模块目录。PowerShell 7 下无需修改全局 `PSModulePath` 或重设密码。`dev_db.py start` 仅在 `pg_ctl status` 返回 3 时调用启动，返回 0 表示运行中，其他退出码中止。锁文件由 PostgreSQL 管理，不要手动删除。
 
-角色职责（详见 [数据库设计](docs/数据库设计.md) §5）：
+角色职责（详见 [数据库设计](docs/数据库设计.pdf)第 13 页）：
 
 - `new_douban_import`：可查询并追加电影、来源、导演、类型、两张目录关联表和 `reviews`；不能修改或删除来源，不能改变外评身份，不能管理用户和站内互动。
 - `new_douban_app`：第 08 轮起，`users` 只能 SELECT/INSERT，更新只限 `session_version`，不能 UPDATE 其他字段或 DELETE 用户；`movie_statuses`、`ratings`、`movie_lists`、`movie_list_items` 按其业务权限读写。可读取两类短评，但只能新增/改删本地短评，不能修改电影来源，也不能写入或改动豆瓣外部短评。RLS 策略 `import_external` 只允许导入角色追加外评。
@@ -266,7 +266,7 @@ python -B -X utf8 scripts/verify_db.py --pg-bin $bin
 python -B -X utf8 scripts/check_design.py
 ```
 
-这三组分别对应原有采集清洗测试、第 05/06 轮 PostgreSQL 数据库检查和第 06 轮文档一致性检查。第 07、08 轮结果分别见各自历史验收文件。
+这三组分别对应原有采集清洗测试、第 05/06 轮 PostgreSQL 数据库检查和设计文档检查。仓库版校验已核对的 PDF、ER 源码和实测记录的 SHA-256，并检查建表脚本、权限、样例数据和图表。若本机另有设计 Markdown 原稿，还会逐项核对字段字典、约束与查询。第 07、08 轮结果分别见各自历史验收文件。
 
 ### 6.4 第 08 轮后端服务、API 与认证
 
@@ -326,7 +326,7 @@ python -B -X utf8 scripts/verify_auth.py --pg-bin $bin --output data\interim\db0
 | [scripts/import_data.py](scripts/import_data.py) | 正式导入、幂等、冲突处理、逐字段核验入口 |
 | [scripts/verify_import.py](scripts/verify_import.py) | T01–T12 真实 PostgreSQL 验收 |
 | [scripts/verify_db.py](scripts/verify_db.py) | 第 05/06 轮 217 项数据库基线回归 |
-| [scripts/check_design.py](scripts/check_design.py) | 第 06 轮设计文档一致性检查（含第 08 轮批准权限哈希例外） |
+| [scripts/check_design.py](scripts/check_design.py) | 设计 PDF、ER 图与验收记录核对（本地有原稿时另核对字段字典） |
 | [scripts/verify_auth.py](scripts/verify_auth.py) | 第 08 轮验收：认证套件 + 第 07 轮回归，输出 JSON |
 | [sql/round08_users_permissions.sql](sql/round08_users_permissions.sql) | 对第 08 轮之前已建库执行一次的用户权限收紧 |
 | [app/](app/) | 第 08 轮 FastAPI 后端：认证、个人记录、服务层 |
