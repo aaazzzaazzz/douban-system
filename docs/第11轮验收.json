@@ -1,0 +1,2383 @@
+{
+  "round": "11",
+  "version": "0.11.0",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "rating_cases": {
+    "start": "2026-12-26T13:43:32.324049+08:00",
+    "seconds": 18.244,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "unexecuted": 0,
+    "cases": [
+      {
+        "name": "test_five_steps_and_independent_relations",
+        "seconds": 15.298,
+        "result": "PASS"
+      },
+      {
+        "name": "test_precision_ties_all_levels_and_paging",
+        "seconds": 0.673,
+        "result": "PASS"
+      },
+      {
+        "name": "test_ranking_invalid_paging[params0]",
+        "seconds": 0.264,
+        "result": "PASS"
+      },
+      {
+        "name": "test_ranking_invalid_paging[params1]",
+        "seconds": 0.297,
+        "result": "PASS"
+      },
+      {
+        "name": "test_ranking_invalid_paging[params2]",
+        "seconds": 0.308,
+        "result": "PASS"
+      },
+      {
+        "name": "test_ranking_invalid_paging[params3]",
+        "seconds": 1.356,
+        "result": "PASS"
+      }
+    ]
+  },
+  "rating_test": {
+    "started": "2026-12-26T13:43:32.365513+08:00",
+    "timeline": [],
+    "port": 58179,
+    "imported": {
+      "movies": 10,
+      "movie_sources": 10,
+      "directors": 10,
+      "movie_directors": 10,
+      "genres": 15,
+      "movie_genres": 29,
+      "reviews": 30
+    },
+    "identity": [
+      "xinteractions",
+      "lab_app",
+      58179
+    ],
+    "http": "http://127.0.0.1:54095",
+    "rating_steps": [
+      {
+        "step": "初始",
+        "raw": {},
+        "expected": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "view": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "api": {
+          "stats": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detail": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "list": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "status_record": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "review_record": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source": 9.4,
+        "distribution_sum": 0,
+        "ranking": [
+          4
+        ],
+        "related": [
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "step": "A5 B3",
+        "raw": {
+          "A": 5,
+          "B": 3
+        },
+        "expected": [
+          4,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "view": [
+          4.0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "api": {
+          "stats": [
+            4.0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "detail": [
+            4.0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "list": [
+            4.0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "status_record": [
+            4.0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "review_record": [
+            4.0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "rating_record": [
+            4.0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "board": [
+            4.0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "source": 9.4,
+        "distribution_sum": 2,
+        "ranking": [
+          10,
+          4
+        ],
+        "related": [
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "step": "A改3",
+        "raw": {
+          "A": 3,
+          "B": 3
+        },
+        "expected": [
+          3,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "view": [
+          3.0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "api": {
+          "stats": [
+            3.0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "detail": [
+            3.0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "list": [
+            3.0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "status_record": [
+            3.0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "review_record": [
+            3.0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "rating_record": [
+            3.0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "board": [
+            3.0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "source": 9.4,
+        "distribution_sum": 2,
+        "ranking": [
+          4,
+          10
+        ],
+        "related": [
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "step": "B撤分",
+        "raw": {
+          "A": 3
+        },
+        "expected": [
+          3,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "view": [
+          3.0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "api": {
+          "stats": [
+            3.0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "detail": [
+            3.0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "list": [
+            3.0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "status_record": [
+            3.0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "review_record": [
+            3.0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "rating_record": [
+            3.0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "board": [
+            3.0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "source": 9.4,
+        "distribution_sum": 1,
+        "ranking": [
+          4,
+          10
+        ],
+        "related": [
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "step": "A撤分",
+        "raw": {},
+        "expected": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "view": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "api": {
+          "stats": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "detail": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "list": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "status_record": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "review_record": [
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "source": 9.4,
+        "distribution_sum": 0,
+        "ranking": [
+          4
+        ],
+        "related": [
+          3,
+          4,
+          2
+        ]
+      }
+    ],
+    "movies": {
+      "target": 10,
+      "control": 4
+    },
+    "naive_join": {
+      "rows": 24,
+      "distinct_stars": 1,
+      "people": 2
+    },
+    "unrelated_changes": [
+      {
+        "action": "新增类型",
+        "related": [
+          4,
+          4,
+          2
+        ],
+        "scores": [
+          3.0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "action": "新增短评",
+        "related": [
+          4,
+          5,
+          2
+        ],
+        "scores": [
+          3.0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "action": "撤销一次点赞",
+        "related": [
+          4,
+          5,
+          1
+        ],
+        "scores": [
+          3.0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "action": "还原夹具",
+        "related": [
+          3,
+          4,
+          2
+        ],
+        "scores": [
+          3.0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      }
+    ],
+    "ties": [
+      {
+        "rank": 1,
+        "id": 2,
+        "scores": [
+          3.5384615384615383,
+          13,
+          0,
+          0,
+          6,
+          7,
+          0
+        ]
+      },
+      {
+        "rank": 2,
+        "id": 1,
+        "scores": [
+          3.5,
+          16,
+          0,
+          0,
+          8,
+          8,
+          0
+        ]
+      },
+      {
+        "rank": 3,
+        "id": 3,
+        "scores": [
+          3.5,
+          2,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "rank": 4,
+        "id": 4,
+        "scores": [
+          3.5,
+          2,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "rank": 5,
+        "id": 5,
+        "scores": [
+          3.0,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "temporary_cluster_removed": true
+  },
+  "stats_order": [
+    "average_rating",
+    "rating_count",
+    "star_1",
+    "star_2",
+    "star_3",
+    "star_4",
+    "star_5"
+  ],
+  "interactions": {
+    "start": "2026-12-26T13:43:39.312732+08:00",
+    "seconds": 27.381,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "unexecuted": 0,
+    "cases": [
+      {
+        "name": "test_lifecycle",
+        "seconds": 14.783,
+        "result": "PASS"
+      },
+      {
+        "name": "test_only_rating_two_members",
+        "seconds": 1.388,
+        "result": "PASS"
+      },
+      {
+        "name": "test_only_reviews_multiple",
+        "seconds": 0.938,
+        "result": "PASS"
+      },
+      {
+        "name": "test_switch_status_and_clear_keeps_others",
+        "seconds": 1.558,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[0]",
+        "seconds": 0.128,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[6]",
+        "seconds": 0.235,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[-1]",
+        "seconds": 0.128,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[2.5]",
+        "seconds": 0.141,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[3.0]",
+        "seconds": 0.123,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[3]",
+        "seconds": 0.133,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[True]",
+        "seconds": 0.128,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[None]",
+        "seconds": 0.126,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[bad8]",
+        "seconds": 0.12,
+        "result": "PASS"
+      },
+      {
+        "name": "test_strict_stars[bad9]",
+        "seconds": 0.254,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_body[]",
+        "seconds": 0.039,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_body[ \\t\\r\\n\\u3000]",
+        "seconds": 0.036,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_body[\\u200b\\ufeff]",
+        "seconds": 0.037,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_body[A\\x00B]",
+        "seconds": 0.033,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_body[None]",
+        "seconds": 0.029,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_body[44]",
+        "seconds": 0.03,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[PUT-/status-data0]",
+        "seconds": 0.256,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[DELETE-/status-None]",
+        "seconds": 0.257,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[POST-/rating-data2]",
+        "seconds": 0.31,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[PATCH-/rating-data3]",
+        "seconds": 0.314,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[DELETE-/rating-None]",
+        "seconds": 0.302,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[POST-/reviews-data5]",
+        "seconds": 0.254,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[PATCH-review-data6]",
+        "seconds": 0.255,
+        "result": "PASS"
+      },
+      {
+        "name": "test_auth_and_csrf[DELETE-review-None]",
+        "seconds": 0.307,
+        "result": "PASS"
+      },
+      {
+        "name": "test_external_cannot_change_or_create",
+        "seconds": 0.415,
+        "result": "PASS"
+      },
+      {
+        "name": "test_bad_edits_leave_existing_values_untouched",
+        "seconds": 0.753,
+        "result": "PASS"
+      },
+      {
+        "name": "test_missing_or_invalid",
+        "seconds": 0.585,
+        "result": "PASS"
+      },
+      {
+        "name": "test_concurrent_rating",
+        "seconds": 0.758,
+        "result": "PASS"
+      },
+      {
+        "name": "test_logged_out_cookie_loses_write_access",
+        "seconds": 0.618,
+        "result": "PASS"
+      },
+      {
+        "name": "test_swagger_declares_headers",
+        "seconds": 1.523,
+        "result": "PASS"
+      }
+    ]
+  },
+  "movies": {
+    "start": "2026-12-26T13:44:07.851816+08:00",
+    "seconds": 22.595,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "unexecuted": 0,
+    "cases": [
+      {
+        "name": "test_partial_title[\\u661f\\u9645-1889243]",
+        "seconds": 13.602,
+        "result": "PASS"
+      },
+      {
+        "name": "test_partial_title[ interSTELLAR -1889243]",
+        "seconds": 0.161,
+        "result": "PASS"
+      },
+      {
+        "name": "test_partial_title[\\u8096\\u7533\\u514b-1292052]",
+        "seconds": 0.128,
+        "result": "PASS"
+      },
+      {
+        "name": "test_partial_title[sull'oceano-1292001]",
+        "seconds": 0.119,
+        "result": "PASS"
+      },
+      {
+        "name": "test_genre_counts_and_pagination",
+        "seconds": 1.622,
+        "result": "PASS"
+      },
+      {
+        "name": "test_empty_and_literal_search[params0]",
+        "seconds": 0.123,
+        "result": "PASS"
+      },
+      {
+        "name": "test_empty_and_literal_search[params1]",
+        "seconds": 0.097,
+        "result": "PASS"
+      },
+      {
+        "name": "test_empty_and_literal_search[params2]",
+        "seconds": 0.116,
+        "result": "PASS"
+      },
+      {
+        "name": "test_empty_and_literal_search[params3]",
+        "seconds": 0.129,
+        "result": "PASS"
+      },
+      {
+        "name": "test_empty_and_literal_search[params4]",
+        "seconds": 0.138,
+        "result": "PASS"
+      },
+      {
+        "name": "test_empty_and_literal_search[params5]",
+        "seconds": 0.123,
+        "result": "PASS"
+      },
+      {
+        "name": "test_public_endpoints_guest_and_signed_in",
+        "seconds": 1.259,
+        "result": "PASS"
+      },
+      {
+        "name": "test_external_reviews_entire_text",
+        "seconds": 0.286,
+        "result": "PASS"
+      },
+      {
+        "name": "test_missing_movie[]",
+        "seconds": 0.113,
+        "result": "PASS"
+      },
+      {
+        "name": "test_missing_movie[/reviews]",
+        "seconds": 0.102,
+        "result": "PASS"
+      },
+      {
+        "name": "test_missing_movie[/rating-stats]",
+        "seconds": 0.12,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?page=0]",
+        "seconds": 0.102,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?page_size=101]",
+        "seconds": 0.111,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?page=-1]",
+        "seconds": 0.115,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?page=2.5]",
+        "seconds": 0.184,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?page_size=0]",
+        "seconds": 0.103,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[/1/reviews?page_size=-1]",
+        "seconds": 0.096,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[/abc]",
+        "seconds": 0.09,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[/0]",
+        "seconds": 0.11,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[/2147483648]",
+        "seconds": 0.127,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?q=%00]",
+        "seconds": 0.132,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?genre=%00]",
+        "seconds": 0.089,
+        "result": "PASS"
+      },
+      {
+        "name": "test_invalid_parameters[?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+        "seconds": 0.096,
+        "result": "PASS"
+      },
+      {
+        "name": "test_same_title_and_literal_pattern",
+        "seconds": 0.458,
+        "result": "PASS"
+      },
+      {
+        "name": "test_directors_order_and_tags",
+        "seconds": 0.091,
+        "result": "PASS"
+      },
+      {
+        "name": "test_votes_and_local_likes",
+        "seconds": 0.332,
+        "result": "PASS"
+      },
+      {
+        "name": "test_constant_round_trips",
+        "seconds": 2.063,
+        "result": "PASS"
+      }
+    ]
+  },
+  "regression": {
+    "auth_and_records": {
+      "returncode": 0,
+      "summary": {
+        "PASS": 38,
+        "FAIL": 0,
+        "SKIPPED": 0
+      },
+      "test_cases": [
+        {
+          "node": "tests.auth.test_auth::test_register_success_hashes_password_and_does_not_login",
+          "result": "PASS",
+          "seconds": 16.354
+        },
+        {
+          "node": "tests.auth.test_auth::test_duplicate_username_returns_409_without_second_row",
+          "result": "PASS",
+          "seconds": 0.554
+        },
+        {
+          "node": "tests.auth.test_auth::test_login_rejects_extra_fields",
+          "result": "PASS",
+          "seconds": 0.282
+        },
+        {
+          "node": "tests.auth.test_auth::test_registration_input_policy",
+          "result": "PASS",
+          "seconds": 0.025
+        },
+        {
+          "node": "tests.auth.test_auth::test_validation_never_echoes_password_or_accepts_user_id",
+          "result": "PASS",
+          "seconds": 0.201
+        },
+        {
+          "node": "tests.auth.test_auth::test_login_sets_signed_http_only_cookie_and_csrf",
+          "result": "PASS",
+          "seconds": 0.599
+        },
+        {
+          "node": "tests.auth.test_auth::test_passwords_are_not_in_application_logs",
+          "result": "PASS",
+          "seconds": 0.613
+        },
+        {
+          "node": "tests.auth.test_auth::test_login_failure_is_uniform_401",
+          "result": "PASS",
+          "seconds": 0.714
+        },
+        {
+          "node": "tests.auth.test_auth::test_guest_cannot_read_identity_records_or_csrf",
+          "result": "PASS",
+          "seconds": 0.017
+        },
+        {
+          "node": "tests.auth.test_auth::test_identity_query_and_header_do_not_override_cookie",
+          "result": "PASS",
+          "seconds": 1.38
+        },
+        {
+          "node": "tests.auth.test_auth::test_tampered_cookie_is_rejected",
+          "result": "PASS",
+          "seconds": 0.528
+        },
+        {
+          "node": "tests.auth.test_auth::test_stale_session_version_rejects_old_cookie",
+          "result": "PASS",
+          "seconds": 0.701
+        },
+        {
+          "node": "tests.auth.test_auth::test_logout_requires_csrf_and_old_cookie_fails_afterwards",
+          "result": "PASS",
+          "seconds": 1.371
+        },
+        {
+          "node": "tests.auth.test_auth::test_logout_invalidates_all_sessions_of_same_user",
+          "result": "PASS",
+          "seconds": 1.1
+        },
+        {
+          "node": "tests.auth.test_auth::test_session_secure_flag_can_be_enabled",
+          "result": "PASS",
+          "seconds": 0.813
+        },
+        {
+          "node": "tests.auth.test_infra::test_session_defaults_to_eight_hours",
+          "result": "PASS",
+          "seconds": 0.004
+        },
+        {
+          "node": "tests.auth.test_infra::test_settings_reject_missing_secret",
+          "result": "PASS",
+          "seconds": 0.004
+        },
+        {
+          "node": "tests.auth.test_infra::test_settings_reject_short_secret",
+          "result": "PASS",
+          "seconds": 0.003
+        },
+        {
+          "node": "tests.auth.test_infra::test_settings_require_secure_cookie_in_production",
+          "result": "PASS",
+          "seconds": 0.002
+        },
+        {
+          "node": "tests.auth.test_infra::test_settings_allow_secure_cookie_in_production",
+          "result": "PASS",
+          "seconds": 0.003
+        },
+        {
+          "node": "tests.auth.test_infra::test_app_import_fails_without_session_secret",
+          "result": "PASS",
+          "seconds": 2.596
+        },
+        {
+          "node": "tests.auth.test_infra::test_health_is_public_and_checks_real_database",
+          "result": "PASS",
+          "seconds": 0.081
+        },
+        {
+          "node": "tests.auth.test_infra::test_health_does_not_expose_database_error",
+          "result": "PASS",
+          "seconds": 0.072
+        },
+        {
+          "node": "tests.auth.test_infra::test_health_route_is_in_openapi",
+          "result": "PASS",
+          "seconds": 0.079
+        },
+        {
+          "node": "tests.auth.test_maintenance::test_dpapi_child_module_path",
+          "result": "PASS",
+          "seconds": 2.321
+        },
+        {
+          "node": "tests.auth.test_maintenance::test_start_preserves_pid[0]",
+          "result": "PASS",
+          "seconds": 0.013
+        },
+        {
+          "node": "tests.auth.test_maintenance::test_start_preserves_pid[3]",
+          "result": "PASS",
+          "seconds": 0.023
+        },
+        {
+          "node": "tests.auth.test_maintenance::test_start_preserves_pid[4]",
+          "result": "PASS",
+          "seconds": 0.028
+        },
+        {
+          "node": "tests.auth.test_maintenance::test_start_preserves_pid[1]",
+          "result": "PASS",
+          "seconds": 0.023
+        },
+        {
+          "node": "tests.auth.test_maintenance::test_readonly_transaction_is_scoped",
+          "result": "PASS",
+          "seconds": 0.082
+        },
+        {
+          "node": "tests.auth.test_maintenance::test_reconnect_and_stats_after_registration",
+          "result": "PASS",
+          "seconds": 5.208
+        },
+        {
+          "node": "tests.auth.test_records::test_a_sees_only_a_records",
+          "result": "PASS",
+          "seconds": 1.181
+        },
+        {
+          "node": "tests.auth.test_records::test_b_sees_only_b_records",
+          "result": "PASS",
+          "seconds": 0.447
+        },
+        {
+          "node": "tests.auth.test_records::test_query_or_header_user_id_cannot_switch_records",
+          "result": "PASS",
+          "seconds": 0.439
+        },
+        {
+          "node": "tests.auth.test_records::test_new_user_gets_empty_arrays",
+          "result": "PASS",
+          "seconds": 0.771
+        },
+        {
+          "node": "tests.auth.test_records::test_guest_cannot_read_personal_records",
+          "result": "PASS",
+          "seconds": 0.011
+        },
+        {
+          "node": "tests.auth.test_roles::test_app_role_has_only_required_users_privileges",
+          "result": "PASS",
+          "seconds": 0.25
+        },
+        {
+          "node": "tests.auth.test_roles::test_import_role_still_has_no_users_access",
+          "result": "PASS",
+          "seconds": 2.447
+        }
+      ],
+      "stdout_summary": "38 passed, 1 warning in 42.45s",
+      "seconds": 45.877
+    },
+    "round07_regression": {
+      "returncode": 0,
+      "summary": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "unexecuted": 0,
+        "seconds": 75.155
+      },
+      "checks": {
+        "T01": {
+          "mode": "initial",
+          "read_only": true,
+          "tables": {
+            "movies": 10,
+            "movie_sources": 10,
+            "directors": 10,
+            "movie_directors": 10,
+            "genres": 15,
+            "movie_genres": 29,
+            "reviews": 30,
+            "users": 0,
+            "movie_statuses": 0,
+            "ratings": 0,
+            "review_likes": 0,
+            "movie_lists": 0,
+            "movie_list_items": 0,
+            "follows": 0
+          },
+          "zero_rating": 10,
+          "null_average": 10,
+          "zero_likes": 30,
+          "ranking_rows": 0,
+          "external_reviews": 30,
+          "local_reviews": 0,
+          "views_and_ranking_match_base_tables": true
+        },
+        "T08": {
+          "roles": {
+            "app": {
+              "identity": [
+                "new_douban_app",
+                "new_douban_dev",
+                true,
+                false,
+                true
+              ],
+              "read_only": true,
+              "effective_rights": {
+                "users": [
+                  true,
+                  true,
+                  true,
+                  false
+                ],
+                "movie_sources": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "users_update_columns": [
+                "session_version"
+              ]
+            },
+            "import": {
+              "identity": [
+                "new_douban_import",
+                "new_douban_dev",
+                true,
+                false,
+                true
+              ],
+              "read_only": true,
+              "effective_rights": {
+                "users": [
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "movie_sources": [
+                  true,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "users_update_columns": []
+            }
+          },
+          "review_policies": {
+            "read_reviews": [
+              "SELECT",
+              [
+                "new_douban_app",
+                "new_douban_import"
+              ],
+              "true",
+              null
+            ],
+            "publish_local": [
+              "INSERT",
+              [
+                "new_douban_app"
+              ],
+              null,
+              "(origin = 'local'::text)"
+            ],
+            "edit_local": [
+              "UPDATE",
+              [
+                "new_douban_app"
+              ],
+              "(origin = 'local'::text)",
+              "(origin = 'local'::text)"
+            ],
+            "remove_local": [
+              "DELETE",
+              [
+                "new_douban_app"
+              ],
+              "(origin = 'local'::text)",
+              null
+            ],
+            "import_external": [
+              "INSERT",
+              [
+                "new_douban_import"
+              ],
+              null,
+              "(origin = 'douban'::text)"
+            ]
+          },
+          "source_sha256": "5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373"
+        },
+        "T09": {
+          "mode": "daily",
+          "connection_1": {
+            "pid": 9540,
+            "database": "new_douban_dev",
+            "user": "new_douban_app",
+            "tables": {
+              "movies": 10,
+              "movie_sources": 10,
+              "directors": 10,
+              "movie_directors": 10,
+              "genres": 15,
+              "movie_genres": 29,
+              "reviews": 30,
+              "users": 0,
+              "movie_statuses": 0,
+              "ratings": 0,
+              "review_likes": 0,
+              "movie_lists": 0,
+              "movie_list_items": 0,
+              "follows": 0
+            },
+            "read_only": true
+          },
+          "connection_2": {
+            "pid": 22840,
+            "database": "new_douban_dev",
+            "user": "new_douban_app",
+            "tables": {
+              "movies": 10,
+              "movie_sources": 10,
+              "directors": 10,
+              "movie_directors": 10,
+              "genres": 15,
+              "movie_genres": 29,
+              "reviews": 30,
+              "users": 0,
+              "movie_statuses": 0,
+              "ratings": 0,
+              "review_likes": 0,
+              "movie_lists": 0,
+              "movie_list_items": 0,
+              "follows": 0
+            },
+            "read_only": true
+          },
+          "formal_schema_baseline": {
+            "tables": 14,
+            "columns": 63,
+            "nullable": 7,
+            "primary_keys": 14,
+            "foreign_keys": 19,
+            "check_constraints": 27,
+            "indexes": 26,
+            "views": 2,
+            "triggers": 2,
+            "policies": 5,
+            "rls_tables": 1,
+            "schema": [
+              "public",
+              "new_douban_bootstrap"
+            ],
+            "public_has_acl_entries": false,
+            "schema_access": [
+              {
+                "role": "new_douban_app",
+                "usage": true,
+                "create": false
+              },
+              {
+                "role": "new_douban_import",
+                "usage": true,
+                "create": false
+              },
+              {
+                "role": "new_douban_owner",
+                "usage": true,
+                "create": true
+              }
+            ],
+            "server_version": "14.24",
+            "server_version_num": 140024,
+            "database": "new_douban_dev"
+          },
+          "data_survived_reconnect": true
+        },
+        "T11": {
+          "mode": "daily",
+          "read_only": true,
+          "tables": {
+            "movies": 10,
+            "movie_sources": 10,
+            "directors": 10,
+            "movie_directors": 10,
+            "genres": 15,
+            "movie_genres": 29,
+            "reviews": 30,
+            "users": 0,
+            "movie_statuses": 0,
+            "ratings": 0,
+            "review_likes": 0,
+            "movie_lists": 0,
+            "movie_list_items": 0,
+            "follows": 0
+          },
+          "zero_rating": 10,
+          "null_average": 10,
+          "zero_likes": 30,
+          "ranking_rows": 0,
+          "external_reviews": 30,
+          "local_reviews": 0,
+          "views_and_ranking_match_base_tables": true
+        }
+      },
+      "tests": [
+        {
+          "id": "T01",
+          "name": "首次完整导入",
+          "result": "PASS",
+          "seconds": 4.079
+        },
+        {
+          "id": "T02",
+          "name": "重复导入幂等性",
+          "result": "PASS",
+          "seconds": 0.585
+        },
+        {
+          "id": "T03",
+          "name": "非法输入校验",
+          "result": "PASS",
+          "seconds": 0.045
+        },
+        {
+          "id": "T04",
+          "name": "重复来源 ID",
+          "result": "PASS",
+          "seconds": 0.006
+        },
+        {
+          "id": "T05",
+          "name": "已有数据冲突",
+          "result": "PASS",
+          "seconds": 0.496
+        },
+        {
+          "id": "T06",
+          "name": "事务回滚",
+          "result": "PASS",
+          "seconds": 3.58
+        },
+        {
+          "id": "T07",
+          "name": "已有业务数据保护",
+          "result": "PASS",
+          "seconds": 3.52
+        },
+        {
+          "id": "T08",
+          "name": "数据库角色权限",
+          "result": "PASS",
+          "seconds": 2.804
+        },
+        {
+          "id": "T09",
+          "name": "数据持久化",
+          "result": "PASS",
+          "seconds": 2.856
+        },
+        {
+          "id": "T10",
+          "name": "并发重复导入",
+          "result": "PASS",
+          "seconds": 3.685
+        },
+        {
+          "id": "T11",
+          "name": "业务统计核对",
+          "result": "PASS",
+          "seconds": 1.03
+        },
+        {
+          "id": "T12",
+          "name": "完整回归测试",
+          "result": "PASS",
+          "seconds": 36.695
+        }
+      ],
+      "t12": {
+        "steps": {
+          "check_design": {
+            "returncode": 0,
+            "output": "directors 2 columns 0 FK OK\nfollows 3 columns 2 FK OK\ngenres 2 columns 0 FK OK\nmovie_directors 3 columns 2 FK OK\nmovie_genres 2 columns 2 FK OK\nmovie_list_items 4 columns 2 FK OK\nmovie_lists 5 columns 1 FK OK\nmovie_sources 9 columns 1 FK OK\nmovie_statuses 4 columns 2 FK OK\nmovies 6 columns 0 FK OK\nratings 5 columns 2 FK OK\nreview_likes 3 columns 2 FK OK\nreviews 9 columns 3 FK OK\nusers 6 columns 0 FK OK\ndirectors 10 10\ngenres 15 29\nDDL, dictionary, ER, keys, indexes, views, policies, SQL, sources, links OK",
+            "seconds": 0.26
+          },
+          "verify_db_217": {
+            "returncode": 0,
+            "summary": {
+              "groups": {
+                "D01": 2,
+                "D02": 38,
+                "D03": 39,
+                "D04": 22,
+                "D05": 23,
+                "D06": 27,
+                "D07": 17,
+                "D08": 29,
+                "D09": 20
+              },
+              "passed": 217,
+              "failed": 0,
+              "skipped": 0,
+              "unexecuted": 0,
+              "seconds": 23.077
+            },
+            "seconds": 23.515,
+            "temporary_cluster_removed": true
+          },
+          "previous_145_tests": {
+            "returncode": 0,
+            "passed": 145,
+            "failed": 0,
+            "skipped": 0,
+            "seconds": 12.918,
+            "summary": "145 passed in 11.51s"
+          }
+        }
+      },
+      "temporary_cluster_removed": true,
+      "seconds": 75.739
+    }
+  },
+  "regression_summary": {
+    "auth_passed": 38,
+    "auth_failed": 0,
+    "auth_skipped": 0,
+    "round07_passed": 12,
+    "round07_failed": 0,
+    "round07_skipped": 0,
+    "round07_unexecuted": 0,
+    "all_passed": true
+  },
+  "regression_seconds": 123.05,
+  "formal_database": {
+    "database": "new_douban_dev",
+    "role": "new_douban_app",
+    "server_version": "14.24",
+    "counts": {
+      "users": 0,
+      "movies": 10,
+      "movie_sources": 10,
+      "douban_reviews": 30,
+      "local_reviews": 0,
+      "ratings": 0,
+      "movie_statuses": 0,
+      "review_likes": 0,
+      "movie_lists": 0,
+      "movie_list_items": 0,
+      "follows": 0
+    }
+  },
+  "formal_http": {
+    "start": "2026-12-26T13:45:19.746710+08:00",
+    "database": {
+      "database": "new_douban_dev",
+      "user": "new_douban_app",
+      "read_only": "on",
+      "version": "14.24",
+      "users": 0
+    },
+    "verified_batch": {
+      "movies": 10,
+      "sources": 10,
+      "directors": 10,
+      "genres": 15,
+      "movie_genres": 29,
+      "reviews": 30
+    },
+    "seconds": 69.119,
+    "http": [
+      {
+        "url": "http://127.0.0.1:8000/docs",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.012357
+      },
+      {
+        "url": "http://127.0.0.1:8000/openapi.json",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.00348
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/me",
+        "expected": 401,
+        "actual": 401,
+        "seconds": 0.002828
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/genres",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.072636
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/top-rated?page_size=100",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.059535
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.981185
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?q=%E6%98%9F%E9%99%85",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.179262
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?q=Interstellar",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.08713
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?q=iNtErStElLaR",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.209944
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?q=%E8%82%96%E7%94%B3%E5%85%8B",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.287989
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?genre=%E7%A7%91%E5%B9%BB",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.374613
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?genre=%E5%89%A7%E6%83%85",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.962804
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?genre=%E7%8A%AF%E7%BD%AA",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.011047
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?q=%E6%98%9F%E9%99%85&genre=%E7%A7%91%E5%B9%BB",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.01764
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?q=%E6%98%9F%E9%99%85&genre=%E7%88%B1%E6%83%85",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.033464
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?page=1&page_size=3",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.054021
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?page=2&page_size=3",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.99774
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?page=3&page_size=3",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.267012
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?page=4&page_size=3",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.001082
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/1",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.137283
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/1/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.317719
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/1/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.109899
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/1/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.205869
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.277086
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/2/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.198323
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/2/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.21297
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/2/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.264881
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/3",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.581067
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/3/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.217842
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/3/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.238614
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/3/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.235608
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/4",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.068365
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/4/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.126038
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/4/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.958739
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/4/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.063952
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/5",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.075254
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/5/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.168259
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/5/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.163162
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/5/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.234873
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/6",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.058513
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/6/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.920425
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/6/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.936083
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/6/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.135581
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/7",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.170747
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/7/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.891251
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/7/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.919639
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/7/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.077715
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/8",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.038065
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/8/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.251532
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/8/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.1734
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/8/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.146974
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/9",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.937818
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/9/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.89267
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/9/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.967871
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/9/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.04451
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/10",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.422612
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/10/rating-stats",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 0.958456
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/10/reviews?page=1&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.210505
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/10/reviews?page=2&page_size=2",
+        "expected": 200,
+        "actual": 200,
+        "seconds": 1.253666
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/11",
+        "expected": 404,
+        "actual": 404,
+        "seconds": 1.085322
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/11/reviews",
+        "expected": 404,
+        "actual": 404,
+        "seconds": 1.08988
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies/11/rating-stats",
+        "expected": 404,
+        "actual": 404,
+        "seconds": 0.888147
+      },
+      {
+        "url": "http://127.0.0.1:8000/api/movies?page=0",
+        "expected": 422,
+        "actual": 422,
+        "seconds": 1.137049
+      }
+    ],
+    "ranking": {
+      "items": [],
+      "total": 0,
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 0
+    },
+    "comparison": [
+      {
+        "movie_id": 1,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1291546",
+        "title": "霸王别姬",
+        "original_title": null,
+        "release_year": 1993,
+        "directors": [
+          "陈凯歌"
+        ],
+        "genres": [
+          "剧情",
+          "爱情",
+          "同性"
+        ],
+        "douban_rating": 9.6,
+        "rating_scale": 10,
+        "summary_chars": 226,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 2,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1291561",
+        "title": "千与千寻 千と千尋の神隠し",
+        "original_title": null,
+        "release_year": 2001,
+        "directors": [
+          "宫崎骏"
+        ],
+        "genres": [
+          "剧情",
+          "动画",
+          "奇幻"
+        ],
+        "douban_rating": 9.4,
+        "rating_scale": 10,
+        "summary_chars": 342,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 3,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1292001",
+        "title": "海上钢琴师 La leggenda del pianista sull'oceano",
+        "original_title": null,
+        "release_year": 1998,
+        "directors": [
+          "朱塞佩·托纳多雷"
+        ],
+        "genres": [
+          "剧情",
+          "音乐"
+        ],
+        "douban_rating": 9.3,
+        "rating_scale": 10,
+        "summary_chars": 271,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 4,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1292052",
+        "title": "肖申克的救赎 The Shawshank Redemption",
+        "original_title": null,
+        "release_year": 1994,
+        "directors": [
+          "弗兰克·德拉邦特"
+        ],
+        "genres": [
+          "剧情",
+          "犯罪"
+        ],
+        "douban_rating": 9.7,
+        "rating_scale": 10,
+        "summary_chars": 402,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 5,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1292063",
+        "title": "美丽人生 La vita è bella",
+        "original_title": null,
+        "release_year": 1997,
+        "directors": [
+          "罗伯托·贝尼尼"
+        ],
+        "genres": [
+          "剧情",
+          "爱情",
+          "喜剧",
+          "战争"
+        ],
+        "douban_rating": 9.5,
+        "rating_scale": 10,
+        "summary_chars": 316,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 6,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1292223",
+        "title": "七宗罪 Se7en",
+        "original_title": null,
+        "release_year": 1995,
+        "directors": [
+          "大卫·芬奇"
+        ],
+        "genres": [
+          "剧情",
+          "犯罪",
+          "悬疑",
+          "惊悚"
+        ],
+        "douban_rating": 8.8,
+        "rating_scale": 10,
+        "summary_chars": 302,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 7,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1292720",
+        "title": "阿甘正传 Forrest Gump",
+        "original_title": null,
+        "release_year": 1994,
+        "directors": [
+          "罗伯特·泽米吉斯"
+        ],
+        "genres": [
+          "剧情",
+          "爱情"
+        ],
+        "douban_rating": 9.5,
+        "rating_scale": 10,
+        "summary_chars": 256,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 8,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1295124",
+        "title": "辛德勒的名单 Schindler's List",
+        "original_title": null,
+        "release_year": 1993,
+        "directors": [
+          "史蒂文·斯皮尔伯格"
+        ],
+        "genres": [
+          "剧情",
+          "战争",
+          "历史"
+        ],
+        "douban_rating": 9.5,
+        "rating_scale": 10,
+        "summary_chars": 329,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 9,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1295644",
+        "title": "这个杀手不太冷 Léon",
+        "original_title": null,
+        "release_year": 1994,
+        "directors": [
+          "吕克·贝松"
+        ],
+        "genres": [
+          "剧情",
+          "犯罪",
+          "动作"
+        ],
+        "douban_rating": 9.4,
+        "rating_scale": 10,
+        "summary_chars": 226,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      },
+      {
+        "movie_id": 10,
+        "average_rating": null,
+        "rating_count": 0,
+        "star_1": 0,
+        "star_2": 0,
+        "star_3": 0,
+        "star_4": 0,
+        "star_5": 0,
+        "douban_id": "1889243",
+        "title": "星际穿越 Interstellar",
+        "original_title": null,
+        "release_year": 2014,
+        "directors": [
+          "克里斯托弗·诺兰"
+        ],
+        "genres": [
+          "剧情",
+          "科幻",
+          "冒险"
+        ],
+        "douban_rating": 9.4,
+        "rating_scale": 10,
+        "summary_chars": 497,
+        "review_count": 3,
+        "external": 3,
+        "detail_reviews_and_stats_match": true
+      }
+    ]
+  },
+  "warnings": [
+    "Uvicorn websockets legacy / WebSocketServerProtocol 弃用提示",
+    "Starlette TestClient 使用 AnyIO 的旧别名"
+  ],
+  "raw_sha256": {
+    "stats.xml": "9caa0ce10f884a1f2440095d433156365bba8c35d3e5924c298bbd595d64531b",
+    "stats.json": "73607424c2214b0ccda1157f493573e5176c3dc650a1113c79f37936262b730c",
+    "final.xml": "d76006756ec672bd9c1e26dd358c5a7173759c84061abecd24e3f5ff3a053ee0",
+    "final-flow.json": "28d39435faade23c07810f90d981f2579f7d61f49408a8fc2438f687562dc2b2",
+    "movies.xml": "73d67979c132a76f896cf2bdfcef5907acb20afc3249ac597b37d234c7bbb942",
+    "regression.json": "bbf920ee6df6dd0274490ba39a279017cc06e888a09124c730a5b8e67c5fb3f0",
+    "http.json": "1c8f387f64e87ab4482516bfaf376c7db586db96515030a8a4816a8d744ba845"
+  },
+  "source_inputs": {
+    "app/__init__.py": "3f88a4fdf8ee405fc8cdb8157c440de98bf83a4d2a3eec2af5f4f34eb7bc7491",
+    "app/auth.py": "99bed5d5d605683387895a9a66de1051ce098ec73f583471f303b0c7be535d94",
+    "app/config.py": "4251c705dbf4d39a97061b75c4a656c93fd9bc379ee48bead7d3ea335252c2dd",
+    "app/db.py": "d3af8d2c54fce5fdb34f8f5e9974ebc804ab4e04b8bf19efb2e4adaba51ff18e",
+    "app/main.py": "576aa3dc1b30f85d56e68ca6ddeeb91173461a868c69e491e44305eaf73f15ae",
+    "app/routes/__init__.py": "73251698969455e3713d8f6d2e168844384ec40fe7bd26a57a447d4f99781283",
+    "app/routes/auth.py": "71882385289c501c145d4b76f662677968717d591118f44061a5c63ea8f4f4c6",
+    "app/routes/interactions.py": "2ab8ca9353f8f83cb07549b566afd306e5d3c00ee3a2cc35c824952ee0878972",
+    "app/routes/me.py": "0d7adf659e67328475a225d211f7a500813a4049acee4f5911a2083f8ed135fb",
+    "app/routes/movies.py": "4d1ecc1c3aa711f03978629d252280604706b1fda3184eb12d9ef71b541befd4",
+    "app/schemas.py": "2d346907d2d13a383e0449372729106bf2f1f72eca5bb3676d3f12b447ea3173",
+    "app/security.py": "54bd88cf25274696a7e8cd6c8a16e520c9d49769020db5644f91befb8d908aff",
+    "app/services/__init__.py": "f0878916dd64d33606afba69055c27a1906825ee187c31a95052f8574ce9bc9f",
+    "app/services/accounts.py": "6be344973a58a19e6fca5395c2ae2705859ee49b9af1dbdcb37864b1f92fe0b4",
+    "app/services/interactions.py": "31cc2d9b5857333be7ca320defd1acfcdc7bf4eb5c0747c61aa882553dac294c",
+    "app/services/movies.py": "186ab77958449f3987343db956b6f9dd22658111ea8c7a339889a8585257ea74",
+    "app/services/records.py": "f0c9d30194c3fbf04a8d2ea883b4ecbf13f069ea195c34f42be2b116aeb67995",
+    "tests/auth/conftest.py": "28012ad1d1e4bc28e28b548694cb6f4e14cdb88f39b0a99064cae857f9d5f0e4",
+    "tests/auth/test_auth.py": "08cba2c16b2c4a86813553b5fc9976682f8183bb17d82b0c53858c363fffd919",
+    "tests/auth/test_infra.py": "5f2e6a9c5b76cc6b496390ff2c6bb436ab54a4bdab84d8b2dbaa13001aee80b9",
+    "tests/auth/test_maintenance.py": "82e821f7497cae61f091264221d6921db08ec1cf9fc3f46e3df8f4e07f5631d3",
+    "tests/auth/test_records.py": "9e3a7ad6eb9344c50a1d4fc916740a5483753a2881abf1a4fc9bf4b742e6362f",
+    "tests/auth/test_roles.py": "c8758a210b0ae47dbf1e3bd6699a6c9d0c3c13bdbed6c52bbc487127dc170381",
+    "sql/roles.sql": "14915c9353b0c3b0b373e343723d010127acdbecfc52a162544fad17c08a958f",
+    "sql/round08_users_permissions.sql": "4753e1b86674097352fa826be9c45e7cc9acd6595f8e17e5c0df9b072ff12bab",
+    "scripts/db_cases.py": "c62d2e09d776f1a2291c25f6d571169a16c97acfb5d8efe9ecd8df4bf2ddb7b1",
+    "scripts/check_design.py": "c88a14d13fb86ffca9d0f97d5ace9470d2ad581304ea10d95843b8c89309f046",
+    "scripts/db_config.py": "23e0fe258f91056970003d8fbc74c6f6ce540614e9b737f0eddd6aaf441e2036",
+    "scripts/dev_db.py": "933b56372c8350d325cdfeb232a84938e04f67a9664b233a2a0f415b066aa9f8",
+    "scripts/import_data.py": "60b301e4fc9f308b453a0d519b7b09eca12adcf7c8cf42d6b7e414a6f23fa828",
+    "docs/数据库设计.md": "a333adf51ee69dad59c568ffff8dc661b297279b8f5147633aa0bd0d9bfedcb1",
+    "scripts/verify_import.py": "9119cc5d9d5c987cf831c4602554489e00561f792b01e9d54394e988bf5930c1",
+    "scripts/verify_auth.py": "19feba0a05525c3e1bdd1a81042fe31a9179121c32c0bd57e025ec4641c9da98",
+    "requirements-web.txt": "486f9bae6596c4e62c8f02d04fe70d08652ed2e6da3783ae65d2f031c1ca45f7",
+    ".env.example": "0ce8d2cef7969efc190be074a1a4272452894aa0f32188ea8017bd9c2fd2b36f",
+    "README.md": "b0a328c3506bfa3e1ef0aacfba0d2bcd204cf1159f9e344e6b6ff9f411569cc3",
+    "schema.sql": "632bb771cf1951c00099552e6d81de877272de877277324774ec80afd15e3b68",
+    "sql/ranking.sql": "03d4e5e96243496da9da98a6d9dbe6b3b96e542ee62de6466d2209240dc67fd3",
+    "scripts/demo_interactions.py": "e745a2cf2294e536fc64c4f94d42cdf3b6d0822c6d03584fb472f8532b9d9340",
+    "scripts/verify_movies.py": "37d721fd55816c3cb5ab0ace1e02be11f6f48aa1232d90750462c9cf6351bf07",
+    "data/clean/movies.json": "5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373",
+    "tests/interactions/conftest.py": "c2a1ff6fadbaf5c2eea9ae648ef8431b7ce870a5c5595045e955502e2434500f",
+    "tests/interactions/test_interactions.py": "e5531cafcb1724a8fd98df4c59757cad204b9304b0dbddf31456dcf880155e24",
+    "tests/interactions/test_ranking.py": "d88349b5c4c7ba69e826778fbd832f1810040035c6993bd3871c657fc736a639",
+    "tests/movies/conftest.py": "7d2fc8cd00186eb879842290ffb1811f9f94bed33050d2a3c37df0ec6c2545d3",
+    "tests/movies/test_movies.py": "b5212d03eede36d707d547293147bec0688a533915071954253c156d8b472112"
+  }
+}

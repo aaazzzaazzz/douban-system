@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% macro ids(mid) %}{{hidden()}}<input type="hidden" name="list_id" value="{{item.list_id}}">{% if mid %}<input type="hidden" name="movie_id" value="{{mid}}">{% endif %}{% endmacro %}
+{% block main %}
+<div class="crumb"><a href="/lists">片单</a> / {{item.name}}</div>
+<h1>{{item.name}}</h1><p><a href="/people/{{item.owner_id}}">{{item.owner_nickname}}</a>　<small>{{item.created_at|localtime}} 创建 · {{item.item_count}} 部电影</small></p>
+<p class="prose">{{item.description}}</p>
+{% if owner %}
+<form method="post" action="/actions/collect" class="panel row">{{ids(None)}}
+<select name="movie_id" aria-label="选择电影" required><option value="">选择电影</option>{% for id,name in choices %}<option value="{{id}}">{{name}}</option>{% endfor %}</select>
+<input name="recommendation" aria-label="推荐语" placeholder="推荐语（选填）"><button>添加电影</button></form>
+{% else %}<p class="muted">仅片单创建者可以修改这张片单。</p>{% endif %}
+{% for m in item['items'] %}<article class="entry"><div class="between"><a class="lead" href="/movies/{{m.movie_id}}">{{m.title}}</a><small>{{m.release_year}}</small></div>
+<p class="prose">{{m.recommendation or '尚未填写推荐语'}}</p>
+{% if owner %}<details><summary>管理条目</summary>
+<form method="post" action="/actions/recommend">{{ids(m.movie_id)}}<input name="recommendation" aria-label="修改推荐语" value="{{m.recommendation or ''}}"><button>保存推荐语</button></form>
+<form method="post" action="/actions/remove">{{ids(m.movie_id)}}<button class="danger">移除电影</button></form></details>{% endif %}
+</article>{% else %}<div class="empty">片单里还没有电影。</div>{% endfor %}
+{% if owner %}<details><summary>删除片单</summary>
+<form method="post" action="/actions/delete-list">{{ids(None)}}<p>将删除片单及其中的所有推荐语，电影仍会保留。</p><button class="danger">确认删除片单</button></form></details>{% endif %}
+{% endblock %}

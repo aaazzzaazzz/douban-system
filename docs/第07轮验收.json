@@ -1,0 +1,1711 @@
+{
+  "start": "2026-12-25T18:13:52.010968+08:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.7",
+  "driver": "2.9.11 (dt dec pq3 ext lo64)",
+  "formal_database": {
+    "name": "new_douban_dev",
+    "host": "127.0.0.1",
+    "port": 54320,
+    "postgres": "14.24"
+  },
+  "databases": [
+    {
+      "database": "ximport_a",
+      "initial_tables": 0,
+      "version": "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit",
+      "schema": "public",
+      "catalog_counts": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      },
+      "check_constraints": 27,
+      "roles_sql_warnings": 0
+    },
+    {
+      "database": "ximport_b",
+      "initial_tables": 0,
+      "version": "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit",
+      "schema": "public",
+      "catalog_counts": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      },
+      "check_constraints": 27,
+      "roles_sql_warnings": 0
+    },
+    {
+      "database": "ximport_c",
+      "initial_tables": 0,
+      "version": "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit",
+      "schema": "public",
+      "catalog_counts": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      },
+      "check_constraints": 27,
+      "roles_sql_warnings": 0
+    },
+    {
+      "database": "ximport_d",
+      "initial_tables": 0,
+      "version": "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit",
+      "schema": "public",
+      "catalog_counts": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      },
+      "check_constraints": 27,
+      "roles_sql_warnings": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "name": "首次完整导入",
+      "role": "lab_import",
+      "steps": [
+        "在一次性空库部署 schema.sql 与 sql/roles.sql 并核对 14 表结构",
+        "以 lab_import 导入正式清洗文件，同一事务内逐字段核验",
+        "以 lab_owner 独立核对 14 张表行数、内容 SQL、逐片字段和三条抽样"
+      ],
+      "input": "正式清洗文件",
+      "expected": "14 表行数与字段内容符合基线",
+      "actual": {
+        "role": "lab_import 写入；lab_owner 独立读取",
+        "baseline": {
+          "tables": 14,
+          "columns": 63,
+          "nullable": 7,
+          "pk": 14,
+          "unique": 4,
+          "fk": 19,
+          "cascade": 12,
+          "restrict": 7,
+          "indexes": 26,
+          "pk_indexes": 14,
+          "unique_indexes": 19,
+          "views": 2,
+          "triggers": 2
+        },
+        "check_constraints": 27,
+        "inserted": {
+          "movies": 10,
+          "movie_sources": 10,
+          "directors": 10,
+          "movie_directors": 10,
+          "genres": 15,
+          "movie_genres": 29,
+          "reviews": 30
+        },
+        "table_counts": {
+          "movies": 10,
+          "movie_sources": 10,
+          "directors": 10,
+          "movie_directors": 10,
+          "genres": 15,
+          "movie_genres": 29,
+          "reviews": 30,
+          "users": 0,
+          "movie_statuses": 0,
+          "ratings": 0,
+          "review_likes": 0,
+          "movie_lists": 0,
+          "movie_list_items": 0,
+          "follows": 0
+        },
+        "programmatic_verification": {
+          "movies": 10,
+          "sources": 10,
+          "directors": 10,
+          "genres": 15,
+          "movie_genres": 29,
+          "reviews": 30
+        },
+        "content_checks": {
+          "expected": {
+            "movies_without_source": 0,
+            "movies_without_director": 0,
+            "movies_without_genre": 0,
+            "sources_without_movie": 0,
+            "orphan_movie_directors": 0,
+            "orphan_movie_genres": 0,
+            "external_reviews_without_source": 0,
+            "duplicate_douban_id": 0,
+            "duplicate_external_source_id": 0,
+            "duplicate_movie_douban_id": 0,
+            "external_reviews_with_author_or_time": 0,
+            "external_reviews_wrong_generated_source": 0,
+            "movies_story_genre": 10,
+            "movies_crime_genre": 3,
+            "seven_genres": 4,
+            "review_565268377_chars": 348,
+            "offline_confirmed_sources": 10,
+            "all_title_status_unsplit": 10,
+            "douban_reviews": 30
+          },
+          "actual": {
+            "movies_without_source": 0,
+            "movies_without_director": 0,
+            "movies_without_genre": 0,
+            "sources_without_movie": 0,
+            "orphan_movie_directors": 0,
+            "orphan_movie_genres": 0,
+            "external_reviews_without_source": 0,
+            "duplicate_douban_id": 0,
+            "duplicate_external_source_id": 0,
+            "duplicate_movie_douban_id": 0,
+            "external_reviews_with_author_or_time": 0,
+            "external_reviews_wrong_generated_source": 0,
+            "movies_story_genre": 10,
+            "movies_crime_genre": 3,
+            "seven_genres": 4,
+            "review_565268377_chars": 348,
+            "offline_confirmed_sources": 10,
+            "all_title_status_unsplit": 10,
+            "douban_reviews": 30
+          }
+        },
+        "samples": [
+          {
+            "movie_id": 4,
+            "title": "肖申克的救赎 The Shawshank Redemption",
+            "raw_title": "肖申克的救赎 The Shawshank Redemption",
+            "original_title": null,
+            "release_year": 1994,
+            "summary": "一场谋杀案使银行家安迪（蒂姆·罗宾斯 Tim Robbins 饰）蒙冤入狱，谋杀妻子及其情人的指控将囚禁他终生。在肖申克监狱的首次现身就让监狱“大哥”瑞德（摩根·弗里曼 Morgan Freeman 饰）对他另眼相看。瑞德帮助他搞到一把石锤和一幅女明星海报，两人渐成患难 之交。很快，安迪在监狱里大显其才，担当监狱图书管理员，并利用自己的金融知识帮助监狱官避税，引起了典狱长的注意，被招致麾下帮助典狱长洗黑钱。偶然一次，他得知一名新入狱的小偷能够作证帮他洗脱谋杀罪。燃起一丝希望的安迪找到了典狱长，希望他能帮自己翻案。阴险伪善的狱长假装答应安迪，背后却派人杀死小偷，让他唯一能合法出狱的希望泯灭。沮丧的安迪并没有绝望，在一个电闪雷鸣的风雨夜，一场暗藏几十年的越狱计划让他自我救赎，重获自由！老朋友瑞德在他的鼓舞和帮助下，也勇敢地奔向自由。 影片获得1995年奥斯卡7项提名，以及金球奖、土星奖等多项提名。",
+            "douban_rating": "9.7",
+            "rating_scale": 10,
+            "douban_id": "1292052",
+            "source_url": "https://movie.douban.com/subject/1292052/",
+            "source_mode": "offline",
+            "captured_at": "2026-12-23 05:45:29.599582+00:00",
+            "time_basis": "confirmed_file_mtime",
+            "source_sha256": "55a769e510d3958a3a97b611af16e4120be798ac2456d8a3b8665148e7f317fb",
+            "directors": [
+              "弗兰克·德拉邦特"
+            ],
+            "genres": [
+              "剧情",
+              "犯罪"
+            ],
+            "reviews": [
+              {
+                "source_id": "233959689",
+                "body": "策划了19年的私奔……"
+              },
+              {
+                "source_id": "32514679",
+                "body": "恐惧让你沦为囚犯，希望让你重获自由。——《肖申克的救赎》"
+              },
+              {
+                "source_id": "477351",
+                "body": "当年的奥斯卡颁奖礼上，被如日中天的《阿甘正传》掩盖了它的光彩，而随着时间的推移，这部电影在越来越多的人们心中的地位已超越了《阿甘》。每当现实令我疲惫得产生无力感，翻出这张碟，就重获力量。毫无疑问，本片位列男人必看的电影前三名！回顾那一段经典台词：“有的人的羽翼是如此光辉，即使世界上最黑暗的牢狱，也无法长久地将他围困！”"
+              }
+            ]
+          },
+          {
+            "movie_id": 3,
+            "title": "海上钢琴师 La leggenda del pianista sull'oceano",
+            "raw_title": "海上钢琴师 La leggenda del pianista sull'oceano",
+            "original_title": null,
+            "release_year": 1998,
+            "summary": "本片讲述了一个钢琴天才传奇的一生。 1900年，Virginian号豪华邮轮上，一个孤儿被遗弃在头等舱，由船上的水手抚养长大，取名1900（蒂姆•罗斯 饰）。1900慢慢长大，显示出了无师自通的非凡钢琴天赋，在船上的乐队表演钢琴，每个听过他演奏的人，都被深深打动。爵士乐鼻祖杰尼听说了1900的高超技艺，专门上船和他比赛，最后自叹弗如，黯然离去。 可惜，这一切的事情都发生在海上，1900从来不愿踏上陆地，直到有一天，他爱上了一个女孩，情愫在琴键上流淌。他会不会为了爱情，踏上陆地开始新的生活，用他的琴声惊艳世界？他将怎样谱写自己非凡的人生。",
+            "douban_rating": "9.3",
+            "rating_scale": 10,
+            "douban_id": "1292001",
+            "source_url": "https://movie.douban.com/subject/1292001/",
+            "source_mode": "offline",
+            "captured_at": "2026-12-23 06:28:49.842544+00:00",
+            "time_basis": "confirmed_file_mtime",
+            "source_sha256": "81ff044fcc1b0b913cf6697ac606fb32c33cd71d4d5979231a4c5860eaeecc19",
+            "directors": [
+              "朱塞佩·托纳多雷"
+            ],
+            "genres": [
+              "剧情",
+              "音乐"
+            ],
+            "reviews": [
+              {
+                "source_id": "11033009",
+                "body": "某一天我突然明白，他不能离开的不是那艘船，而是那片养育他的精神家园"
+              },
+              {
+                "source_id": "11636999",
+                "body": "我总觉得这是一个真实的故事，因为他的懦弱，懦弱得真实。"
+              },
+              {
+                "source_id": "565268377",
+                "body": "生于汽笛哀鸣的烟雾，葬于钢铁悲歌的烈焰，弗吉尼亚号邮轮见证了一个从未被尘世记录的名字。\n第一次放弃下船，他在舷梯中央折断追梦的脚步，任咸涩海风卷走唾手可得的财富与盛名。第二次放弃下船，他拒绝命运的赦免，让灼热火焰吞噬血肉之躯。\n当世人把音乐锻造成竞技场的刀剑，琴键间翻涌的浪涛早已淹没世俗的评判标准；\n当投机者企图将他的才华锻造成金币，他宁愿折断音符也不让音乐沦为欲望的囚徒。\n在无限延伸的钢铁森林里，他选择固守有限的琴键——唯有在方寸之间，才能弹奏出真正的永恒。\n当邮轮化作废墟沉入海底，他终于拥抱了永恒的宁静。生于海，葬于海，他用八十八个琴键丈量出生命的辽阔。\n人可以离开甲板，却永远走不出心中的汪洋。在那片蔚蓝深处，有钢琴在歌唱，有月光在流淌，还有未曾拆封的情书在时光里轻轻摇晃......"
+              }
+            ]
+          },
+          {
+            "movie_id": 6,
+            "title": "七宗罪 Se7en",
+            "raw_title": "七宗罪 Se7en",
+            "original_title": null,
+            "release_year": 1995,
+            "summary": "“暴食”、“贪婪”、“懒惰”、“嫉妒”、“骄傲”、“淫欲”、“愤怒”，这是天主教教义所指的人性七宗罪。城市中发生的连坏杀人案，死者恰好都是犯有这些教义的人。凶手故弄玄虚的作案手法，令资深冷静的警员沙摩塞（摩根•弗里曼 Morgan Freeman 饰）和血气方刚的新扎警员米尔斯（布拉德•皮特 Brad Pitt 饰）都陷入了破案的谜团中。他们去图书馆研读但丁的《神曲》，企图从人间地狱的描绘中找到线索，最后从宗教文学哲学的世界中找到了凶手作案计划和手段的蛛丝马迹。凶手前来投案自首，这令众人都松了一口气，以为案件就此结束，怎料还是逃不出七宗罪的杀人逻辑，这次凶手瞄准的目标，是那个犯了“愤怒”罪的人……",
+            "douban_rating": "8.8",
+            "rating_scale": 10,
+            "douban_id": "1292223",
+            "source_url": "https://movie.douban.com/subject/1292223/",
+            "source_mode": "offline",
+            "captured_at": "2026-12-23 06:31:04.175996+00:00",
+            "time_basis": "confirmed_file_mtime",
+            "source_sha256": "b054cee2b81ad1a3cdf3cf9d4fa56da3dc4835993654431e33b6156f79434385",
+            "directors": [
+              "大卫·芬奇"
+            ],
+            "genres": [
+              "剧情",
+              "悬疑",
+              "惊悚",
+              "犯罪"
+            ],
+            "reviews": [
+              {
+                "source_id": "10696113",
+                "body": "里面的布拉德皮特帅的掉渣……"
+              },
+              {
+                "source_id": "2207220",
+                "body": "为什么拍出来十几年我才看到呢？"
+              },
+              {
+                "source_id": "231364894",
+                "body": "没觉得有多经典。一来因为没有读圣经信基督的文化背景，二来就像那篇最热门的影评说的，它展示了一些很糟糕的东西，却没有给出解答。这没有什么意义。"
+              }
+            ]
+          }
+        ],
+        "source_sha256": "5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373"
+      },
+      "result": "PASS",
+      "seconds": 2.223
+    },
+    {
+      "id": "T02",
+      "name": "重复导入幂等性",
+      "role": "lab_import",
+      "steps": [
+        "记录首次导入后的 14 表逐行摘要",
+        "连续两次重新导入同一文件",
+        "复核行数、主键、外键关联和 14 表完整行摘要注意不变"
+      ],
+      "input": "同一正式清洗文件连续两次",
+      "expected": "写入 0，主键、关联和业务内容不变",
+      "actual": {
+        "runs": [
+          {
+            "inserted": {
+              "movies": 0,
+              "movie_sources": 0,
+              "directors": 0,
+              "movie_directors": 0,
+              "genres": 0,
+              "movie_genres": 0,
+              "reviews": 0
+            },
+            "reused": {
+              "movies": 10,
+              "movie_sources": 10,
+              "directors": 10,
+              "movie_directors": 10,
+              "genres": 15,
+              "movie_genres": 29,
+              "reviews": 30
+            }
+          },
+          {
+            "inserted": {
+              "movies": 0,
+              "movie_sources": 0,
+              "directors": 0,
+              "movie_directors": 0,
+              "genres": 0,
+              "movie_genres": 0,
+              "reviews": 0
+            },
+            "reused": {
+              "movies": 10,
+              "movie_sources": 10,
+              "directors": 10,
+              "movie_directors": 10,
+              "genres": 15,
+              "movie_genres": 29,
+              "reviews": 30
+            }
+          }
+        ],
+        "before_sha": {
+          "movies": {
+            "rows": 10,
+            "sha256": "0f95d6ab58927a4145f6f23dad2d3ade26c9eb5d93a886546355e789fd2b13e5"
+          },
+          "movie_sources": {
+            "rows": 10,
+            "sha256": "1b2960fe239ad9d592dc14b5e19f76a013bb1ac6f71d6b2fb05696816aa0c6cf"
+          },
+          "directors": {
+            "rows": 10,
+            "sha256": "e116874ff58a834495952138e63675a9c317adb7eb0c967a80644182e7f59877"
+          },
+          "movie_directors": {
+            "rows": 10,
+            "sha256": "d1dd0ecb8d960ae02b42af98f90cae96b86c1d47b8a3321a2e7f5cce9b67a971"
+          },
+          "genres": {
+            "rows": 15,
+            "sha256": "9f927d1836c1679cf321460ebfabfc4b76bf5f3817db55aa7d70e884f3667920"
+          },
+          "movie_genres": {
+            "rows": 29,
+            "sha256": "35bd040a228d2f6558a333c825fa1f06c2aa280df7d92a482a8b16e823348c9e"
+          },
+          "reviews": {
+            "rows": 30,
+            "sha256": "3236ae61f39fbef9e13fd35bba9e5117b8810abc5e32a7446aa2fe093d133d62"
+          },
+          "users": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "movie_statuses": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "ratings": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "review_likes": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "movie_lists": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "movie_list_items": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "follows": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "after_sha": {
+          "movies": {
+            "rows": 10,
+            "sha256": "0f95d6ab58927a4145f6f23dad2d3ade26c9eb5d93a886546355e789fd2b13e5"
+          },
+          "movie_sources": {
+            "rows": 10,
+            "sha256": "1b2960fe239ad9d592dc14b5e19f76a013bb1ac6f71d6b2fb05696816aa0c6cf"
+          },
+          "directors": {
+            "rows": 10,
+            "sha256": "e116874ff58a834495952138e63675a9c317adb7eb0c967a80644182e7f59877"
+          },
+          "movie_directors": {
+            "rows": 10,
+            "sha256": "d1dd0ecb8d960ae02b42af98f90cae96b86c1d47b8a3321a2e7f5cce9b67a971"
+          },
+          "genres": {
+            "rows": 15,
+            "sha256": "9f927d1836c1679cf321460ebfabfc4b76bf5f3817db55aa7d70e884f3667920"
+          },
+          "movie_genres": {
+            "rows": 29,
+            "sha256": "35bd040a228d2f6558a333c825fa1f06c2aa280df7d92a482a8b16e823348c9e"
+          },
+          "reviews": {
+            "rows": 30,
+            "sha256": "3236ae61f39fbef9e13fd35bba9e5117b8810abc5e32a7446aa2fe093d133d62"
+          },
+          "users": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "movie_statuses": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "ratings": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "review_likes": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "movie_lists": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "movie_list_items": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "follows": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "table_counts": {
+          "movies": 10,
+          "movie_sources": 10,
+          "directors": 10,
+          "movie_directors": 10,
+          "genres": 15,
+          "movie_genres": 29,
+          "reviews": 30,
+          "users": 0,
+          "movie_statuses": 0,
+          "ratings": 0,
+          "review_likes": 0,
+          "movie_lists": 0,
+          "movie_list_items": 0,
+          "follows": 0
+        },
+        "primary_keys_and_rows_stable": true
+      },
+      "result": "PASS",
+      "seconds": 0.269
+    },
+    {
+      "id": "T03",
+      "name": "非法输入校验",
+      "role": "校验函数",
+      "steps": [
+        "深拷贝正式 JSON，逐项只破坏一个字段或关联",
+        "调用公开校验函数，核对拒绝原因",
+        "在临时目录复制正式文件并改一个字节，核对固定 SHA-256 校验拒绝"
+      ],
+      "input": "隔离的正式 JSON 深拷贝与临时文件",
+      "expected": "缺失、非法评分、错误归属等被拒绝",
+      "actual": {
+        "cases": [
+          {
+            "case": "缺少 summary 字段",
+            "error": "第 1 部电影顶层字段不符，缺少 ['summary']，多出 []",
+            "result": "PASS"
+          },
+          {
+            "case": "评分超过量程 10.04",
+            "error": "第 1 部电影 douban_rating=10.04 必须大于 0 且不超过 10",
+            "result": "PASS"
+          },
+          {
+            "case": "评分量表不是 10",
+            "error": "第 1 部电影 rating_scale 必须为 10",
+            "result": "PASS"
+          },
+          {
+            "case": "年份晚于运行当前年",
+            "error": "第 1 部电影 release_year=2099 不在 1888 至 2026",
+            "result": "PASS"
+          },
+          {
+            "case": "标题状态与原名为空矛盾",
+            "error": "第 1 部电影 title_status=explicit 与原标题规则冲突，应为 unsplit",
+            "result": "PASS"
+          },
+          {
+            "case": "标题为纯空白",
+            "error": "第 1 部电影 title必须是非空字符串",
+            "result": "PASS"
+          },
+          {
+            "case": "source_url 与豆瓣号不符",
+            "error": "第 1 部电影 source_url 与 douban_id 不匹配",
+            "result": "PASS"
+          },
+          {
+            "case": "非本批 offline 采集",
+            "error": "第 1 部电影 source_mode 必须为本批已确认的 offline",
+            "result": "PASS"
+          },
+          {
+            "case": "时间依据不是已确认方式",
+            "error": "第 1 部电影 time_basis 必须为 confirmed_file_mtime",
+            "result": "PASS"
+          },
+          {
+            "case": "哈希长度不足",
+            "error": "第 1 部电影 sha256 必须是 64 位十六进制",
+            "result": "PASS"
+          },
+          {
+            "case": "采集时间缺少时区",
+            "error": "第 1 部电影 captured_at必须包含时区",
+            "result": "PASS"
+          },
+          {
+            "case": "短评正文纯空白",
+            "error": "第 1 部电影 comments[1] text必须是非空字符串",
+            "result": "PASS"
+          },
+          {
+            "case": "短评来源号含前导零",
+            "error": "第 1 部电影 comments[1] source_id必须是正整数的十进制字符串（不含前导零）",
+            "result": "PASS"
+          },
+          {
+            "case": "片内类型重复",
+            "error": "第 1 部电影 genres 含重复类型名",
+            "result": "PASS"
+          },
+          {
+            "case": "错误归属：跨片复用外部短评ID",
+            "error": "外部短评 ID 138723107 在不同电影间重复",
+            "result": "PASS"
+          },
+          {
+            "case": "正式清洗文件 SHA 不符的隔离副本",
+            "error": "movies.json SHA-256 不符：实际 98345ed79c86be9468753ffe6e8c5e5741ccd97456b0998c18a1e0441ca3dcc6，预期 5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373",
+            "result": "PASS"
+          }
+        ],
+        "file_copy_removed": true
+      },
+      "result": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "id": "T04",
+      "name": "重复来源 ID",
+      "role": "校验函数",
+      "steps": [
+        "构造重复电影 douban_id、片内外评 ID、跨片外评 ID",
+        "核对校验层在写入前拒绝",
+        "保留数据库唯一索引作为最后防线"
+      ],
+      "input": "构造重复电影来源与短评 ID",
+      "expected": "在写入前被拒绝，库内仍不重复",
+      "actual": {
+        "cases": [
+          {
+            "case": "重复电影来源ID",
+            "error": "movies.json 中存在重复 douban_id",
+            "result": "PASS"
+          },
+          {
+            "case": "同一电影内重复外部短评ID",
+            "error": "第 1 部电影 内存在重复外部短评 ID",
+            "result": "PASS"
+          },
+          {
+            "case": "跨电影重复外部短评ID",
+            "error": "外部短评 ID 138723107 在不同电影间重复",
+            "result": "PASS"
+          }
+        ],
+        "duplicate_guard": "校验层拒绝，数据库唯一索引作最后防线"
+      },
+      "result": "PASS",
+      "seconds": 0.001
+    },
+    {
+      "id": "T05",
+      "name": "已有数据冲突",
+      "role": "lab_import",
+      "steps": [
+        "在已导入库中记录表快照",
+        "构造同来源 ID 但正文不同、来源哈希不同的批次",
+        "确认抛出冲突、事务回滚、原正文和表快照不变"
+      ],
+      "input": "相同来源 ID 的异文/异常来源哈希",
+      "expected": "明确报告冲突并回滚，不覆盖",
+      "actual": {
+        "conflicts": [
+          {
+            "kind": "短评正文",
+            "error": "外部短评 138723107 与数据库冲突：短评正文不一致"
+          },
+          {
+            "kind": "来源哈希",
+            "error": "电影来源 1291546 与数据库已有记录冲突：sha256: 输入='1e840ec6867ef872ecec21e24d47993bd0bbe13e5eb8309b74fa877ecbed0ea6' 数据库='66f9ea4f0d0df284292015dc1e0e1cf15b8528170cb56ac58fb77a96a782a529'"
+          }
+        ],
+        "body_not_overwritten": true,
+        "database_unchanged": true
+      },
+      "result": "PASS",
+      "seconds": 0.284
+    },
+    {
+      "id": "T06",
+      "name": "事务回滚",
+      "role": "lab_import",
+      "steps": [
+        "在独立空库安装只用于本测试的短评触发器",
+        "运行正式导入，让已在事务中写入电影、来源、导演和类型后触发失败",
+        "捕获真实 SQLSTATE，核对 14 张表全部回到 0 行"
+      ],
+      "input": "写入电影/来源/导演/类型后触发短评约束错误",
+      "expected": "全批回滚，14 表仍为 0 行",
+      "actual": {
+        "trigger_failure": {
+          "sqlstate": "P0799",
+          "constraint": "test_forced_failure",
+          "message": "forced failure after writes: movies=1"
+        },
+        "already_written_before_failure": true,
+        "all_table_counts_after_rollback": {
+          "movies": 0,
+          "movie_sources": 0,
+          "directors": 0,
+          "movie_directors": 0,
+          "genres": 0,
+          "movie_genres": 0,
+          "reviews": 0,
+          "users": 0,
+          "movie_statuses": 0,
+          "ratings": 0,
+          "review_likes": 0,
+          "movie_lists": 0,
+          "movie_list_items": 0,
+          "follows": 0
+        },
+        "temporary_test_trigger_only": true
+      },
+      "result": "PASS",
+      "seconds": 2.844
+    },
+    {
+      "id": "T07",
+      "name": "已有业务数据保护",
+      "role": "lab_app + lab_import",
+      "steps": [
+        "在独立库中建立本地电影、用户、状态、评分、本地短评、点赞、片单、明细和关注",
+        "执行正式导入并再次核验导入字段",
+        "比对导入前后全部已有业务行和点赞统计"
+      ],
+      "input": "先建用户、评分、短评、状态、点赞、片单、关注，再正式导入",
+      "expected": "原有站内数据全部保持不变",
+      "actual": {
+        "counts_before": {
+          "movies": 1,
+          "movie_sources": 0,
+          "directors": 0,
+          "movie_directors": 0,
+          "genres": 0,
+          "movie_genres": 0,
+          "reviews": 3,
+          "users": 2,
+          "movie_statuses": 2,
+          "ratings": 2,
+          "review_likes": 3,
+          "movie_lists": 2,
+          "movie_list_items": 2,
+          "follows": 2
+        },
+        "counts_after": {
+          "movies": 11,
+          "movie_sources": 10,
+          "directors": 10,
+          "movie_directors": 10,
+          "genres": 15,
+          "movie_genres": 29,
+          "reviews": 33,
+          "users": 2,
+          "movie_statuses": 2,
+          "ratings": 2,
+          "review_likes": 3,
+          "movie_lists": 2,
+          "movie_list_items": 2,
+          "follows": 2
+        },
+        "pre_existing_business_data_unchanged": true,
+        "pre_existing_snapshot": {
+          "seed_movie": {
+            "rows": 1,
+            "sha256": "aec710f69bc093cefa53d04e95e734118f0bbb178b17b07b537db79b9d3812e1"
+          },
+          "users": {
+            "rows": 2,
+            "sha256": "2ec8126784b916bd51c57c28bc53d6bdedc19c211c24532ca2fbf1b0e75c08da"
+          },
+          "movie_statuses": {
+            "rows": 2,
+            "sha256": "0a639a2201c3cd353e959e5f6e52db7f0cfe3764ecfaca47590637d4e997c013"
+          },
+          "ratings": {
+            "rows": 2,
+            "sha256": "3c05dbc237e78f5c1473f81a51093d44969d6499aa9a3eaa21918cc67f075ff9"
+          },
+          "local_reviews": {
+            "rows": 3,
+            "sha256": "6d1dddcacfd83147acb576490141ce8b86cdd1930fcce798e8bea5dc12f84752"
+          },
+          "review_likes": {
+            "rows": 3,
+            "sha256": "c88dc678b34c979f04f2f8c1b076fe86b563839455010906169428c52c390d8e"
+          },
+          "movie_lists": {
+            "rows": 2,
+            "sha256": "1a5c56f0534d83feaa4cd377d7183173acb358b42d0336be886370445293a519"
+          },
+          "movie_list_items": {
+            "rows": 2,
+            "sha256": "de9a3523357e207f213fc9327803d6d960711381ff048ac5e6e44843d3e35b68"
+          },
+          "follows": {
+            "rows": 2,
+            "sha256": "050c49c3114e4a6f717ae180ad7a9ecee592cfcfa7a911f415ad723bf1df8ac8"
+          },
+          "local_like_stats": {
+            "rows": 3,
+            "sha256": "1d8a16ee9802568ed828bcbdc699b0bb7631cb07ec2f2d3967b6812bfa92af5d"
+          }
+        },
+        "pre_existing_like_stats": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "imported": {
+          "movies": 10,
+          "movie_sources": 10,
+          "directors": 10,
+          "movie_directors": 10,
+          "genres": 15,
+          "movie_genres": 29,
+          "reviews": 30
+        }
+      },
+      "result": "PASS",
+      "seconds": 2.961
+    },
+    {
+      "id": "T08",
+      "name": "数据库角色权限",
+      "role": "lab_app / lab_import / 正式库受限角色",
+      "steps": [
+        "检查两个受限角色的模式 USAGE/CREATE 与 PUBLIC 权限",
+        "检查 14 表访问矩阵和 reviews 的 RLS",
+        "以业务角色尝试写来源和写改外评，以导入角色核对禁写来源"
+      ],
+      "input": "模式与表权限、外评 RLS、来源写保护",
+      "expected": "导入角色可写；业务角色非法写被拒绝",
+      "actual": {
+        "test_database_role_matrix": {
+          "schema_access": [
+            [
+              "lab_app",
+              false,
+              false,
+              true,
+              false
+            ],
+            [
+              "lab_import",
+              false,
+              false,
+              true,
+              false
+            ],
+            [
+              "lab_owner",
+              false,
+              false,
+              true,
+              true
+            ]
+          ],
+          "public_has_acl_entries": false,
+          "table_rights": {
+            "lab_app.movies": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "lab_app.movie_sources": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "lab_app.directors": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "lab_app.movie_directors": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "lab_app.genres": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "lab_app.movie_genres": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "lab_app.reviews": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "lab_app.users": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "lab_app.movie_statuses": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "lab_app.ratings": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "lab_app.review_likes": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "lab_app.movie_lists": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "lab_app.movie_list_items": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "lab_app.follows": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "lab_import.movies": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "lab_import.movie_sources": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "lab_import.directors": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "lab_import.movie_directors": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "lab_import.genres": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "lab_import.movie_genres": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "lab_import.reviews": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "lab_import.users": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "lab_import.movie_statuses": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "lab_import.ratings": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "lab_import.review_likes": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "lab_import.movie_lists": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "lab_import.movie_list_items": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "lab_import.follows": [
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "rls_active_for_current_role": false
+        },
+        "denied_attempts": {
+          "app_insert_source": {
+            "outcome": "error",
+            "sqlstate": "42501",
+            "message": "permission denied for table movie_sources"
+          },
+          "app_update_source": {
+            "outcome": "error",
+            "sqlstate": "42501",
+            "message": "permission denied for table movie_sources"
+          },
+          "app_insert_external_review": {
+            "outcome": "error",
+            "sqlstate": "42501",
+            "message": "new row violates row-level security policy for table \"reviews\""
+          },
+          "app_update_external_review": {
+            "outcome": "executed",
+            "rowcount": 0
+          },
+          "app_delete_external_review": {
+            "outcome": "executed",
+            "rowcount": 0
+          },
+          "import_update_source": {
+            "outcome": "error",
+            "sqlstate": "42501",
+            "message": "permission denied for table movie_sources"
+          }
+        },
+        "formal_target": {
+          "app_connection": [
+            "new_douban_app",
+            "new_douban_dev",
+            true,
+            false,
+            true
+          ],
+          "import_connection": [
+            "new_douban_import",
+            true,
+            false,
+            true,
+            false
+          ],
+          "denied_attempts": {
+            "app_insert_source": {
+              "outcome": "error",
+              "sqlstate": "42501",
+              "message": "permission denied for table movie_sources"
+            },
+            "app_update_source": {
+              "outcome": "error",
+              "sqlstate": "42501",
+              "message": "permission denied for table movie_sources"
+            },
+            "app_insert_external_review": {
+              "outcome": "error",
+              "sqlstate": "42501",
+              "message": "new row violates row-level security policy for table \"reviews\""
+            },
+            "app_update_external_review": {
+              "outcome": "executed",
+              "rowcount": 0
+            }
+          },
+          "import_update_source": {
+            "outcome": "error",
+            "sqlstate": "42501",
+            "message": "permission denied for table movie_sources"
+          },
+          "source_sha256": "5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373"
+        }
+      },
+      "result": "PASS",
+      "seconds": 1.359
+    },
+    {
+      "id": "T09",
+      "name": "数据持久化",
+      "role": "正式库 new_douban_app",
+      "steps": [
+        "通过新连接读取正式库 14 表计数并逐字段核验",
+        "关闭连接后重新建立另一条连接",
+        "比较两次结果并核对正式数据持久存在"
+      ],
+      "input": "关闭并重新建立两条独立连接",
+      "expected": "两次均能读到 10 部电影、30 条短评和原字段",
+      "actual": {
+        "connection_1": {
+          "pid": 20860,
+          "database": "new_douban_dev",
+          "user": "new_douban_app",
+          "tables": {
+            "movies": 10,
+            "movie_sources": 10,
+            "directors": 10,
+            "movie_directors": 10,
+            "genres": 15,
+            "movie_genres": 29,
+            "reviews": 30,
+            "users": 0,
+            "movie_statuses": 0,
+            "ratings": 0,
+            "review_likes": 0,
+            "movie_lists": 0,
+            "movie_list_items": 0,
+            "follows": 0
+          }
+        },
+        "connection_2": {
+          "pid": 8508,
+          "database": "new_douban_dev",
+          "user": "new_douban_app",
+          "tables": {
+            "movies": 10,
+            "movie_sources": 10,
+            "directors": 10,
+            "movie_directors": 10,
+            "genres": 15,
+            "movie_genres": 29,
+            "reviews": 30,
+            "users": 0,
+            "movie_statuses": 0,
+            "ratings": 0,
+            "review_likes": 0,
+            "movie_lists": 0,
+            "movie_list_items": 0,
+            "follows": 0
+          }
+        },
+        "formal_schema_baseline": {
+          "tables": 14,
+          "columns": 63,
+          "nullable": 7,
+          "primary_keys": 14,
+          "foreign_keys": 19,
+          "check_constraints": 27,
+          "indexes": 26,
+          "views": 2,
+          "triggers": 2,
+          "policies": 5,
+          "rls_tables": 1,
+          "schema": [
+            "public",
+            "new_douban_bootstrap"
+          ],
+          "public_has_acl_entries": false,
+          "schema_access": [
+            {
+              "role": "new_douban_app",
+              "usage": true,
+              "create": false
+            },
+            {
+              "role": "new_douban_import",
+              "usage": true,
+              "create": false
+            },
+            {
+              "role": "new_douban_owner",
+              "usage": true,
+              "create": true
+            }
+          ],
+          "server_version": "14.24",
+          "server_version_num": 140024,
+          "database": "new_douban_dev"
+        },
+        "data_survived_reconnect": true
+      },
+      "result": "PASS",
+      "seconds": 1.467
+    },
+    {
+      "id": "T10",
+      "name": "并发重复导入",
+      "role": "两个 lab_import 独立连接",
+      "steps": [
+        "在独立空库由第三连接持有事务级导入锁",
+        "两个独立导入连接开始导入并在 pg_stat_activity 中观察到真实锁等待",
+        "释放锁，两个导入都结束后核对只有 10 部、30 条且无重复"
+      ],
+      "input": "第三连接持事务级导入锁以制造真实竞争",
+      "expected": "排队后一个写入、一个复用，无重复无残缺",
+      "actual": {
+        "waiter_sessions": [
+          [
+            2716,
+            "Lock",
+            "advisory",
+            "active"
+          ],
+          [
+            11592,
+            "Lock",
+            "advisory",
+            "active"
+          ]
+        ],
+        "workers": [
+          {
+            "pid": 2716,
+            "inserted": {
+              "movies": 10,
+              "movie_sources": 10,
+              "directors": 10,
+              "movie_directors": 10,
+              "genres": 15,
+              "movie_genres": 29,
+              "reviews": 30
+            },
+            "reused": {
+              "movies": 0,
+              "movie_sources": 0,
+              "directors": 0,
+              "movie_directors": 0,
+              "genres": 0,
+              "movie_genres": 0,
+              "reviews": 0
+            },
+            "seconds": 0.184
+          },
+          {
+            "pid": 11592,
+            "inserted": {
+              "movies": 0,
+              "movie_sources": 0,
+              "directors": 0,
+              "movie_directors": 0,
+              "genres": 0,
+              "movie_genres": 0,
+              "reviews": 0
+            },
+            "reused": {
+              "movies": 10,
+              "movie_sources": 10,
+              "directors": 10,
+              "movie_directors": 10,
+              "genres": 15,
+              "movie_genres": 29,
+              "reviews": 30
+            },
+            "seconds": 0.2
+          }
+        ],
+        "all_table_counts": {
+          "movies": 10,
+          "movie_sources": 10,
+          "directors": 10,
+          "movie_directors": 10,
+          "genres": 15,
+          "movie_genres": 29,
+          "reviews": 30,
+          "users": 0,
+          "movie_statuses": 0,
+          "ratings": 0,
+          "review_likes": 0,
+          "movie_lists": 0,
+          "movie_list_items": 0,
+          "follows": 0
+        },
+        "duplicate_rows": 0
+      },
+      "result": "PASS",
+      "seconds": 2.716
+    },
+    {
+      "id": "T11",
+      "name": "初始业务统计",
+      "role": "正式库 new_douban_app",
+      "steps": [
+        "在正式库查询评分视图、点赞视图、高分榜、原表和来源评分",
+        "核对零票均分 NULL、五档均为 0、零赞、榜单为空、豆瓣分独立",
+        "核对站内用户评分与点赞原始表均为 0"
+      ],
+      "input": "首次空库导入后的评分/点赞/榜单",
+      "expected": "评分 0 人、均分 NULL、五星分布 0、点赞 0、榜单为空，豆瓣分独立",
+      "actual": {
+        "movie_rating_stats": {
+          "rows": 10,
+          "zero_rating": 10,
+          "null_average": 10,
+          "all_star_levels_zero": 10,
+          "detail": [
+            [
+              1,
+              "霸王别姬",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              "千与千寻 千と千尋の神隠し",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              "海上钢琴师 La leggenda del pianista sull'oceano",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              "肖申克的救赎 The Shawshank Redemption",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              "美丽人生 La vita è bella",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              "七宗罪 Se7en",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              7,
+              "阿甘正传 Forrest Gump",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              "辛德勒的名单 Schindler's List",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              "这个杀手不太冷 Léon",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              "星际穿越 Interstellar",
+              null,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "review_like_stats": {
+          "rows": 30,
+          "zero_likes": 30,
+          "detail": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              17,
+              0
+            ],
+            [
+              18,
+              0
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              21,
+              0
+            ],
+            [
+              22,
+              0
+            ],
+            [
+              23,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              27,
+              0
+            ],
+            [
+              28,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              30,
+              0
+            ]
+          ]
+        },
+        "high_score_ranking": [],
+        "douban_ratings_independent": [
+          [
+            "肖申克的救赎 The Shawshank Redemption",
+            "9.7",
+            10
+          ],
+          [
+            "霸王别姬",
+            "9.6",
+            10
+          ],
+          [
+            "美丽人生 La vita è bella",
+            "9.5",
+            10
+          ],
+          [
+            "阿甘正传 Forrest Gump",
+            "9.5",
+            10
+          ],
+          [
+            "辛德勒的名单 Schindler's List",
+            "9.5",
+            10
+          ],
+          [
+            "千与千寻 千と千尋の神隠し",
+            "9.4",
+            10
+          ],
+          [
+            "这个杀手不太冷 Léon",
+            "9.4",
+            10
+          ],
+          [
+            "星际穿越 Interstellar",
+            "9.4",
+            10
+          ],
+          [
+            "海上钢琴师 La leggenda del pianista sull'oceano",
+            "9.3",
+            10
+          ],
+          [
+            "七宗罪 Se7en",
+            "8.8",
+            10
+          ]
+        ],
+        "ratings": 0,
+        "review_likes": 0,
+        "users": 0,
+        "local_reviews": 0,
+        "external_reviews": 30,
+        "movies": 10
+      },
+      "result": "PASS",
+      "seconds": 0.515
+    },
+    {
+      "id": "T12",
+      "name": "完整回归测试",
+      "role": "子进程",
+      "steps": [
+        "重新执行 145 项原有采集清洗测试",
+        "重新执行 217 项 PostgreSQL 数据库检查",
+        "执行第 06 轮文档一致性核对并核对三组均 0 失败"
+      ],
+      "input": "此前 145 项、217 项数据库检查、第 06 轮文档核对",
+      "expected": "三组全部通过且无失败/跳过/未执行",
+      "actual": {
+        "steps": {
+          "check_design": {
+            "returncode": 0,
+            "output": "directors 2 columns 0 FK OK\nfollows 3 columns 2 FK OK\ngenres 2 columns 0 FK OK\nmovie_directors 3 columns 2 FK OK\nmovie_genres 2 columns 2 FK OK\nmovie_list_items 4 columns 2 FK OK\nmovie_lists 5 columns 1 FK OK\nmovie_sources 9 columns 1 FK OK\nmovie_statuses 4 columns 2 FK OK\nmovies 6 columns 0 FK OK\nratings 5 columns 2 FK OK\nreview_likes 3 columns 2 FK OK\nreviews 9 columns 3 FK OK\nusers 6 columns 0 FK OK\ndirectors 10 10\ngenres 15 29\nDDL, dictionary, ER, keys, indexes, views, policies, SQL, sources, links OK",
+            "seconds": 0.25
+          },
+          "verify_db_217": {
+            "returncode": 0,
+            "summary": {
+              "groups": {
+                "D01": 2,
+                "D02": 38,
+                "D03": 39,
+                "D04": 22,
+                "D05": 23,
+                "D06": 27,
+                "D07": 17,
+                "D08": 29,
+                "D09": 20
+              },
+              "passed": 217,
+              "failed": 0,
+              "skipped": 0,
+              "unexecuted": 0,
+              "seconds": 15.338
+            },
+            "seconds": 15.561,
+            "temporary_cluster_removed": true
+          },
+          "previous_145_tests": {
+            "returncode": 0,
+            "passed": 145,
+            "failed": 0,
+            "skipped": 0,
+            "seconds": 10.335,
+            "summary": "145 passed in 8.72s"
+          }
+        }
+      },
+      "result": "PASS",
+      "seconds": 26.148
+    }
+  ],
+  "inputs": {
+    "schema.sql": "632bb771cf1951c00099552e6d81de877272de877277324774ec80afd15e3b68",
+    "sql/roles.sql": "299cfa073ae694b26db10909ed9ba9df5ee3644bc856a9aeee2459525e00573f",
+    "data/clean/movies.json": "5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373",
+    "data/clean/quality_report.json": "427f052f876fb79acc9961286897710985564557f6dd51900b601420b20eb0d9",
+    "data/clean/rejected_records.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "scripts/import_data.py": "e6fcd6206d44f614ba26fd46bb26014cff1481038e249362227b5eb3760ea179",
+    "scripts/verify_import.py": "75d066aca606017360dff32118bebf3190a93d456dce8377d7fec407281c2585",
+    "scripts/dev_db.py": "48b45d951d4cc1a61a68ec5f12b4a7601817918001865154662b8aa26ec77ded",
+    "scripts/db_config.py": "504a5edc46240eb550319cf50b120b365809773eb70194abd9f3c30660dbd0c5",
+    "requirements-db.txt": "0efde1c80c3fd04fe50dd1f6cad6944354c8043a27fc408fde45651463a4f491",
+    ".env.example": "9c273a0bb22c9d60e9e41ea53baaff04b301896d79f0a89d4ef212918b8e7e49",
+    "README.md": "0b76ff0b4e260ca9eae45a701e1f5cb741b92ada2566168a45830d6dc86dac2a"
+  },
+  "test_cluster_port": 57378,
+  "temporary_cluster_removed": true,
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "unexecuted": 0,
+    "seconds": 52.585
+  }
+}

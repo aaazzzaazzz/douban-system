@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="titlebar"><h1>{{title}}</h1>
+{% if profile_id %}{{follow(profile_id,following)}}
+{% elif not user %}<a href="/login?next=/lists">登录后创建片单</a>{% endif %}</div>
+{% if profile_id %}<h2>公开片单</h2>
+{% elif user %}<details class="panel" id="new" {{'open' if request.query_params.get('new') or (flash and flash.error)}}><summary>创建新片单</summary>
+<form action="/actions/new-list" method="post">{{hidden()}}<label>片单名称<input name="name" required></label><label>简介<textarea name="description"></textarea></label><button>创建片单</button></form></details>{% endif %}
+{% for item in result['items'] %}<article class="entry"><div class="between"><a class="lead" href="/lists/{{item.list_id}}">{{item.name}}</a><small>{{item.item_count}} 部电影</small></div>
+<p class="prose">{{item.description}}</p>
+<a href="/people/{{item.owner_id}}">{{item.owner_nickname}}</a>　<small>创建于 {{item.created_at|localtime}} · #{{item.list_id}}</small></article>
+{% else %}<div class="empty">还没有公开片单。</div>{% endfor %}
+{{pagination(result)}}
+{% endblock %}

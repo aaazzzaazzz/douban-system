@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="titlebar"><h1>我的记录</h1><a href="/people/{{user.user_id}}">{{user.nickname}} 的公开主页 →</a></div>
+<div class="tabs"><a href="/following">我的关注</a><a href="/followers">我的粉丝</a><a href="/feed">关注动态</a></div>
+<div class="records">
+{% for key,label in [('statuses','观看标记'),('ratings','我的评分'),('reviews','我的短评'),('lists','我的片单')] %}
+<section class="panel" id="{{key}}"><h2>{{label}} <small>{{data[key]|length}}</small></h2>
+{% for item in data[key] %}<article class="entry">
+{% if key=='lists' %}<a href="/lists/{{item.list_id}}">{{item.name}} · #{{item.list_id}}</a>　{{item['items']|length}} 部
+{% else %}<a href="/movies/{{item.movie_id}}{{'#reviews' if key=='reviews'}}">{{item.title}}</a>
+{% if key=='ratings' %}<b class="star"> ★ {{item.stars}} / 5 星</b>
+{% elif key=='reviews' %}<p class="prose">{{item.body}}</p><small>有用 {{item.like_count}}</small>
+{% else %}<span> · {{statuses[item.status]}}</span>{% endif %}{% endif %}</article>
+{% else %}<p class="muted">暂无记录</p>{% endfor %}
+{% if key=='lists' %}<a href="/lists?new=1#new">创建新片单</a>{% endif %}</section>
+{% endfor %}
+</div>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="titlebar">
+<div class="heading"><h1>{{title}}</h1><span class="count">{{result.total}} 部</span></div>
+{% if not ranked %}
+<form class="search" method="get" action="/" role="search">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input type="search" name="q" maxlength="200" value="{{q}}" aria-label="片名" placeholder="搜索中文或英文片名">
+{% if genre %}<input type="hidden" name="genre" value="{{genre}}">{% endif %}<button>搜索</button></form>
+{% else %}<span class="muted">按站内平均星级排序 · 满分 5 星</span>{% endif %}
+</div>
+{% if not ranked %}
+<div class="filters"><a class="{{'selected' if not genre}}" href="/?{{urlencode({'q':q})}}">全部</a>
+{% for g in genres %}<a class="{{'selected' if genre==g.name}}" href="/?{{urlencode({'q':q,'genre':g.name})}}">{{g.name}}</a>{% endfor %}
+</div>
+{% if q or genre %}<div class="matches">{% if q %}“{{q}}” {% endif %}{{genre}} · {{result.total}} 部电影 <a href="/">清除筛选</a></div>{% endif %}
+{% endif %}
+<div class="grid">
+{% for m in result['items'] %}
+<a class="film" href="/movies/{{m.movie_id}}" title="{{m.title}}">
+<div class="art">{{poster(m)}}{% if ranked %}<b class="rank"># {{m.rank}}</b>{% endif %}</div>
+<div class="filmline"><strong>{{m.title|compact}}</strong>
+{% if ranked %}<b class="star">★ {{'%.2f'|format(m.average_rating)}}</b>
+{% endif %}</div>
+<div class="meta">{{m.release_year}}<i>·</i>{{m.genres|join(' / ')}}</div>
+{% if ranked %}<div class="source">站内 {{m.rating_count}} 人评分 · 满分 5 星</div>
+{% else %}<div class="source">豆瓣 <b class="star">★ {{m.douban_rating if m.douban_rating is not none else '—'}}</b>/{{m.rating_scale or 10}}<i>·</i>站内 {{ ('%.1f'|format(m.average_rating) ~ '/5 星') if m.rating_count else '暂无评分' }}</div>{% endif %}
+</a>
+{% else %}<div class="empty">{{'还没有站内评分，去给喜欢的电影打分吧。' if ranked else '没有找到匹配的电影，试试其他片名或类型。'}} <a href="/">全部电影</a></div>{% endfor %}
+</div>
+{{pagination(result,params|default({}))}}
+{% endblock %}

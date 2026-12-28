@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="titlebar"><h1>{{title}}</h1><span class="count">共 {{result.total}} {{'条' if path=='/feed' else '人'}}</span></div>
+<div class="tabs">{% for url,name in [('/people','发现影友'),('/following','我的关注'),('/followers','我的粉丝'),('/feed','关注动态')] %}<a href="{{url}}" class="{{'selected' if url==path}}">{{name}}</a>{% endfor %}</div>
+{% for item in result['items'] %}
+{% if path=='/feed' %}<article class="entry">
+<a href="/people/{{item.actor_id}}">{{item.nickname}}</a>
+{{ '评价了' if item.kind=='rating' else '短评了' }}
+<a href="/movies/{{item.movie_id}}{{'#reviews' if item.kind=='review'}}">《{{item.title|compact}}》</a>
+{% if item.kind=='rating' %}<b class="star">★ {{item.stars}} / 5 星</b>
+{% else %}<p class="prose">{{item.body}}</p><small>有用 {{item.like_count}}　</small>{% endif %}
+<small>{{item.published_at|localtime}}</small></article>
+{% else %}<article class="entry between"><a class="lead" href="/people/{{item.user_id}}">{{item.nickname}} <small> #{{item.user_id}}</small></a>
+{{follow(item.user_id,item.user_id in following)}}</article>{% endif %}
+{% else %}<div class="empty">{{{'/people':'还没有影友加入。','/following':'还没有关注任何人。','/followers':'暂无粉丝。','/feed':'还没有关注动态，去看看其他影友吧。'}[path]}}
+{% if path!='/people' %}<a href="/people">发现影友</a>{% endif %}</div>{% endfor %}
+{{pagination(result)}}
+{% endblock %}

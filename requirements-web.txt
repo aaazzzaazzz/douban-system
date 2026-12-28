@@ -1,0 +1,9 @@
+# 第 08 轮后端运行与测试依赖；数据库驱动见 requirements-db.txt。
+fastapi==0.104.1
+starlette==0.27.0
+uvicorn==0.24.0
+pydantic==2.5.0
+argon2-cffi==25.1.0
+itsdangerous==2.2.0
+httpx==0.25.2
+Jinja2>=3.1.2,<4

@@ -1,0 +1,11 @@
+# 候选详情页，行序为试采顺序，不表示已经取得数据。
+https://movie.douban.com/subject/1292052/
+https://movie.douban.com/subject/1291546/
+https://movie.douban.com/subject/1295644/
+https://movie.douban.com/subject/1292720/
+https://movie.douban.com/subject/1292063/
+https://movie.douban.com/subject/1291561/
+https://movie.douban.com/subject/1295124/
+https://movie.douban.com/subject/1292001/
+https://movie.douban.com/subject/1292223/
+https://movie.douban.com/subject/1889243/

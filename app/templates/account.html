@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block main %}<section class="panel auth">
+<h1>{{ '注册新豆瓣' if register else '登录新豆瓣' }}</h1>
+{% if destination in ['/feed','/following','/followers','/me'] %}<p>需要登录才能查看这里的内容。</p>{% endif %}
+<form action="/actions/{{'register' if register else 'login'}}" method="post">
+{{hidden(destination)}}
+<label>用户名<input name="username" autocomplete="username" minlength="3" maxlength="32" required placeholder="3 至 32 个字符，不含空格"></label>
+{% if register %}<label>昵称<input name="nickname" required maxlength="50" placeholder="对其他影友显示的名字"></label>{% endif %}
+<label>密码<input type="password" name="password" autocomplete="{{'new-password' if register else 'current-password'}}" required minlength="8" maxlength="128" placeholder="至少 8 个字符"></label>
+<button>{{title}}</button></form>
+<a href="/{{'login' if register else 'register'}}?{{urlencode({'next':destination})}}">{{'已有账号，去登录' if register else '还没有账号，去注册'}}</a>
+</section>{% endblock %}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · 新豆瓣</title>
+<link rel="stylesheet" href="/static/site.css">
+<link rel="icon" href="/static/logo.svg">
+</head>
+{% set path = request.url.path %}
+{% macro hidden(next=here) %}
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next }}">
+{% endmacro %}
+{% macro poster(m) %}
+{% if poster_file(m.douban_id) %}<img class="poster" src="/posters/{{m.douban_id}}" alt="{{m.title}}海报">
+{% else %}<span class="poster fallback">{{m.title|compact}}</span>{% endif %}
+{% endmacro %}
+{% macro follow(uid, active) %}
+{% if user and uid != user.user_id %}
+<form action="/actions/{{ 'unfollow' if active else 'follow' }}" method="post">{{hidden()}}
+<input type="hidden" name="target_id" value="{{uid}}">
+<button class="{{ 'outline' if active else '' }}">{{ '取消关注' if active else '关注' }}</button></form>
+{% elif not user %}<a class="btn" href="/login?{{urlencode({'next':here})}}">登录后关注</a>{% endif %}
+{% endmacro %}
+{% macro pagination(data,extra={},anchor='') %}
+{% if data.total_pages>1 or data.page>1 %}<div class="pager">
+{% if data.page>1 %}<a href="?{{urlencode(extra)}}&page={{ data.page-1 }}{{anchor}}">上一页</a>{% endif %}
+<span>{{data.page}} / {{data.total_pages}}</span>
+{% if data.page<data.total_pages %}<a href="?{{urlencode(extra)}}&page={{data.page+1}}{{anchor}}">下一页</a>{% endif %}
+</div>{% endif %}
+{% endmacro %}
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/static/logo.svg" width="36" height="36" alt="">新豆瓣</a>
+<nav aria-label="主导航">
+{% for link,label in [('/','电影'),('/ranking','高分榜'),('/lists','片单'),('/people','影友'),('/feed','动态')] %}
+<a href="{{link}}" class="{{'active' if path==link or (link=='/' and path.startswith('/movies/')) or (link!='/' and path.startswith(link+'/'))}}">{{label}}</a>
+{% endfor %}
+</nav>
+<div class="account">
+{% if demo %}<small class="demo">临时演示</small>{% endif %}
+{% if user %}<a class="my" href="/me">我的记录</a><form action="/actions/logout" method="post">{{hidden('/')}}<button class="text">退出</button></form>
+{% else %}<a href="/login?{{urlencode({'next':here})}}">登录</a><a class="btn" href="/register?{{urlencode({'next':here})}}">注册</a>{% endif %}
+</div></div></header>
+<main class="wrap">
+{% if flash %}<div class="notice {{'error' if flash.error}}" role="{{'alert' if flash.error else 'status'}}">{{flash.message}}</div>{% endif %}
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap"><span>新豆瓣 · 电影社区</span><a href="/">浏览电影</a></footer>
+</body></html>

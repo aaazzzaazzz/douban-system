@@ -1,0 +1,7 @@
+# 核验脚本按字节比较源文件。保留原始验收 JSON 中的换行。
+* text=auto eol=lf
+/docs/*.json -text
+*.png binary
+*.docx binary
+*.pdf binary
+/data/clean/*.json text eol=lf

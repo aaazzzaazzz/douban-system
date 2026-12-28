@@ -1,0 +1,20 @@
+# 第 02 轮本地输入、缓存、采集快照及运行记录
+/data/raw/
+/data/interim/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+*.local.ini
+*.local.json
+*.local.toml
+*.pem
+*.key
+*.tmp
+*.dpapi
+~$*
+# 项目完成报告单独提交到水杉，报告专用截图留在本地
+/docs/项目完成报告*
+/docs/screenshots/report/

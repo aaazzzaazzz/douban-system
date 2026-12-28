@@ -1,0 +1,6542 @@
+{
+  "start": "2026-12-25T16:25:35.089970+08:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "files05_before": {
+    "schema.sql": "632bb771cf1951c00099552e6d81de877272de877277324774ec80afd15e3b68",
+    "sql/ranking.sql": "03d4e5e96243496da9da98a6d9dbe6b3b96e542ee62de6466d2209240dc67fd3",
+    "sql/roles.sql": "299cfa073ae694b26db10909ed9ba9df5ee3644bc856a9aeee2459525e00573f",
+    "sql/title_status.sql": "89e832e692e12aeefe2ba2d4a1196f9f04b28ce19741fe7039c63bbf55ef8079",
+    "tests/db/catalog.sql": "8a136866dfa10d9564b639620990bcb59113164d357c279717b61c7e8c316ff1",
+    "tests/db/fixtures.sql": "53063784b9a864fb065cc5b388bbf5ecb98226b8973121e36fb8e1628784a231",
+    "tests/db/smoke.sql": "ac22ac9cf255302c2c0454510c8b3b3e5b06c1c7df6d0a57e57d598031edce20",
+    "scripts/verify_db.py": "59d558106d6c1f6489e72c28b5935a700be5eeb13157af9de5d1f2f7a09531c5",
+    "scripts/db_cases.py": "1b6dba0d6356cc59be852f4c7369da44e71f5e2cbf49955568d95d1143fb5efb",
+    "requirements-db.txt": "0efde1c80c3fd04fe50dd1f6cad6944354c8043a27fc408fde45651463a4f491",
+    "docs/第05轮验收.md": "a00b287d28207003cbec2637f8b59c1b828ae245a1c86445c4c7c4e9d46ac99f",
+    "docs/第05轮验收.json": "982fda1478db7157315cb0ec6f912681596c4083819fa85c9e3b90bf606bf50c",
+    "docs/进度.md": "53418ff281e609c7cfb6a59ef560478cde858d567346e09dcbaaa3672494876c",
+    "docs/需求对照.md": "8a2a74aad14ab3d6fdeb7b46a651a7de106e4377258d879b29b21d5ca72a2ac8",
+    "docs/AI日志.md": "1a250ded5f703225e4c78c447055a120d133b1060203fd7c79001e58145c5855",
+    "docs/设计决策.md": "ef7aa213ca0d03a4f71dc0f199d9a894c871d2fd96228e0c581d07716e75674c"
+  },
+  "builds": [
+    {
+      "database": "xdb_check_a",
+      "user": "lab_owner",
+      "schema": "public",
+      "version": "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit",
+      "version_num": 140024,
+      "initial_tables": 0,
+      "psql": {
+        "schema.sql": {
+          "exit": 0,
+          "output": "BEGIN\r\nSET\r\nCREATE FUNCTION\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE INDEX\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE FUNCTION\r\nREVOKE\r\nCREATE TRIGGER\r\nCREATE FUNCTION\r\nREVOKE\r\nCREATE TRIGGER\r\nALTER TABLE\r\nCREATE VIEW\r\nCREATE VIEW\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCOMMIT"
+        },
+        "sql/roles.sql": {
+          "exit": 0,
+          "output": "BEGIN\r\nSET\r\npsql:sql/roles.sql:4: WARNING:  no privileges were granted for \"public\"\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nCREATE POLICY\r\nCREATE POLICY\r\nCREATE POLICY\r\nCREATE POLICY\r\nCREATE POLICY\r\nCOMMIT"
+        },
+        "tests/db/smoke.sql": {
+          "exit": 0,
+          "output": "BEGIN\r\nSET\r\nINSERT 0 1\r\nINSERT 0 1\r\nDO\r\n movie_id | average_rating | rating_count | star_1 | star_2 | star_3 | star_4 | star_5 \r\n----------+----------------+--------------+--------+--------+--------+--------+--------\r\n      801 |                |            0 |      0 |      0 |      0 |      0 |      0\r\n(1 row)\r\n\r\nROLLBACK"
+        }
+      },
+      "counts": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      }
+    },
+    {
+      "database": "xdb_check_b",
+      "user": "lab_owner",
+      "schema": "public",
+      "version": "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit",
+      "version_num": 140024,
+      "initial_tables": 0,
+      "psql": {
+        "schema.sql": {
+          "exit": 0,
+          "output": "BEGIN\r\nSET\r\nCREATE FUNCTION\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE INDEX\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE TABLE\r\nCREATE FUNCTION\r\nREVOKE\r\nCREATE TRIGGER\r\nCREATE FUNCTION\r\nREVOKE\r\nCREATE TRIGGER\r\nALTER TABLE\r\nCREATE VIEW\r\nCREATE VIEW\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCREATE INDEX\r\nCOMMIT"
+        },
+        "sql/roles.sql": {
+          "exit": 0,
+          "output": "BEGIN\r\nSET\r\npsql:sql/roles.sql:4: WARNING:  no privileges were granted for \"public\"\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nGRANT\r\nCREATE POLICY\r\nCREATE POLICY\r\nCREATE POLICY\r\nCREATE POLICY\r\nCREATE POLICY\r\nCOMMIT"
+        },
+        "tests/db/smoke.sql": {
+          "exit": 0,
+          "output": "BEGIN\r\nSET\r\nINSERT 0 1\r\nINSERT 0 1\r\nDO\r\n movie_id | average_rating | rating_count | star_1 | star_2 | star_3 | star_4 | star_5 \r\n----------+----------------+--------------+--------+--------+--------+--------+--------\r\n      801 |                |            0 |      0 |      0 |      0 |      0 |      0\r\n(1 row)\r\n\r\nROLLBACK"
+        }
+      },
+      "counts": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "D01-a",
+      "role": "lab_owner",
+      "pre": "xdb_check_a empty",
+      "input": [
+        "schema.sql",
+        "sql/roles.sql",
+        "tests/db/smoke.sql"
+      ],
+      "expected": "exit 0, expected catalog, 0 rows",
+      "actual": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      },
+      "result": "PASS",
+      "evidence": "builds/xdb_check_a + catalog"
+    },
+    {
+      "id": "D01-b",
+      "role": "lab_owner",
+      "pre": "xdb_check_b empty",
+      "input": [
+        "schema.sql",
+        "sql/roles.sql",
+        "tests/db/smoke.sql"
+      ],
+      "expected": "exit 0, expected catalog, 0 rows",
+      "actual": {
+        "tables": 14,
+        "columns": 63,
+        "nullable": 7,
+        "pk": 14,
+        "unique": 4,
+        "fk": 19,
+        "cascade": 12,
+        "restrict": 7,
+        "indexes": 26,
+        "pk_indexes": 14,
+        "unique_indexes": 19,
+        "views": 2,
+        "triggers": 2
+      },
+      "result": "PASS",
+      "evidence": "builds/xdb_check_b + catalog"
+    },
+    {
+      "id": "D02-01",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "SELECT count(*),count(DISTINCT name) FROM directors",
+      "expected": [
+        [
+          2,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-01"
+    },
+    {
+      "id": "D02-02",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "SELECT count(*),count(DISTINCT title) FROM movies",
+      "expected": [
+        [
+          12,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          12,
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-02"
+    },
+    {
+      "id": "D02-03",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "SELECT movie_id,title_status FROM (SELECT movie_id, title, raw_title, original_title,\n       CASE WHEN original_title IS NULL THEN 'unsplit' ELSE 'explicit' END AS title_status\nFROM public.movies ORDER BY movie_id) q WHERE movie_id<=102 ORDER BY 1",
+      "expected": [
+        [
+          101,
+          "unsplit"
+        ],
+        [
+          102,
+          "explicit"
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "unsplit"
+        ],
+        [
+          102,
+          "explicit"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-03"
+    },
+    {
+      "id": "D02-04",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO users(username,password_hash,nickname) VALUES ('new_test','fixture-only','样例')",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-04"
+    },
+    {
+      "id": "D02-05",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO users(username,password_hash,nickname) VALUES ('new_test','fixture-only','样例')",
+      "expected": [
+        "23505",
+        "users_username_key",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "users_username_key",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-05"
+    },
+    {
+      "id": "D02-06",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO users(username,password_hash,nickname) VALUES ('other',NULL,'样例')",
+      "expected": [
+        "23502",
+        "password_hash",
+        "14表行不变"
+      ],
+      "actual": [
+        "23502",
+        "password_hash",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-06"
+    },
+    {
+      "id": "D02-07",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO users(username,password_hash,nickname) VALUES ('other','','样例')",
+      "expected": [
+        "23514",
+        "users_hash_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "users_hash_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-07"
+    },
+    {
+      "id": "D02-08",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO users(username,password_hash,nickname) VALUES (' other','fixture-only','样例')",
+      "expected": [
+        "23514",
+        "users_username_clean",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "users_username_clean",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-08"
+    },
+    {
+      "id": "D02-09",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "UPDATE users SET session_version=-1 WHERE user_id=101",
+      "expected": [
+        "23514",
+        "users_version_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "users_version_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-09"
+    },
+    {
+      "id": "D02-10",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(owner_id,name) VALUES (101,'非空对照') RETURNING description",
+      "expected": [
+        [
+          ""
+        ]
+      ],
+      "actual": [
+        [
+          ""
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-10"
+    },
+    {
+      "id": "D02-11",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "DELETE FROM movie_lists WHERE owner_id=101 AND name='非空对照'",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-11"
+    },
+    {
+      "id": "D02-12",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at) VALUES (101,'local',101,'非空对照',now(),now())",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-12"
+    },
+    {
+      "id": "D02-13",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "DELETE FROM reviews WHERE movie_id=101 AND body='非空对照'",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-13"
+    },
+    {
+      "id": "D02-14",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(owner_id,name) VALUES (101,'\t')",
+      "expected": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-14"
+    },
+    {
+      "id": "D02-15",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at) VALUES (101,'local',101,'\t',now(),now())",
+      "expected": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-15"
+    },
+    {
+      "id": "D02-16",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(owner_id,name) VALUES (101,'　')",
+      "expected": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-16"
+    },
+    {
+      "id": "D02-17",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at) VALUES (101,'local',101,'　',now(),now())",
+      "expected": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-17"
+    },
+    {
+      "id": "D02-18",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(owner_id,name) VALUES (101,'​')",
+      "expected": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-18"
+    },
+    {
+      "id": "D02-19",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at) VALUES (101,'local',101,'​',now(),now())",
+      "expected": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-19"
+    },
+    {
+      "id": "D02-20",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(owner_id,name) VALUES (101,' \n﻿')",
+      "expected": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "lists_name_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-20"
+    },
+    {
+      "id": "D02-21",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at) VALUES (101,'local',101,' \n﻿',now(),now())",
+      "expected": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_body_present",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-21"
+    },
+    {
+      "id": "D02-22",
+      "role": "lab_owner",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "UPDATE movies SET original_title=' ' WHERE movie_id=101",
+      "expected": [
+        "23514",
+        "movies_original_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "movies_original_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-22"
+    },
+    {
+      "id": "D02-23",
+      "role": "lab_owner",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "UPDATE movies SET release_year=1887 WHERE movie_id=101",
+      "expected": [
+        "23514",
+        "movies_year_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "movies_year_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-23"
+    },
+    {
+      "id": "D02-24",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_statuses VALUES (101,101,'want')",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-24"
+    },
+    {
+      "id": "D02-25",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "UPDATE movie_statuses SET status='watching' WHERE user_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-25"
+    },
+    {
+      "id": "D02-26",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "UPDATE movie_statuses SET status='watched' WHERE user_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-26"
+    },
+    {
+      "id": "D02-27",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "UPDATE movie_statuses SET status='unknown' WHERE user_id=101",
+      "expected": [
+        "23514",
+        "status_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "status_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-27"
+    },
+    {
+      "id": "D02-28",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_statuses VALUES (101,101,'want')",
+      "expected": [
+        "23505",
+        "movie_statuses_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "movie_statuses_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-28"
+    },
+    {
+      "id": "D02-29",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES (101,101,4)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-29"
+    },
+    {
+      "id": "D02-30",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES (999,101,4)",
+      "expected": [
+        "23503",
+        "ratings_user_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "ratings_user_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-30"
+    },
+    {
+      "id": "D02-31",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES (101,999,4)",
+      "expected": [
+        "23503",
+        "ratings_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "ratings_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-31"
+    },
+    {
+      "id": "D02-32",
+      "role": "lab_app",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "DELETE FROM ratings WHERE user_id=101 AND movie_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-32"
+    },
+    {
+      "id": "D02-33",
+      "role": "lab_import",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_directors VALUES (101,102,1)",
+      "expected": [
+        "23505",
+        "billing_position_unique",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "billing_position_unique",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-33"
+    },
+    {
+      "id": "D02-34",
+      "role": "lab_import",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_directors VALUES (101,101,2)",
+      "expected": [
+        "23505",
+        "movie_directors_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "movie_directors_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-34"
+    },
+    {
+      "id": "D02-35",
+      "role": "lab_import",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_directors VALUES (101,102,0)",
+      "expected": [
+        "23514",
+        "billing_positive",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "billing_positive",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-35"
+    },
+    {
+      "id": "D02-36",
+      "role": "lab_import",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_directors VALUES (101,102,2)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D02-36"
+    },
+    {
+      "id": "D02-37",
+      "role": "lab_import",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO genres(name) VALUES ('类型甲')",
+      "expected": [
+        "23505",
+        "genres_name_key",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "genres_name_key",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-37"
+    },
+    {
+      "id": "D02-38",
+      "role": "lab_import",
+      "pre": "fixtures.sql，101 已有第一导演和类型，接续前序已提交步骤",
+      "input": "INSERT INTO movie_genres VALUES (101,101)",
+      "expected": [
+        "23505",
+        "movie_genres_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "movie_genres_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D02-38"
+    },
+    {
+      "id": "D03-01",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,1) RETURNING stars",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "1"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-01"
+    },
+    {
+      "id": "D03-02",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES (101,101,2)",
+      "expected": [
+        "23505",
+        "ratings_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "ratings_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-02"
+    },
+    {
+      "id": "D03-03",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE ratings SET stars=4,updated_at=now() WHERE user_id=101 RETURNING stars",
+      "expected": [
+        [
+          4
+        ]
+      ],
+      "actual": [
+        [
+          "4"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-03"
+    },
+    {
+      "id": "D03-04",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE ratings SET updated_at=created_at - interval '1 second' WHERE user_id=101",
+      "expected": [
+        "23514",
+        "ratings_time_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_time_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-04"
+    },
+    {
+      "id": "D03-05",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "DELETE FROM ratings WHERE movie_id=101 AND user_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D03-05"
+    },
+    {
+      "id": "D03-06",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,3.0) RETURNING stars",
+      "expected": [
+        [
+          "3.0"
+        ]
+      ],
+      "actual": [
+        [
+          "3.0"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-06"
+    },
+    {
+      "id": "D03-07",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES (101,101,2)",
+      "expected": [
+        "23505",
+        "ratings_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "ratings_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-07"
+    },
+    {
+      "id": "D03-08",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE ratings SET stars=4,updated_at=now() WHERE user_id=101 RETURNING stars",
+      "expected": [
+        [
+          4
+        ]
+      ],
+      "actual": [
+        [
+          "4"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-08"
+    },
+    {
+      "id": "D03-09",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE ratings SET updated_at=created_at - interval '1 second' WHERE user_id=101",
+      "expected": [
+        "23514",
+        "ratings_time_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_time_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-09"
+    },
+    {
+      "id": "D03-10",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "DELETE FROM ratings WHERE movie_id=101 AND user_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D03-10"
+    },
+    {
+      "id": "D03-11",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,5) RETURNING stars",
+      "expected": [
+        [
+          5
+        ]
+      ],
+      "actual": [
+        [
+          "5"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-11"
+    },
+    {
+      "id": "D03-12",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES (101,101,2)",
+      "expected": [
+        "23505",
+        "ratings_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "ratings_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-12"
+    },
+    {
+      "id": "D03-13",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE ratings SET stars=4,updated_at=now() WHERE user_id=101 RETURNING stars",
+      "expected": [
+        [
+          4
+        ]
+      ],
+      "actual": [
+        [
+          "4"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-13"
+    },
+    {
+      "id": "D03-14",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE ratings SET updated_at=created_at - interval '1 second' WHERE user_id=101",
+      "expected": [
+        "23514",
+        "ratings_time_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_time_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-14"
+    },
+    {
+      "id": "D03-15",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "DELETE FROM ratings WHERE movie_id=101 AND user_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D03-15"
+    },
+    {
+      "id": "D03-16",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,0) RETURNING stars",
+      "expected": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-16"
+    },
+    {
+      "id": "D03-17",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,3.5) RETURNING stars",
+      "expected": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-17"
+    },
+    {
+      "id": "D03-18",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,5.1) RETURNING stars",
+      "expected": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-18"
+    },
+    {
+      "id": "D03-19",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,6) RETURNING stars",
+      "expected": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-19"
+    },
+    {
+      "id": "D03-20",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "SELECT 'NaN'::numeric::text",
+      "expected": [
+        [
+          "NaN"
+        ]
+      ],
+      "actual": [
+        [
+          "NaN"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-20"
+    },
+    {
+      "id": "D03-21",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,'NaN'::numeric) RETURNING stars",
+      "expected": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-21"
+    },
+    {
+      "id": "D03-22",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "SELECT 'Infinity'::numeric::text",
+      "expected": [
+        [
+          "Infinity"
+        ]
+      ],
+      "actual": [
+        [
+          "Infinity"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-22"
+    },
+    {
+      "id": "D03-23",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,'Infinity'::numeric) RETURNING stars",
+      "expected": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-23"
+    },
+    {
+      "id": "D03-24",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "SELECT '-Infinity'::numeric::text",
+      "expected": [
+        [
+          "-Infinity"
+        ]
+      ],
+      "actual": [
+        [
+          "-Infinity"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-24"
+    },
+    {
+      "id": "D03-25",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,'-Infinity'::numeric) RETURNING stars",
+      "expected": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "ratings_stars_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-25"
+    },
+    {
+      "id": "D03-26",
+      "role": "lab_app",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) VALUES (101,101,NULL) RETURNING stars",
+      "expected": [
+        "23502",
+        "stars",
+        "14表行不变"
+      ],
+      "actual": [
+        "23502",
+        "stars",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-26"
+    },
+    {
+      "id": "D03-27",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(101,'101','https://movie.douban.com/subject/'||'101'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),9.7,10) RETURNING douban_rating",
+      "expected": [
+        [
+          "9.7"
+        ]
+      ],
+      "actual": [
+        [
+          "9.7"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-27"
+    },
+    {
+      "id": "D03-28",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(102,'102','https://movie.douban.com/subject/'||'102'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),10,10) RETURNING douban_rating",
+      "expected": [
+        [
+          10
+        ]
+      ],
+      "actual": [
+        [
+          "10"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-28"
+    },
+    {
+      "id": "D03-29",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(103,'103','https://movie.douban.com/subject/'||'103'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),10.04,10)",
+      "expected": [
+        "23514",
+        "source_rating_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_rating_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-29"
+    },
+    {
+      "id": "D03-30",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(103,'103','https://movie.douban.com/subject/'||'103'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),0,10)",
+      "expected": [
+        "23514",
+        "source_rating_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_rating_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-30"
+    },
+    {
+      "id": "D03-31",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(103,'103','https://movie.douban.com/subject/'||'103'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),4,5)",
+      "expected": [
+        "23514",
+        "source_scale_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_scale_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-31"
+    },
+    {
+      "id": "D03-32",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(103,'101','https://movie.douban.com/subject/'||'101'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),9,10)",
+      "expected": [
+        "23505",
+        "movie_sources_douban_id_key",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "movie_sources_douban_id_key",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-32"
+    },
+    {
+      "id": "D03-33",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(101,'103','https://movie.douban.com/subject/'||'103'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),9,10)",
+      "expected": [
+        "23505",
+        "movie_sources_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "movie_sources_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-33"
+    },
+    {
+      "id": "D03-34",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(103,'103','https://movie.douban.com/subject/'||'102'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),9,10)",
+      "expected": [
+        "23514",
+        "source_url_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_url_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-34"
+    },
+    {
+      "id": "D03-35",
+      "role": "lab_import",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(103,'0','https://movie.douban.com/subject/'||'0'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),9,10)",
+      "expected": [
+        "23514",
+        "source_id_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_id_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-35"
+    },
+    {
+      "id": "D03-36",
+      "role": "lab_owner",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE movie_sources SET sha256='bad' WHERE movie_id=101",
+      "expected": [
+        "23514",
+        "source_digest_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_digest_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-36"
+    },
+    {
+      "id": "D03-37",
+      "role": "lab_owner",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE movie_sources SET source_mode='x' WHERE movie_id=101",
+      "expected": [
+        "23514",
+        "source_mode_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_mode_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-37"
+    },
+    {
+      "id": "D03-38",
+      "role": "lab_owner",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE movie_sources SET time_basis='x' WHERE movie_id=101",
+      "expected": [
+        "23514",
+        "source_time_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "source_time_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-38"
+    },
+    {
+      "id": "D03-39",
+      "role": "lab_owner",
+      "pre": "101 号片无票，全部电影无来源，接续前序已提交步骤",
+      "input": "UPDATE movie_sources SET captured_at=NULL WHERE movie_id=101",
+      "expected": [
+        "23502",
+        "captured_at",
+        "14表行不变"
+      ],
+      "actual": [
+        "23502",
+        "captured_at",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D03-39"
+    },
+    {
+      "id": "D04-01",
+      "role": "lab_app",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at)\nVALUES (103,'local',101,'测试本地评',now(),now()) RETURNING review_id,source_movie_id",
+      "expected": [
+        "正整数",
+        null
+      ],
+      "actual": [
+        "正整数",
+        null
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-01",
+      "review_id": 6
+    },
+    {
+      "id": "D04-02",
+      "role": "lab_app",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at)\nVALUES (103,'local',101,'测试本地评',now(),now()) RETURNING review_id,source_movie_id",
+      "expected": [
+        "正整数",
+        null
+      ],
+      "actual": [
+        "正整数",
+        null
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-02",
+      "review_id": 7
+    },
+    {
+      "id": "D04-03",
+      "role": "lab_import",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,source_id,body)\nVALUES (103,'douban','8001','测试外评') RETURNING review_id,source_movie_id",
+      "expected": [
+        "23503",
+        "reviews_source_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "reviews_source_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-03"
+    },
+    {
+      "id": "D04-04",
+      "role": "lab_import",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(103,'103','https://movie.douban.com/subject/'||'103'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),8,10)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D04-04"
+    },
+    {
+      "id": "D04-05",
+      "role": "lab_import",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,source_id,body)\nVALUES (103,'douban','8001','测试外评') RETURNING review_id,source_movie_id",
+      "expected": [
+        "正整数",
+        103
+      ],
+      "actual": [
+        "正整数",
+        103
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-05",
+      "review_id": 9
+    },
+    {
+      "id": "D04-06",
+      "role": "lab_import",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,source_id,body)\nVALUES (103,'douban','8001','测试外评') RETURNING review_id,source_movie_id",
+      "expected": [
+        "23505",
+        "reviews_external_uidx",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "reviews_external_uidx",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-06"
+    },
+    {
+      "id": "D04-07",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "DELETE FROM movie_sources WHERE movie_id=103",
+      "expected": [
+        "23503",
+        "reviews_source_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "reviews_source_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-07"
+    },
+    {
+      "id": "D04-08",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,source_id,body,source_movie_id) VALUES(103,'douban','8002','测试',101)",
+      "expected": [
+        "428C9",
+        "source_movie_id",
+        "14表行不变"
+      ],
+      "actual": [
+        "428C9",
+        "source_movie_id",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-08"
+    },
+    {
+      "id": "D04-09",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','local',NULL,NULL,now(),now())",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-09"
+    },
+    {
+      "id": "D04-10",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','local',101,'8002',now(),now())",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-10"
+    },
+    {
+      "id": "D04-11",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','local',101,NULL,NULL,now())",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-11"
+    },
+    {
+      "id": "D04-12",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','local',101,NULL,now(),NULL)",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-12"
+    },
+    {
+      "id": "D04-13",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','local',101,NULL,now(),now()-interval '1 minute')",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-13"
+    },
+    {
+      "id": "D04-14",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','douban',101,'8002',NULL,NULL)",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-14"
+    },
+    {
+      "id": "D04-15",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','douban',NULL,NULL,NULL,NULL)",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-15"
+    },
+    {
+      "id": "D04-16",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','douban',NULL,'0',NULL,NULL)",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-16"
+    },
+    {
+      "id": "D04-17",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','douban',NULL,'x',NULL,NULL)",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-17"
+    },
+    {
+      "id": "D04-18",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','douban',NULL,'8002',now(),NULL)",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-18"
+    },
+    {
+      "id": "D04-19",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','douban',NULL,'8002',NULL,now())",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-19"
+    },
+    {
+      "id": "D04-20",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,body,origin,user_id,source_id,published_at,updated_at)\n                VALUES (103,'正文','unknown',101,NULL,now(),now())",
+      "expected": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "reviews_origin_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-20"
+    },
+    {
+      "id": "D04-21",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "UPDATE reviews SET source_id='8002' WHERE review_id=9",
+      "expected": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-21"
+    },
+    {
+      "id": "D04-22",
+      "role": "lab_owner",
+      "pre": "103 片无来源，A 发布两条评，序列由数据库分配，接续前序已提交步骤",
+      "input": "UPDATE reviews SET source_id=NULL WHERE review_id=9",
+      "expected": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D04-22"
+    },
+    {
+      "id": "D05-01",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "SELECT review_id,like_count FROM review_like_stats WHERE review_id IN (6,7,9) ORDER BY 1",
+      "expected": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-01"
+    },
+    {
+      "id": "D05-02",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes VALUES (6,102)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D05-02"
+    },
+    {
+      "id": "D05-03",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes VALUES (7,102)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D05-03"
+    },
+    {
+      "id": "D05-04",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "SELECT review_id,like_count FROM review_like_stats WHERE review_id IN (6,7,9) ORDER BY 1",
+      "expected": [
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-04"
+    },
+    {
+      "id": "D05-05",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes VALUES (6,102)",
+      "expected": [
+        "23505",
+        "review_likes_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "review_likes_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-05"
+    },
+    {
+      "id": "D05-06",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes VALUES (6,101)",
+      "expected": [
+        "P5104",
+        "like_not_self",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5104",
+        "like_not_self",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-06"
+    },
+    {
+      "id": "D05-07",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes VALUES (9,102)",
+      "expected": [
+        "P5103",
+        "like_local_only",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5103",
+        "like_local_only",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-07"
+    },
+    {
+      "id": "D05-08",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes VALUES (9999,102)",
+      "expected": [
+        "23503",
+        "review_likes_review_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "review_likes_review_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-08"
+    },
+    {
+      "id": "D05-09",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE review_likes SET review_id=9 WHERE review_id=6",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-09"
+    },
+    {
+      "id": "D05-10",
+      "role": "lab_owner",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE review_likes SET review_id=9 WHERE review_id=6",
+      "expected": [
+        "P5102",
+        "like_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5102",
+        "like_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-10"
+    },
+    {
+      "id": "D05-11",
+      "role": "lab_owner",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE review_likes SET user_id=101 WHERE review_id=6",
+      "expected": [
+        "P5102",
+        "like_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5102",
+        "like_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-11"
+    },
+    {
+      "id": "D05-12",
+      "role": "lab_owner",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE reviews SET user_id=102 WHERE review_id=6",
+      "expected": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-12"
+    },
+    {
+      "id": "D05-13",
+      "role": "lab_owner",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE reviews SET movie_id=101 WHERE review_id=6",
+      "expected": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-13"
+    },
+    {
+      "id": "D05-14",
+      "role": "lab_owner",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE reviews SET origin='douban',user_id=NULL,source_id='8002',published_at=NULL,updated_at=NULL WHERE review_id=6",
+      "expected": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-14"
+    },
+    {
+      "id": "D05-15",
+      "role": "lab_owner",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE reviews SET source_id='8002' WHERE review_id=6",
+      "expected": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-15"
+    },
+    {
+      "id": "D05-16",
+      "role": "lab_owner",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE reviews SET published_at=NULL WHERE review_id=6",
+      "expected": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "actual": [
+        "P5101",
+        "review_identity_fixed",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-16"
+    },
+    {
+      "id": "D05-17",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "UPDATE reviews SET body='修订',updated_at=now() WHERE review_id=6",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D05-17"
+    },
+    {
+      "id": "D05-18",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "DELETE FROM review_likes WHERE review_id=6 AND user_id=102",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D05-18"
+    },
+    {
+      "id": "D05-19",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "SELECT review_id,like_count FROM review_like_stats WHERE review_id IN (6,7,9) ORDER BY 1",
+      "expected": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-19"
+    },
+    {
+      "id": "D05-20",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes VALUES (6,102)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D05-20"
+    },
+    {
+      "id": "D05-21",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "DELETE FROM reviews WHERE review_id=6",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D05-21"
+    },
+    {
+      "id": "D05-22",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "SELECT review_id,like_count FROM review_like_stats WHERE review_id IN (6,7,9) ORDER BY 1",
+      "expected": [
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-22"
+    },
+    {
+      "id": "D05-23",
+      "role": "lab_app",
+      "pre": "A 的两评 6,7 及外评 9，B=102，接续前序已提交步骤",
+      "input": "SELECT review_id,user_id FROM review_likes",
+      "expected": [
+        [
+          7,
+          102
+        ]
+      ],
+      "actual": [
+        [
+          7,
+          102
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D05-23"
+    },
+    {
+      "id": "D06-01",
+      "role": "lab_import",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO movie_genres VALUES (101,102),(101,103)",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D06-01"
+    },
+    {
+      "id": "D06-02",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at)\n          SELECT 101,'local',101,'样例评'||n,now(),now() FROM generate_series(1,4) n",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS",
+      "evidence": "cases/D06-02"
+    },
+    {
+      "id": "D06-03",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes SELECT min(review_id),102 FROM reviews WHERE movie_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D06-03"
+    },
+    {
+      "id": "D06-04",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT user_id,stars FROM ratings WHERE movie_id=101 ORDER BY 1",
+      "expected": [],
+      "actual": [],
+      "result": "PASS",
+      "evidence": "cases/D06-04"
+    },
+    {
+      "id": "D06-05",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT * FROM movie_rating_stats WHERE movie_id=101",
+      "expected": [
+        [
+          101,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-05"
+    },
+    {
+      "id": "D06-06",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES(101,101,5)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D06-06"
+    },
+    {
+      "id": "D06-07",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT user_id,stars FROM ratings WHERE movie_id=101 ORDER BY 1",
+      "expected": [
+        [
+          101,
+          5
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "5"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-07"
+    },
+    {
+      "id": "D06-08",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT * FROM movie_rating_stats WHERE movie_id=101",
+      "expected": [
+        [
+          101,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "5.0000000000000000",
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-08"
+    },
+    {
+      "id": "D06-09",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES(102,101,3)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D06-09"
+    },
+    {
+      "id": "D06-10",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT user_id,stars FROM ratings WHERE movie_id=101 ORDER BY 1",
+      "expected": [
+        [
+          101,
+          5
+        ],
+        [
+          102,
+          3
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "5"
+        ],
+        [
+          102,
+          "3"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-10"
+    },
+    {
+      "id": "D06-11",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT * FROM movie_rating_stats WHERE movie_id=101",
+      "expected": [
+        [
+          101,
+          4,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "4.0000000000000000",
+          2,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-11"
+    },
+    {
+      "id": "D06-12",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "UPDATE ratings SET stars=3,updated_at=now() WHERE user_id=101 AND movie_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D06-12"
+    },
+    {
+      "id": "D06-13",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT user_id,stars FROM ratings WHERE movie_id=101 ORDER BY 1",
+      "expected": [
+        [
+          101,
+          3
+        ],
+        [
+          102,
+          3
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "3"
+        ],
+        [
+          102,
+          "3"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-13"
+    },
+    {
+      "id": "D06-14",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT * FROM movie_rating_stats WHERE movie_id=101",
+      "expected": [
+        [
+          101,
+          3,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "3.0000000000000000",
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-14"
+    },
+    {
+      "id": "D06-15",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT count(*),min(s.rating_count),max(s.rating_count),min(s.average_rating),\n                         max(l.like_count),count(DISTINCT r.review_id)\n                  FROM ratings v JOIN movie_genres g USING(movie_id) JOIN reviews r USING(movie_id)\n                  JOIN movie_rating_stats s USING(movie_id) JOIN review_like_stats l USING(review_id)\n                  WHERE v.movie_id=101",
+      "expected": [
+        [
+          24,
+          2,
+          2,
+          3,
+          1,
+          4
+        ]
+      ],
+      "actual": [
+        [
+          24,
+          2,
+          2,
+          "3.0000000000000000",
+          1,
+          4
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-15"
+    },
+    {
+      "id": "D06-16",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "DELETE FROM ratings WHERE user_id=102 AND movie_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D06-16"
+    },
+    {
+      "id": "D06-17",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT user_id,stars FROM ratings WHERE movie_id=101 ORDER BY 1",
+      "expected": [
+        [
+          101,
+          3
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "3"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-17"
+    },
+    {
+      "id": "D06-18",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT * FROM movie_rating_stats WHERE movie_id=101",
+      "expected": [
+        [
+          101,
+          3,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          "3.0000000000000000",
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-18"
+    },
+    {
+      "id": "D06-19",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "DELETE FROM ratings WHERE user_id=101 AND movie_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D06-19"
+    },
+    {
+      "id": "D06-20",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT user_id,stars FROM ratings WHERE movie_id=101 ORDER BY 1",
+      "expected": [],
+      "actual": [],
+      "result": "PASS",
+      "evidence": "cases/D06-20"
+    },
+    {
+      "id": "D06-21",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT * FROM movie_rating_stats WHERE movie_id=101",
+      "expected": [
+        [
+          101,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          101,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-21"
+    },
+    {
+      "id": "D06-22",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars)\n          SELECT n,104,CASE WHEN n<=107 THEN 4 ELSE 3 END FROM generate_series(101,113) n",
+      "expected": 13,
+      "actual": 13,
+      "result": "PASS",
+      "evidence": "cases/D06-22"
+    },
+    {
+      "id": "D06-23",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) SELECT i,105,3+i%2 FROM generate_series(101,116) i",
+      "expected": 16,
+      "actual": 16,
+      "result": "PASS",
+      "evidence": "cases/D06-23"
+    },
+    {
+      "id": "D06-24",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) SELECT i,106,3+i%2 FROM generate_series(101,102) i",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D06-24"
+    },
+    {
+      "id": "D06-25",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "INSERT INTO ratings(user_id,movie_id,stars) SELECT i,107,3+i%2 FROM generate_series(101,102) i",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D06-25"
+    },
+    {
+      "id": "D06-26",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT movie_id, average_rating, rating_count\nFROM public.movie_rating_stats\nWHERE rating_count > 0\nORDER BY average_rating DESC, rating_count DESC, movie_id ASC",
+      "expected": [
+        [
+          104,
+          "3.5384615384615385",
+          13
+        ],
+        [
+          105,
+          3.5,
+          16
+        ],
+        [
+          106,
+          3.5,
+          2
+        ],
+        [
+          107,
+          3.5,
+          2
+        ]
+      ],
+      "actual": [
+        [
+          104,
+          "3.5384615384615385",
+          13
+        ],
+        [
+          105,
+          "3.5000000000000000",
+          16
+        ],
+        [
+          106,
+          "3.5000000000000000",
+          2
+        ],
+        [
+          107,
+          "3.5000000000000000",
+          2
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-26"
+    },
+    {
+      "id": "D06-27",
+      "role": "lab_app",
+      "pre": "101 片仅来源分 9.7，起始无票，添加两个类型后共三类四评，接续前序已提交步骤",
+      "input": "SELECT count(DISTINCT round(average_rating,1)) FROM (SELECT movie_id, average_rating, rating_count\nFROM public.movie_rating_stats\nWHERE rating_count > 0\nORDER BY average_rating DESC, rating_count DESC, movie_id ASC) x",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D06-27"
+    },
+    {
+      "id": "D07-01",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(list_id,owner_id,name) OVERRIDING SYSTEM VALUE VALUES(701,101,'同名单')",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D07-01"
+    },
+    {
+      "id": "D07-02",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(list_id,owner_id,name) OVERRIDING SYSTEM VALUE VALUES(702,101,'同名单')",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D07-02"
+    },
+    {
+      "id": "D07-03",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO movie_list_items VALUES(701,102,'甲'),(702,102,'乙')",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D07-03"
+    },
+    {
+      "id": "D07-04",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "SELECT list_id,movie_id,recommendation FROM movie_list_items ORDER BY 1",
+      "expected": [
+        [
+          701,
+          102,
+          "甲"
+        ],
+        [
+          702,
+          102,
+          "乙"
+        ]
+      ],
+      "actual": [
+        [
+          701,
+          102,
+          "甲"
+        ],
+        [
+          702,
+          102,
+          "乙"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-04"
+    },
+    {
+      "id": "D07-05",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO movie_list_items VALUES(701,102,NULL)",
+      "expected": [
+        "23505",
+        "movie_list_items_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "movie_list_items_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-05"
+    },
+    {
+      "id": "D07-06",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "UPDATE movie_list_items SET recommendation=' ' WHERE list_id=701",
+      "expected": [
+        "23514",
+        "recommendation_valid",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "recommendation_valid",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-06"
+    },
+    {
+      "id": "D07-07",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "DELETE FROM movie_list_items WHERE list_id=701 AND movie_id=102",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D07-07"
+    },
+    {
+      "id": "D07-08",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "SELECT list_id,movie_id,recommendation FROM movie_list_items ORDER BY 1",
+      "expected": [
+        [
+          702,
+          102,
+          "乙"
+        ]
+      ],
+      "actual": [
+        [
+          702,
+          102,
+          "乙"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-08"
+    },
+    {
+      "id": "D07-09",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO movie_list_items VALUES (701,102,NULL)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D07-09"
+    },
+    {
+      "id": "D07-10",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "DELETE FROM movie_lists WHERE list_id=701",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D07-10"
+    },
+    {
+      "id": "D07-11",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "SELECT list_id,movie_id,recommendation FROM movie_list_items ORDER BY 1",
+      "expected": [
+        [
+          702,
+          102,
+          "乙"
+        ]
+      ],
+      "actual": [
+        [
+          702,
+          102,
+          "乙"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-11"
+    },
+    {
+      "id": "D07-12",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "SELECT movie_id FROM movies WHERE movie_id=102",
+      "expected": [
+        [
+          102
+        ]
+      ],
+      "actual": [
+        [
+          102
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-12"
+    },
+    {
+      "id": "D07-13",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO follows VALUES(101,102),(102,101)",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D07-13"
+    },
+    {
+      "id": "D07-14",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO follows VALUES(101,102)",
+      "expected": [
+        "23505",
+        "follows_pkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23505",
+        "follows_pkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-14"
+    },
+    {
+      "id": "D07-15",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "INSERT INTO follows VALUES(101,101)",
+      "expected": [
+        "23514",
+        "follows_not_self",
+        "14表行不变"
+      ],
+      "actual": [
+        "23514",
+        "follows_not_self",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-15"
+    },
+    {
+      "id": "D07-16",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "DELETE FROM follows WHERE follower_id=101 AND followed_id=102",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D07-16"
+    },
+    {
+      "id": "D07-17",
+      "role": "lab_app",
+      "pre": "A 的片单和关注为空，102 片存在，接续前序已提交步骤",
+      "input": "SELECT follower_id,followed_id FROM follows",
+      "expected": [
+        [
+          102,
+          101
+        ]
+      ],
+      "actual": [
+        [
+          102,
+          101
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D07-17"
+    },
+    {
+      "id": "D08-01",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO ratings VALUES(101,101,5)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-01"
+    },
+    {
+      "id": "D08-02",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM ratings WHERE user_id=101 AND movie_id=101",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-02"
+    },
+    {
+      "id": "D08-03",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT status,count(*) FROM movie_statuses JOIN reviews USING(user_id,movie_id)\n          WHERE user_id=101 AND movie_id=101 GROUP BY status",
+      "expected": [
+        [
+          "watched",
+          4
+        ]
+      ],
+      "actual": [
+        [
+          "watched",
+          4
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-03"
+    },
+    {
+      "id": "D08-04",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM directors WHERE director_id=101",
+      "expected": [
+        "23503",
+        "movie_directors_director_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "movie_directors_director_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-04"
+    },
+    {
+      "id": "D08-05",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM genres WHERE genre_id=101",
+      "expected": [
+        "23503",
+        "movie_genres_genre_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "movie_genres_genre_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-05"
+    },
+    {
+      "id": "D08-06",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM movies WHERE movie_id=102",
+      "expected": [
+        "23503",
+        "movie_list_items_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "movie_list_items_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-06"
+    },
+    {
+      "id": "D08-07",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM movie_sources WHERE movie_id=103",
+      "expected": [
+        "23503",
+        "reviews_source_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "reviews_source_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-07"
+    },
+    {
+      "id": "D08-08",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM movies WHERE movie_id=104",
+      "expected": [
+        "23503",
+        "ratings_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "ratings_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-08"
+    },
+    {
+      "id": "D08-09",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO movie_statuses VALUES(103,108,'want')",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-09"
+    },
+    {
+      "id": "D08-10",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM movies WHERE movie_id=108",
+      "expected": [
+        "23503",
+        "movie_statuses_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "movie_statuses_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-10"
+    },
+    {
+      "id": "D08-11",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at)\n          VALUES(108,'local',103,'C',now(),now()),(108,'local',102,'B',now(),now())",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D08-11"
+    },
+    {
+      "id": "D08-12",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes SELECT review_id,CASE user_id WHEN 103 THEN 102 ELSE 103 END\n          FROM reviews WHERE movie_id=108",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D08-12"
+    },
+    {
+      "id": "D08-13",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO movie_lists(list_id,owner_id,name) OVERRIDING SYSTEM VALUE VALUES(703,103,'C单')",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-13"
+    },
+    {
+      "id": "D08-14",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO movie_list_items VALUES(703,108,NULL)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-14"
+    },
+    {
+      "id": "D08-15",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO follows VALUES(103,102),(102,103)",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS",
+      "evidence": "cases/D08-15"
+    },
+    {
+      "id": "D08-16",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM users WHERE user_id=103",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-16"
+    },
+    {
+      "id": "D08-17",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT user_id,body,like_count FROM reviews JOIN review_like_stats USING(review_id) WHERE movie_id=108",
+      "expected": [
+        [
+          102,
+          "B",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          102,
+          "B",
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-17"
+    },
+    {
+      "id": "D08-18",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT movie_id FROM movies WHERE movie_id=108",
+      "expected": [
+        [
+          108
+        ]
+      ],
+      "actual": [
+        [
+          108
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-18"
+    },
+    {
+      "id": "D08-19",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT user_id FROM ratings WHERE movie_id=104 ORDER BY 1",
+      "expected": [
+        [
+          101
+        ],
+        [
+          102
+        ],
+        [
+          104
+        ],
+        [
+          105
+        ],
+        [
+          106
+        ],
+        [
+          107
+        ],
+        [
+          108
+        ],
+        [
+          109
+        ],
+        [
+          110
+        ],
+        [
+          111
+        ],
+        [
+          112
+        ],
+        [
+          113
+        ]
+      ],
+      "actual": [
+        [
+          101
+        ],
+        [
+          102
+        ],
+        [
+          104
+        ],
+        [
+          105
+        ],
+        [
+          106
+        ],
+        [
+          107
+        ],
+        [
+          108
+        ],
+        [
+          109
+        ],
+        [
+          110
+        ],
+        [
+          111
+        ],
+        [
+          112
+        ],
+        [
+          113
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-19"
+    },
+    {
+      "id": "D08-20",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT list_id,movie_id FROM movie_list_items",
+      "expected": [
+        [
+          702,
+          102
+        ]
+      ],
+      "actual": [
+        [
+          702,
+          102
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-20"
+    },
+    {
+      "id": "D08-21",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT follower_id,followed_id FROM follows",
+      "expected": [
+        [
+          102,
+          101
+        ]
+      ],
+      "actual": [
+        [
+          102,
+          101
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-21"
+    },
+    {
+      "id": "D08-22",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT count(*) FROM movie_statuses WHERE user_id=103",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-22"
+    },
+    {
+      "id": "D08-23",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT count(*) FROM review_likes WHERE user_id=103",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-23"
+    },
+    {
+      "id": "D08-24",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM movies WHERE movie_id=108",
+      "expected": [
+        "23503",
+        "reviews_movie_id_fkey",
+        "14表行不变"
+      ],
+      "actual": [
+        "23503",
+        "reviews_movie_id_fkey",
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-24"
+    },
+    {
+      "id": "D08-25",
+      "role": "lab_import",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO movie_directors VALUES(112,101,1)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-25"
+    },
+    {
+      "id": "D08-26",
+      "role": "lab_import",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO movie_genres VALUES(112,101)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-26"
+    },
+    {
+      "id": "D08-27",
+      "role": "lab_import",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(112,'112','https://movie.douban.com/subject/'||'112'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),7,10)",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-27"
+    },
+    {
+      "id": "D08-28",
+      "role": "lab_owner",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "DELETE FROM movies WHERE movie_id=112",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS",
+      "evidence": "cases/D08-28"
+    },
+    {
+      "id": "D08-29",
+      "role": "lab_app",
+      "pre": "101 片有状态、四评和署名，102 在单中，103 有外评，C=103，接续前序已提交步骤",
+      "input": "SELECT (SELECT count(*) FROM movie_genres WHERE movie_id=112),\n                 (SELECT count(*) FROM movie_directors WHERE movie_id=112),\n                 (SELECT count(*) FROM movie_sources WHERE movie_id=112)",
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D08-29"
+    },
+    {
+      "id": "D09-01",
+      "role": "lab_owner",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT session_user,current_user,rolsuper,rolbypassrls,\n                     has_schema_privilege(current_user,'public','CREATE'),\n                     row_security_active('reviews')\n              FROM pg_roles WHERE rolname=current_user",
+      "expected": [
+        [
+          "lab_owner",
+          "lab_owner",
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      "actual": [
+        [
+          "lab_owner",
+          "lab_owner",
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-01"
+    },
+    {
+      "id": "D09-02",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT session_user,current_user,rolsuper,rolbypassrls,\n                     has_schema_privilege(current_user,'public','CREATE'),\n                     row_security_active('reviews')\n              FROM pg_roles WHERE rolname=current_user",
+      "expected": [
+        [
+          "lab_app",
+          "lab_app",
+          false,
+          false,
+          false,
+          true
+        ]
+      ],
+      "actual": [
+        [
+          "lab_app",
+          "lab_app",
+          false,
+          false,
+          false,
+          true
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-02"
+    },
+    {
+      "id": "D09-03",
+      "role": "lab_import",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT session_user,current_user,rolsuper,rolbypassrls,\n                     has_schema_privilege(current_user,'public','CREATE'),\n                     row_security_active('reviews')\n              FROM pg_roles WHERE rolname=current_user",
+      "expected": [
+        [
+          "lab_import",
+          "lab_import",
+          false,
+          false,
+          false,
+          true
+        ]
+      ],
+      "actual": [
+        [
+          "lab_import",
+          "lab_import",
+          false,
+          false,
+          false,
+          true
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-03"
+    },
+    {
+      "id": "D09-04",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT origin,count(*) FROM reviews WHERE movie_id=103 GROUP BY origin ORDER BY 1",
+      "expected": [
+        [
+          "douban",
+          1
+        ],
+        [
+          "local",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "douban",
+          1
+        ],
+        [
+          "local",
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-04"
+    },
+    {
+      "id": "D09-05",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT has_table_privilege('reviews','UPDATE'),has_column_privilege('reviews','body','UPDATE'),has_table_privilege('review_likes','UPDATE')",
+      "expected": [
+        [
+          false,
+          true,
+          false
+        ]
+      ],
+      "actual": [
+        [
+          false,
+          true,
+          false
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-05"
+    },
+    {
+      "id": "D09-06",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,source_id,body)\nVALUES (103,'douban','9001','测试外评') RETURNING review_id,source_movie_id",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-06"
+    },
+    {
+      "id": "D09-07",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "UPDATE reviews SET body='篡改' WHERE review_id=9",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS",
+      "evidence": "cases/D09-07"
+    },
+    {
+      "id": "D09-08",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "DELETE FROM reviews WHERE review_id=9",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS",
+      "evidence": "cases/D09-08"
+    },
+    {
+      "id": "D09-09",
+      "role": "lab_owner",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT body,source_id FROM reviews WHERE review_id=9",
+      "expected": [
+        [
+          "测试外评",
+          "8001"
+        ]
+      ],
+      "actual": [
+        [
+          "测试外评",
+          "8001"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-09"
+    },
+    {
+      "id": "D09-10",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "INSERT INTO movie_sources VALUES\n(109,'109','https://movie.douban.com/subject/'||'109'||'/','offline','2020-01-01 00:00+00',\n'user_provided',repeat('a',64),8,10)",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-10"
+    },
+    {
+      "id": "D09-11",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "UPDATE movie_sources SET douban_rating=8 WHERE movie_id=101",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-11"
+    },
+    {
+      "id": "D09-12",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "DELETE FROM movie_sources WHERE movie_id=101",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-12"
+    },
+    {
+      "id": "D09-13",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "UPDATE reviews SET user_id=101 WHERE movie_id=108",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-13"
+    },
+    {
+      "id": "D09-14",
+      "role": "lab_import",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "INSERT INTO reviews(movie_id,origin,user_id,body,published_at,updated_at)\nVALUES (103,'local',101,'测试本地评',now(),now()) RETURNING review_id,source_movie_id",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-14"
+    },
+    {
+      "id": "D09-15",
+      "role": "lab_import",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "UPDATE movie_sources SET douban_rating=8 WHERE movie_id=101",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-15"
+    },
+    {
+      "id": "D09-16",
+      "role": "lab_import",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "DELETE FROM users WHERE user_id=101",
+      "expected": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "actual": [
+        "42501",
+        null,
+        "14表行不变"
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-16"
+    },
+    {
+      "id": "D09-17",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT count(*) FROM review_likes JOIN reviews USING(review_id) WHERE movie_id=108",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-17"
+    },
+    {
+      "id": "D09-18",
+      "role": "lab_app × 2",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "INSERT INTO review_likes SELECT review_id,101 FROM reviews WHERE movie_id=108 RETURNING review_id",
+      "expected": [
+        "COMMIT",
+        true,
+        [
+          "23505",
+          "review_likes_pkey"
+        ]
+      ],
+      "actual": [
+        "COMMIT",
+        true,
+        [
+          "23505",
+          "review_likes_pkey"
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-18",
+      "first_pid": 28368,
+      "second_pid": 11980,
+      "pg_blocking_pids": [
+        28368
+      ],
+      "review_id": 28,
+      "second_transaction": "ROLLBACK"
+    },
+    {
+      "id": "D09-19",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT count(*) FROM review_likes WHERE review_id=28 AND user_id=101",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-19"
+    },
+    {
+      "id": "D09-20",
+      "role": "lab_app",
+      "pre": "103 片含外评 9 和本地评，108 片只剩 B 的本地评，接续前序已提交步骤",
+      "input": "SELECT like_count FROM review_like_stats WHERE review_id=28",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "result": "PASS",
+      "evidence": "cases/D09-20"
+    }
+  ],
+  "inspection_sql": {
+    "schema_access": "SELECT n.nspname, pg_get_userbyid(n.nspowner), r.rolname,\n        has_schema_privilege(r.oid,n.oid,'USAGE'),has_schema_privilege(r.oid,n.oid,'CREATE'),\n        EXISTS (SELECT 1 FROM aclexplode(n.nspacl) a WHERE a.grantee=0 AND a.privilege_type='USAGE'),\n        EXISTS (SELECT 1 FROM aclexplode(n.nspacl) a WHERE a.grantee=r.oid\n                AND a.privilege_type='USAGE' AND a.is_grantable)\n        FROM pg_namespace n CROSS JOIN pg_roles r WHERE n.nspname='public'\n        AND r.rolname IN ('lab_owner','lab_import','lab_app') ORDER BY r.rolname",
+    "view_columns": "SELECT table_name,column_name,data_type FROM information_schema.columns\n        WHERE table_schema='public' AND table_name IN ('movie_rating_stats','review_like_stats')\n        ORDER BY table_name,ordinal_position",
+    "functions": "SELECT proname,pg_get_functiondef(oid),pg_get_userbyid(proowner),prosecdef\n        FROM pg_proc WHERE pronamespace='public'::regnamespace ORDER BY 1",
+    "dependencies": "SELECT DISTINCT a.attname, p.classid::regclass::text, p.deptype\n        FROM pg_attrdef d JOIN pg_depend p\n        ON (p.classid='pg_attrdef'::regclass AND p.objid=d.oid)\n        OR (p.classid='pg_class'::regclass AND p.objid=d.adrelid AND p.objsubid=d.adnum)\n        JOIN pg_attribute a ON a.attrelid=p.refobjid AND a.attnum=p.refobjsubid\n        WHERE d.adrelid='public.reviews'::regclass AND p.refobjid=d.adrelid\n        AND p.refclassid='pg_class'::regclass AND p.refobjsubid <> d.adnum\n        AND d.adnum = (SELECT attnum FROM pg_attribute WHERE attrelid=d.adrelid\n                      AND attname='source_movie_id') ORDER BY 1",
+    "privileges": "SELECT rolname,relname,ARRAY(\n        SELECT priv FROM unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER']) priv\n        WHERE has_table_privilege(r.oid,c.oid,priv)) AS table_rights,\n        ARRAY(SELECT attname FROM pg_attribute a WHERE a.attrelid=c.oid AND attnum>0 AND NOT attisdropped\n        AND has_column_privilege(r.oid,c.oid,attnum,'UPDATE') ORDER BY attnum) AS update_columns\n        FROM pg_roles r CROSS JOIN pg_class c WHERE relnamespace='public'::regnamespace\n        AND relkind IN ('r','v') AND rolname IN ('lab_owner','lab_import','lab_app') ORDER BY 1,2",
+    "independent_counts": "WITH t AS (SELECT oid FROM pg_class\n        WHERE relnamespace='public'::regnamespace AND relkind='r')\n        SELECT 'tables',count(*) FROM t UNION ALL\n        SELECT 'columns',count(*) FROM pg_attribute JOIN t ON t.oid=attrelid\n        WHERE attnum>0 AND NOT attisdropped UNION ALL\n        SELECT 'nullable',count(*) FROM pg_attribute JOIN t ON t.oid=attrelid\n        WHERE attnum>0 AND NOT attisdropped AND NOT attnotnull UNION ALL\n        SELECT 'constraint_'||contype::text,count(*) FROM pg_constraint JOIN t ON t.oid=conrelid\n        GROUP BY contype UNION ALL\n        SELECT 'delete_'||confdeltype::text,count(*) FROM pg_constraint JOIN t ON t.oid=conrelid\n        WHERE contype='f' GROUP BY confdeltype UNION ALL\n        SELECT 'indexes',count(*) FROM pg_index JOIN t ON t.oid=indrelid UNION ALL\n        SELECT 'triggers',count(*) FROM pg_trigger JOIN t ON t.oid=tgrelid WHERE NOT tgisinternal UNION ALL\n        SELECT 'views',count(*) FROM pg_views WHERE schemaname='public'"
+  },
+  "runner_sha256": "d62013ac2314ed3030d7c21f9d1688beed88ec82b831714b516d6e35c87a7263",
+  "changed_inputs": [],
+  "port": 60057,
+  "catalog": {
+    "rls": [
+      "reviews"
+    ],
+    "keys": [
+      {
+        "del": " ",
+        "key": "directors_name_present",
+        "tab": "directors",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(name) <> ''::text))"
+      },
+      {
+        "del": " ",
+        "key": "directors_pkey",
+        "tab": "directors",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (director_id)"
+      },
+      {
+        "del": "c",
+        "key": "follows_followed_id_fkey",
+        "tab": "follows",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (followed_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      },
+      {
+        "del": "c",
+        "key": "follows_follower_id_fkey",
+        "tab": "follows",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (follower_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "follows_not_self",
+        "tab": "follows",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((follower_id <> followed_id))"
+      },
+      {
+        "del": " ",
+        "key": "follows_pkey",
+        "tab": "follows",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (follower_id, followed_id)"
+      },
+      {
+        "del": " ",
+        "key": "genres_name_clean",
+        "tab": "genres",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK (((name <> ''::text) AND (name = edge_trim(name))))"
+      },
+      {
+        "del": " ",
+        "key": "genres_name_key",
+        "tab": "genres",
+        "upd": " ",
+        "kind": "u",
+        "valid": true,
+        "definition": "UNIQUE (name)"
+      },
+      {
+        "del": " ",
+        "key": "genres_pkey",
+        "tab": "genres",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (genre_id)"
+      },
+      {
+        "del": " ",
+        "key": "billing_position_unique",
+        "tab": "movie_directors",
+        "upd": " ",
+        "kind": "u",
+        "valid": true,
+        "definition": "UNIQUE (movie_id, billing_order)"
+      },
+      {
+        "del": " ",
+        "key": "billing_positive",
+        "tab": "movie_directors",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((billing_order >= 1))"
+      },
+      {
+        "del": "r",
+        "key": "movie_directors_director_id_fkey",
+        "tab": "movie_directors",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (director_id) REFERENCES directors(director_id) ON DELETE RESTRICT"
+      },
+      {
+        "del": "c",
+        "key": "movie_directors_movie_id_fkey",
+        "tab": "movie_directors",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "movie_directors_pkey",
+        "tab": "movie_directors",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (movie_id, director_id)"
+      },
+      {
+        "del": "r",
+        "key": "movie_genres_genre_id_fkey",
+        "tab": "movie_genres",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (genre_id) REFERENCES genres(genre_id) ON DELETE RESTRICT"
+      },
+      {
+        "del": "c",
+        "key": "movie_genres_movie_id_fkey",
+        "tab": "movie_genres",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "movie_genres_pkey",
+        "tab": "movie_genres",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (movie_id, genre_id)"
+      },
+      {
+        "del": "c",
+        "key": "movie_list_items_list_id_fkey",
+        "tab": "movie_list_items",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (list_id) REFERENCES movie_lists(list_id) ON DELETE CASCADE"
+      },
+      {
+        "del": "r",
+        "key": "movie_list_items_movie_id_fkey",
+        "tab": "movie_list_items",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id) ON DELETE RESTRICT"
+      },
+      {
+        "del": " ",
+        "key": "movie_list_items_pkey",
+        "tab": "movie_list_items",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (list_id, movie_id)"
+      },
+      {
+        "del": " ",
+        "key": "recommendation_valid",
+        "tab": "movie_list_items",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK (((recommendation IS NULL) OR (edge_trim(recommendation) <> ''::text)))"
+      },
+      {
+        "del": " ",
+        "key": "lists_name_present",
+        "tab": "movie_lists",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(name) <> ''::text))"
+      },
+      {
+        "del": "c",
+        "key": "movie_lists_owner_id_fkey",
+        "tab": "movie_lists",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (owner_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "movie_lists_pkey",
+        "tab": "movie_lists",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (list_id)"
+      },
+      {
+        "del": " ",
+        "key": "movie_sources_douban_id_key",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "u",
+        "valid": true,
+        "definition": "UNIQUE (douban_id)"
+      },
+      {
+        "del": "c",
+        "key": "movie_sources_movie_id_fkey",
+        "tab": "movie_sources",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "movie_sources_pkey",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (movie_id)"
+      },
+      {
+        "del": " ",
+        "key": "source_digest_valid",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((sha256 ~ '^[0-9a-fA-F]{64}$'::text))"
+      },
+      {
+        "del": " ",
+        "key": "source_id_valid",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((douban_id ~ '^[1-9][0-9]*$'::text))"
+      },
+      {
+        "del": " ",
+        "key": "source_mode_valid",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((source_mode = ANY (ARRAY['offline'::text, 'online'::text])))"
+      },
+      {
+        "del": " ",
+        "key": "source_rating_valid",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK (((douban_rating > (0)::numeric) AND (douban_rating <= (rating_scale)::numeric)))"
+      },
+      {
+        "del": " ",
+        "key": "source_scale_valid",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((rating_scale = 10))"
+      },
+      {
+        "del": " ",
+        "key": "source_time_valid",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((time_basis = ANY (ARRAY['confirmed_file_mtime'::text, 'user_provided'::text, 'existing_sidecar'::text, 'request_time'::text, 'response_time'::text])))"
+      },
+      {
+        "del": " ",
+        "key": "source_url_valid",
+        "tab": "movie_sources",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((source_url = (('https://movie.douban.com/subject/'::text || douban_id) || '/'::text)))"
+      },
+      {
+        "del": "r",
+        "key": "movie_statuses_movie_id_fkey",
+        "tab": "movie_statuses",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id) ON DELETE RESTRICT"
+      },
+      {
+        "del": " ",
+        "key": "movie_statuses_pkey",
+        "tab": "movie_statuses",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (user_id, movie_id)"
+      },
+      {
+        "del": "c",
+        "key": "movie_statuses_user_id_fkey",
+        "tab": "movie_statuses",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "status_valid",
+        "tab": "movie_statuses",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((status = ANY (ARRAY['want'::text, 'watching'::text, 'watched'::text])))"
+      },
+      {
+        "del": " ",
+        "key": "movies_original_valid",
+        "tab": "movies",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK (((original_title IS NULL) OR (edge_trim(original_title) <> ''::text)))"
+      },
+      {
+        "del": " ",
+        "key": "movies_pkey",
+        "tab": "movies",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (movie_id)"
+      },
+      {
+        "del": " ",
+        "key": "movies_raw_present",
+        "tab": "movies",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(raw_title) <> ''::text))"
+      },
+      {
+        "del": " ",
+        "key": "movies_summary_present",
+        "tab": "movies",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(summary) <> ''::text))"
+      },
+      {
+        "del": " ",
+        "key": "movies_title_present",
+        "tab": "movies",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(title) <> ''::text))"
+      },
+      {
+        "del": " ",
+        "key": "movies_year_valid",
+        "tab": "movies",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK (((release_year >= 1888) AND (release_year <= 9999)))"
+      },
+      {
+        "del": "r",
+        "key": "ratings_movie_id_fkey",
+        "tab": "ratings",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id) ON DELETE RESTRICT"
+      },
+      {
+        "del": " ",
+        "key": "ratings_pkey",
+        "tab": "ratings",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (user_id, movie_id)"
+      },
+      {
+        "del": " ",
+        "key": "ratings_stars_valid",
+        "tab": "ratings",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((((stars >= (1)::numeric) AND (stars <= (5)::numeric)) AND (stars = trunc(stars))))"
+      },
+      {
+        "del": " ",
+        "key": "ratings_time_valid",
+        "tab": "ratings",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((updated_at >= created_at))"
+      },
+      {
+        "del": "c",
+        "key": "ratings_user_id_fkey",
+        "tab": "ratings",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "review_likes_pkey",
+        "tab": "review_likes",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (review_id, user_id)"
+      },
+      {
+        "del": "c",
+        "key": "review_likes_review_id_fkey",
+        "tab": "review_likes",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (review_id) REFERENCES reviews(review_id) ON DELETE CASCADE"
+      },
+      {
+        "del": "c",
+        "key": "review_likes_user_id_fkey",
+        "tab": "review_likes",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "reviews_body_present",
+        "tab": "reviews",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(body) <> ''::text))"
+      },
+      {
+        "del": "r",
+        "key": "reviews_movie_id_fkey",
+        "tab": "reviews",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id) ON DELETE RESTRICT"
+      },
+      {
+        "del": " ",
+        "key": "reviews_origin_valid",
+        "tab": "reviews",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK (((((origin = 'local'::text) AND (user_id IS NOT NULL) AND (source_id IS NULL) AND (published_at IS NOT NULL) AND (updated_at IS NOT NULL) AND (updated_at >= published_at)) OR ((origin = 'douban'::text) AND (user_id IS NULL) AND (source_id IS NOT NULL) AND (source_id ~ '^[1-9][0-9]*$'::text) AND (published_at IS NULL) AND (updated_at IS NULL))) IS TRUE))"
+      },
+      {
+        "del": " ",
+        "key": "reviews_pkey",
+        "tab": "reviews",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (review_id)"
+      },
+      {
+        "del": "r",
+        "key": "reviews_source_movie_id_fkey",
+        "tab": "reviews",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (source_movie_id) REFERENCES movie_sources(movie_id) ON DELETE RESTRICT"
+      },
+      {
+        "del": "c",
+        "key": "reviews_user_id_fkey",
+        "tab": "reviews",
+        "upd": "a",
+        "kind": "f",
+        "valid": true,
+        "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      },
+      {
+        "del": " ",
+        "key": "users_hash_present",
+        "tab": "users",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(password_hash) <> ''::text))"
+      },
+      {
+        "del": " ",
+        "key": "users_nickname_present",
+        "tab": "users",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((edge_trim(nickname) <> ''::text))"
+      },
+      {
+        "del": " ",
+        "key": "users_pkey",
+        "tab": "users",
+        "upd": " ",
+        "kind": "p",
+        "valid": true,
+        "definition": "PRIMARY KEY (user_id)"
+      },
+      {
+        "del": " ",
+        "key": "users_username_clean",
+        "tab": "users",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK (((username <> ''::text) AND (username = edge_trim(username))))"
+      },
+      {
+        "del": " ",
+        "key": "users_username_key",
+        "tab": "users",
+        "upd": " ",
+        "kind": "u",
+        "valid": true,
+        "definition": "UNIQUE (username)"
+      },
+      {
+        "del": " ",
+        "key": "users_version_valid",
+        "tab": "users",
+        "upd": " ",
+        "kind": "c",
+        "valid": true,
+        "definition": "CHECK ((session_version >= 0))"
+      }
+    ],
+    "views": {
+      "review_like_stats": " SELECT r.review_id,\n    count(l.user_id) AS like_count\n   FROM (reviews r\n     LEFT JOIN review_likes l ON ((l.review_id = r.review_id)))\n  GROUP BY r.review_id;",
+      "movie_rating_stats": " SELECT m.movie_id,\n    avg(r.stars) AS average_rating,\n    count(r.user_id) AS rating_count,\n    count(*) FILTER (WHERE (r.stars = (1)::numeric)) AS star_1,\n    count(*) FILTER (WHERE (r.stars = (2)::numeric)) AS star_2,\n    count(*) FILTER (WHERE (r.stars = (3)::numeric)) AS star_3,\n    count(*) FILTER (WHERE (r.stars = (4)::numeric)) AS star_4,\n    count(*) FILTER (WHERE (r.stars = (5)::numeric)) AS star_5\n   FROM (movies m\n     LEFT JOIN ratings r ON ((r.movie_id = m.movie_id)))\n  GROUP BY m.movie_id;"
+    },
+    "tables": [
+      "directors",
+      "follows",
+      "genres",
+      "movie_directors",
+      "movie_genres",
+      "movie_list_items",
+      "movie_lists",
+      "movie_sources",
+      "movie_statuses",
+      "movies",
+      "ratings",
+      "review_likes",
+      "reviews",
+      "users"
+    ],
+    "columns": [
+      {
+        "col": "director_id",
+        "pos": 1,
+        "tab": "directors",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": "a"
+      },
+      {
+        "col": "name",
+        "pos": 2,
+        "tab": "directors",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "follower_id",
+        "pos": 1,
+        "tab": "follows",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "followed_id",
+        "pos": 2,
+        "tab": "follows",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "created_at",
+        "pos": 3,
+        "tab": "follows",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "genre_id",
+        "pos": 1,
+        "tab": "genres",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": "a"
+      },
+      {
+        "col": "name",
+        "pos": 2,
+        "tab": "genres",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "movie_id",
+        "pos": 1,
+        "tab": "movie_directors",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "director_id",
+        "pos": 2,
+        "tab": "movie_directors",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "billing_order",
+        "pos": 3,
+        "tab": "movie_directors",
+        "typ": "smallint",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "movie_id",
+        "pos": 1,
+        "tab": "movie_genres",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "genre_id",
+        "pos": 2,
+        "tab": "movie_genres",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "list_id",
+        "pos": 1,
+        "tab": "movie_list_items",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "movie_id",
+        "pos": 2,
+        "tab": "movie_list_items",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "recommendation",
+        "pos": 3,
+        "tab": "movie_list_items",
+        "typ": "text",
+        "required": false,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "added_at",
+        "pos": 4,
+        "tab": "movie_list_items",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "list_id",
+        "pos": 1,
+        "tab": "movie_lists",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": "a"
+      },
+      {
+        "col": "owner_id",
+        "pos": 2,
+        "tab": "movie_lists",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "name",
+        "pos": 3,
+        "tab": "movie_lists",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "description",
+        "pos": 4,
+        "tab": "movie_lists",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": "''::text",
+        "identity_kind": ""
+      },
+      {
+        "col": "created_at",
+        "pos": 5,
+        "tab": "movie_lists",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "movie_id",
+        "pos": 1,
+        "tab": "movie_sources",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "douban_id",
+        "pos": 2,
+        "tab": "movie_sources",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "source_url",
+        "pos": 3,
+        "tab": "movie_sources",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "source_mode",
+        "pos": 4,
+        "tab": "movie_sources",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "captured_at",
+        "pos": 5,
+        "tab": "movie_sources",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "time_basis",
+        "pos": 6,
+        "tab": "movie_sources",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "sha256",
+        "pos": 7,
+        "tab": "movie_sources",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "douban_rating",
+        "pos": 8,
+        "tab": "movie_sources",
+        "typ": "numeric",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "rating_scale",
+        "pos": 9,
+        "tab": "movie_sources",
+        "typ": "smallint",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "user_id",
+        "pos": 1,
+        "tab": "movie_statuses",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "movie_id",
+        "pos": 2,
+        "tab": "movie_statuses",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "status",
+        "pos": 3,
+        "tab": "movie_statuses",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "updated_at",
+        "pos": 4,
+        "tab": "movie_statuses",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "movie_id",
+        "pos": 1,
+        "tab": "movies",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": "a"
+      },
+      {
+        "col": "title",
+        "pos": 2,
+        "tab": "movies",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "raw_title",
+        "pos": 3,
+        "tab": "movies",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "original_title",
+        "pos": 4,
+        "tab": "movies",
+        "typ": "text",
+        "required": false,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "release_year",
+        "pos": 5,
+        "tab": "movies",
+        "typ": "smallint",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "summary",
+        "pos": 6,
+        "tab": "movies",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "user_id",
+        "pos": 1,
+        "tab": "ratings",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "movie_id",
+        "pos": 2,
+        "tab": "ratings",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "stars",
+        "pos": 3,
+        "tab": "ratings",
+        "typ": "numeric",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "created_at",
+        "pos": 4,
+        "tab": "ratings",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "updated_at",
+        "pos": 5,
+        "tab": "ratings",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "review_id",
+        "pos": 1,
+        "tab": "review_likes",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "user_id",
+        "pos": 2,
+        "tab": "review_likes",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "created_at",
+        "pos": 3,
+        "tab": "review_likes",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "review_id",
+        "pos": 1,
+        "tab": "reviews",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": "a"
+      },
+      {
+        "col": "movie_id",
+        "pos": 2,
+        "tab": "reviews",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "origin",
+        "pos": 3,
+        "tab": "reviews",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "user_id",
+        "pos": 4,
+        "tab": "reviews",
+        "typ": "integer",
+        "required": false,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "source_id",
+        "pos": 5,
+        "tab": "reviews",
+        "typ": "text",
+        "required": false,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "body",
+        "pos": 6,
+        "tab": "reviews",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "published_at",
+        "pos": 7,
+        "tab": "reviews",
+        "typ": "timestamp with time zone",
+        "required": false,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "updated_at",
+        "pos": 8,
+        "tab": "reviews",
+        "typ": "timestamp with time zone",
+        "required": false,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "source_movie_id",
+        "pos": 9,
+        "tab": "reviews",
+        "typ": "integer",
+        "required": false,
+        "generated": "s",
+        "expression": "\nCASE\n    WHEN (origin = 'douban'::text) THEN movie_id\n    ELSE NULL::integer\nEND",
+        "identity_kind": ""
+      },
+      {
+        "col": "user_id",
+        "pos": 1,
+        "tab": "users",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": "a"
+      },
+      {
+        "col": "username",
+        "pos": 2,
+        "tab": "users",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "password_hash",
+        "pos": 3,
+        "tab": "users",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "nickname",
+        "pos": 4,
+        "tab": "users",
+        "typ": "text",
+        "required": true,
+        "generated": "",
+        "expression": null,
+        "identity_kind": ""
+      },
+      {
+        "col": "registered_at",
+        "pos": 5,
+        "tab": "users",
+        "typ": "timestamp with time zone",
+        "required": true,
+        "generated": "",
+        "expression": "now()",
+        "identity_kind": ""
+      },
+      {
+        "col": "session_version",
+        "pos": 6,
+        "tab": "users",
+        "typ": "integer",
+        "required": true,
+        "generated": "",
+        "expression": "0",
+        "identity_kind": ""
+      }
+    ],
+    "indexes": [
+      {
+        "pk": false,
+        "uq": true,
+        "tab": "movie_directors",
+        "name": "billing_position_unique",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX billing_position_unique ON public.movie_directors USING btree (movie_id, billing_order)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "directors",
+        "name": "directors_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX directors_pkey ON public.directors USING btree (director_id)"
+      },
+      {
+        "pk": false,
+        "uq": false,
+        "tab": "follows",
+        "name": "followers_idx",
+        "valid": true,
+        "definition": "CREATE INDEX followers_idx ON public.follows USING btree (followed_id, follower_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "follows",
+        "name": "follows_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX follows_pkey ON public.follows USING btree (follower_id, followed_id)"
+      },
+      {
+        "pk": false,
+        "uq": false,
+        "tab": "movie_genres",
+        "name": "genres_movies_idx",
+        "valid": true,
+        "definition": "CREATE INDEX genres_movies_idx ON public.movie_genres USING btree (genre_id, movie_id)"
+      },
+      {
+        "pk": false,
+        "uq": true,
+        "tab": "genres",
+        "name": "genres_name_key",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX genres_name_key ON public.genres USING btree (name)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "genres",
+        "name": "genres_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX genres_pkey ON public.genres USING btree (genre_id)"
+      },
+      {
+        "pk": false,
+        "uq": false,
+        "tab": "movie_lists",
+        "name": "lists_owner_idx",
+        "valid": true,
+        "definition": "CREATE INDEX lists_owner_idx ON public.movie_lists USING btree (owner_id, created_at DESC, list_id DESC)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "movie_directors",
+        "name": "movie_directors_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movie_directors_pkey ON public.movie_directors USING btree (movie_id, director_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "movie_genres",
+        "name": "movie_genres_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movie_genres_pkey ON public.movie_genres USING btree (movie_id, genre_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "movie_list_items",
+        "name": "movie_list_items_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movie_list_items_pkey ON public.movie_list_items USING btree (list_id, movie_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "movie_lists",
+        "name": "movie_lists_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movie_lists_pkey ON public.movie_lists USING btree (list_id)"
+      },
+      {
+        "pk": false,
+        "uq": true,
+        "tab": "movie_sources",
+        "name": "movie_sources_douban_id_key",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movie_sources_douban_id_key ON public.movie_sources USING btree (douban_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "movie_sources",
+        "name": "movie_sources_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movie_sources_pkey ON public.movie_sources USING btree (movie_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "movie_statuses",
+        "name": "movie_statuses_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movie_statuses_pkey ON public.movie_statuses USING btree (user_id, movie_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "movies",
+        "name": "movies_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX movies_pkey ON public.movies USING btree (movie_id)"
+      },
+      {
+        "pk": false,
+        "uq": false,
+        "tab": "movies",
+        "name": "movies_title_idx",
+        "valid": true,
+        "definition": "CREATE INDEX movies_title_idx ON public.movies USING btree (title)"
+      },
+      {
+        "pk": false,
+        "uq": false,
+        "tab": "ratings",
+        "name": "ratings_movie_idx",
+        "valid": true,
+        "definition": "CREATE INDEX ratings_movie_idx ON public.ratings USING btree (movie_id, stars)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "ratings",
+        "name": "ratings_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX ratings_pkey ON public.ratings USING btree (user_id, movie_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "review_likes",
+        "name": "review_likes_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX review_likes_pkey ON public.review_likes USING btree (review_id, user_id)"
+      },
+      {
+        "pk": false,
+        "uq": false,
+        "tab": "reviews",
+        "name": "reviews_author_idx",
+        "valid": true,
+        "definition": "CREATE INDEX reviews_author_idx ON public.reviews USING btree (user_id, published_at DESC, review_id DESC) WHERE (origin = 'local'::text)"
+      },
+      {
+        "pk": false,
+        "uq": true,
+        "tab": "reviews",
+        "name": "reviews_external_uidx",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX reviews_external_uidx ON public.reviews USING btree (source_id) WHERE (origin = 'douban'::text)"
+      },
+      {
+        "pk": false,
+        "uq": false,
+        "tab": "reviews",
+        "name": "reviews_movie_idx",
+        "valid": true,
+        "definition": "CREATE INDEX reviews_movie_idx ON public.reviews USING btree (movie_id, published_at DESC NULLS LAST, review_id DESC)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "reviews",
+        "name": "reviews_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (review_id)"
+      },
+      {
+        "pk": true,
+        "uq": true,
+        "tab": "users",
+        "name": "users_pkey",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (user_id)"
+      },
+      {
+        "pk": false,
+        "uq": true,
+        "tab": "users",
+        "name": "users_username_key",
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX users_username_key ON public.users USING btree (username)"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "UPDATE",
+        "qual": "(origin = 'local'::text)",
+        "roles": [
+          "lab_app"
+        ],
+        "tablename": "reviews",
+        "permissive": "PERMISSIVE",
+        "policyname": "edit_local",
+        "schemaname": "public",
+        "with_check": "(origin = 'local'::text)"
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "lab_import"
+        ],
+        "tablename": "reviews",
+        "permissive": "PERMISSIVE",
+        "policyname": "import_external",
+        "schemaname": "public",
+        "with_check": "(origin = 'douban'::text)"
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "lab_app"
+        ],
+        "tablename": "reviews",
+        "permissive": "PERMISSIVE",
+        "policyname": "publish_local",
+        "schemaname": "public",
+        "with_check": "(origin = 'local'::text)"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "lab_app",
+          "lab_import"
+        ],
+        "tablename": "reviews",
+        "permissive": "PERMISSIVE",
+        "policyname": "read_reviews",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "(origin = 'local'::text)",
+        "roles": [
+          "lab_app"
+        ],
+        "tablename": "reviews",
+        "permissive": "PERMISSIVE",
+        "policyname": "remove_local",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "tab": "review_likes",
+        "name": "review_likes_guard",
+        "owner": "lab_owner",
+        "definer": true,
+        "enabled": "O",
+        "settings": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "definition": "CREATE TRIGGER review_likes_guard BEFORE INSERT OR UPDATE ON public.review_likes FOR EACH ROW EXECUTE FUNCTION guard_like()"
+      },
+      {
+        "tab": "reviews",
+        "name": "reviews_identity_guard",
+        "owner": "lab_owner",
+        "definer": false,
+        "enabled": "O",
+        "settings": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "definition": "CREATE TRIGGER reviews_identity_guard BEFORE UPDATE ON public.reviews FOR EACH ROW EXECUTE FUNCTION guard_review_identity()"
+      }
+    ]
+  },
+  "fixtures": "BEGIN\r\nINSERT 0 24\r\nINSERT 0 12\r\nINSERT 0 2\r\nINSERT 0 3\r\nINSERT 0 1\r\nINSERT 0 1\r\nCOMMIT",
+  "schema_access": [
+    [
+      "public",
+      "lab_bootstrap",
+      "lab_app",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "public",
+      "lab_bootstrap",
+      "lab_import",
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      "public",
+      "lab_bootstrap",
+      "lab_owner",
+      true,
+      true,
+      true,
+      false
+    ]
+  ],
+  "view_columns": [
+    [
+      "movie_rating_stats",
+      "movie_id",
+      "integer"
+    ],
+    [
+      "movie_rating_stats",
+      "average_rating",
+      "numeric"
+    ],
+    [
+      "movie_rating_stats",
+      "rating_count",
+      "bigint"
+    ],
+    [
+      "movie_rating_stats",
+      "star_1",
+      "bigint"
+    ],
+    [
+      "movie_rating_stats",
+      "star_2",
+      "bigint"
+    ],
+    [
+      "movie_rating_stats",
+      "star_3",
+      "bigint"
+    ],
+    [
+      "movie_rating_stats",
+      "star_4",
+      "bigint"
+    ],
+    [
+      "movie_rating_stats",
+      "star_5",
+      "bigint"
+    ],
+    [
+      "review_like_stats",
+      "review_id",
+      "integer"
+    ],
+    [
+      "review_like_stats",
+      "like_count",
+      "bigint"
+    ]
+  ],
+  "functions": [
+    [
+      "edge_trim",
+      "CREATE OR REPLACE FUNCTION public.edge_trim(text)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE PARALLEL SAFE STRICT\n SET search_path TO 'pg_catalog'\nAS $function$\n  SELECT btrim($1, E' \\t\\n\\r\\f' || chr(11) ||\n    U&'\\0085\\00A0\\1680\\180E\\2000\\2001\\2002\\2003\\2004\\2005\\2006\\2007\\2008\\2009\\200A\\200B\\200C\\200D\\2028\\2029\\202F\\205F\\2060\\3000\\FEFF')\n$function$\n",
+      "lab_owner",
+      false
+    ],
+    [
+      "guard_like",
+      "CREATE OR REPLACE FUNCTION public.guard_like()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nDECLARE\n    author integer;\n    kind text;\nBEGIN\n    IF TG_OP = 'UPDATE' AND\n       ROW(NEW.review_id, NEW.user_id) IS DISTINCT FROM ROW(OLD.review_id, OLD.user_id) THEN\n        RAISE EXCEPTION 'delete and insert to change a like'\n            USING ERRCODE = 'P5102', CONSTRAINT = 'like_identity_fixed';\n    END IF;\n    SELECT r.user_id, r.origin INTO author, kind\n    FROM public.reviews AS r WHERE r.review_id = NEW.review_id FOR SHARE;\n    IF NOT FOUND THEN\n        RETURN NEW;  -- 交给外键报告缺失的目标\n    END IF;\n    IF kind IS DISTINCT FROM 'local' OR author IS NULL THEN\n        RAISE EXCEPTION 'a local review is required'\n            USING ERRCODE = 'P5103', CONSTRAINT = 'like_local_only';\n    END IF;\n    IF author = NEW.user_id THEN\n        RAISE EXCEPTION 'cannot like own review'\n            USING ERRCODE = 'P5104', CONSTRAINT = 'like_not_self';\n    END IF;\n    RETURN NEW;\nEND;\n$function$\n",
+      "lab_owner",
+      true
+    ],
+    [
+      "guard_review_identity",
+      "CREATE OR REPLACE FUNCTION public.guard_review_identity()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nBEGIN\n    IF ROW(NEW.review_id, NEW.user_id, NEW.movie_id, NEW.origin, NEW.source_id, NEW.published_at)\n       IS DISTINCT FROM\n       ROW(OLD.review_id, OLD.user_id, OLD.movie_id, OLD.origin, OLD.source_id, OLD.published_at) THEN\n        RAISE EXCEPTION 'review identity or publication time changed'\n            USING ERRCODE = 'P5101', CONSTRAINT = 'review_identity_fixed';\n    END IF;\n    RETURN NEW;\nEND;\n$function$\n",
+      "lab_owner",
+      false
+    ]
+  ],
+  "dependencies": [
+    [
+      "movie_id",
+      "pg_class",
+      "a"
+    ],
+    [
+      "origin",
+      "pg_class",
+      "a"
+    ]
+  ],
+  "privileges": [
+    [
+      "lab_app",
+      "directors",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "follows",
+      [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "genres",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "movie_directors",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "movie_genres",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "movie_list_items",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      [
+        "list_id",
+        "movie_id",
+        "recommendation",
+        "added_at"
+      ]
+    ],
+    [
+      "lab_app",
+      "movie_lists",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      [
+        "list_id",
+        "owner_id",
+        "name",
+        "description",
+        "created_at"
+      ]
+    ],
+    [
+      "lab_app",
+      "movie_rating_stats",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "movie_sources",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "movie_statuses",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      [
+        "user_id",
+        "movie_id",
+        "status",
+        "updated_at"
+      ]
+    ],
+    [
+      "lab_app",
+      "movies",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "ratings",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      [
+        "user_id",
+        "movie_id",
+        "stars",
+        "created_at",
+        "updated_at"
+      ]
+    ],
+    [
+      "lab_app",
+      "review_like_stats",
+      [
+        "SELECT"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "review_likes",
+      [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      []
+    ],
+    [
+      "lab_app",
+      "reviews",
+      [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      [
+        "body",
+        "updated_at"
+      ]
+    ],
+    [
+      "lab_app",
+      "users",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      [
+        "user_id",
+        "username",
+        "password_hash",
+        "nickname",
+        "registered_at",
+        "session_version"
+      ]
+    ],
+    [
+      "lab_import",
+      "directors",
+      [
+        "SELECT",
+        "INSERT"
+      ],
+      []
+    ],
+    [
+      "lab_import",
+      "follows",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "genres",
+      [
+        "SELECT",
+        "INSERT"
+      ],
+      []
+    ],
+    [
+      "lab_import",
+      "movie_directors",
+      [
+        "SELECT",
+        "INSERT"
+      ],
+      []
+    ],
+    [
+      "lab_import",
+      "movie_genres",
+      [
+        "SELECT",
+        "INSERT"
+      ],
+      []
+    ],
+    [
+      "lab_import",
+      "movie_list_items",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "movie_lists",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "movie_rating_stats",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "movie_sources",
+      [
+        "SELECT",
+        "INSERT"
+      ],
+      []
+    ],
+    [
+      "lab_import",
+      "movie_statuses",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "movies",
+      [
+        "SELECT",
+        "INSERT"
+      ],
+      []
+    ],
+    [
+      "lab_import",
+      "ratings",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "review_like_stats",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "review_likes",
+      [],
+      []
+    ],
+    [
+      "lab_import",
+      "reviews",
+      [
+        "SELECT",
+        "INSERT"
+      ],
+      []
+    ],
+    [
+      "lab_import",
+      "users",
+      [],
+      []
+    ],
+    [
+      "lab_owner",
+      "directors",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "director_id",
+        "name"
+      ]
+    ],
+    [
+      "lab_owner",
+      "follows",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "follower_id",
+        "followed_id",
+        "created_at"
+      ]
+    ],
+    [
+      "lab_owner",
+      "genres",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "genre_id",
+        "name"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movie_directors",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "movie_id",
+        "director_id",
+        "billing_order"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movie_genres",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "movie_id",
+        "genre_id"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movie_list_items",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "list_id",
+        "movie_id",
+        "recommendation",
+        "added_at"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movie_lists",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "list_id",
+        "owner_id",
+        "name",
+        "description",
+        "created_at"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movie_rating_stats",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "movie_id",
+        "average_rating",
+        "rating_count",
+        "star_1",
+        "star_2",
+        "star_3",
+        "star_4",
+        "star_5"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movie_sources",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "movie_id",
+        "douban_id",
+        "source_url",
+        "source_mode",
+        "captured_at",
+        "time_basis",
+        "sha256",
+        "douban_rating",
+        "rating_scale"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movie_statuses",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "user_id",
+        "movie_id",
+        "status",
+        "updated_at"
+      ]
+    ],
+    [
+      "lab_owner",
+      "movies",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "movie_id",
+        "title",
+        "raw_title",
+        "original_title",
+        "release_year",
+        "summary"
+      ]
+    ],
+    [
+      "lab_owner",
+      "ratings",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "user_id",
+        "movie_id",
+        "stars",
+        "created_at",
+        "updated_at"
+      ]
+    ],
+    [
+      "lab_owner",
+      "review_like_stats",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "review_id",
+        "like_count"
+      ]
+    ],
+    [
+      "lab_owner",
+      "review_likes",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "review_id",
+        "user_id",
+        "created_at"
+      ]
+    ],
+    [
+      "lab_owner",
+      "reviews",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "review_id",
+        "movie_id",
+        "origin",
+        "user_id",
+        "source_id",
+        "body",
+        "published_at",
+        "updated_at",
+        "source_movie_id"
+      ]
+    ],
+    [
+      "lab_owner",
+      "users",
+      [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "REFERENCES",
+        "TRIGGER"
+      ],
+      [
+        "user_id",
+        "username",
+        "password_hash",
+        "nickname",
+        "registered_at",
+        "session_version"
+      ]
+    ]
+  ],
+  "independent_counts": [
+    [
+      "tables",
+      14
+    ],
+    [
+      "columns",
+      63
+    ],
+    [
+      "nullable",
+      7
+    ],
+    [
+      "constraint_c",
+      27
+    ],
+    [
+      "constraint_f",
+      19
+    ],
+    [
+      "constraint_p",
+      14
+    ],
+    [
+      "constraint_u",
+      4
+    ],
+    [
+      "delete_c",
+      12
+    ],
+    [
+      "delete_r",
+      7
+    ],
+    [
+      "indexes",
+      26
+    ],
+    [
+      "triggers",
+      2
+    ],
+    [
+      "views",
+      2
+    ]
+  ],
+  "fixture_rows": {
+    "directors": 2,
+    "follows": 1,
+    "genres": 3,
+    "movie_directors": 2,
+    "movie_genres": 3,
+    "movie_list_items": 1,
+    "movie_lists": 1,
+    "movie_sources": 3,
+    "movie_statuses": 1,
+    "movies": 11,
+    "ratings": 31,
+    "review_likes": 3,
+    "reviews": 7,
+    "users": 24
+  },
+  "plan_session": [
+    "xdb_check_a",
+    "lab_app",
+    "public",
+    "on"
+  ],
+  "queries": {
+    "by_genre": {
+      "sql": "SELECT m.movie_id, m.title\nFROM movie_genres g JOIN movies m USING (movie_id)\nWHERE g.genre_id = 101 ORDER BY m.movie_id",
+      "rows": [
+        [
+          101,
+          "同名测试片"
+        ]
+      ],
+      "plan": [
+        "Sort  (cost=2.21..2.21 rows=1 width=20) (actual time=0.026..0.027 rows=1 loops=1)",
+        "  Sort Key: m.movie_id",
+        "  Sort Method: quicksort  Memory: 25kB",
+        "  Buffers: shared hit=2",
+        "  ->  Hash Join  (cost=1.05..2.20 rows=1 width=20) (actual time=0.022..0.024 rows=1 loops=1)",
+        "        Hash Cond: (m.movie_id = g.movie_id)",
+        "        Buffers: shared hit=2",
+        "        ->  Seq Scan on movies m  (cost=0.00..1.11 rows=11 width=20) (actual time=0.005..0.006 rows=11 loops=1)",
+        "              Buffers: shared hit=1",
+        "        ->  Hash  (cost=1.04..1.04 rows=1 width=4) (actual time=0.008..0.008 rows=1 loops=1)",
+        "              Buckets: 1024  Batches: 1  Memory Usage: 9kB",
+        "              Buffers: shared hit=1",
+        "              ->  Seq Scan on movie_genres g  (cost=0.00..1.04 rows=1 width=4) (actual time=0.004..0.005 rows=1 loops=1)",
+        "                    Filter: (genre_id = 101)",
+        "                    Rows Removed by Filter: 2",
+        "                    Buffers: shared hit=1",
+        "Planning:",
+        "  Buffers: shared hit=4",
+        "Planning Time: 0.111 ms",
+        "Execution Time: 0.041 ms"
+      ]
+    },
+    "by_movie": {
+      "sql": "SELECT review_id, published_at\nFROM reviews WHERE movie_id = 101\nORDER BY published_at DESC NULLS LAST, review_id DESC",
+      "rows": [
+        [
+          26,
+          "2026-12-25 08:25:47.359942+00:00"
+        ],
+        [
+          25,
+          "2026-12-25 08:25:47.359942+00:00"
+        ],
+        [
+          24,
+          "2026-12-25 08:25:47.359942+00:00"
+        ],
+        [
+          23,
+          "2026-12-25 08:25:47.359942+00:00"
+        ]
+      ],
+      "plan": [
+        "Sort  (cost=1.13..1.14 rows=4 width=12) (actual time=0.012..0.013 rows=4 loops=1)",
+        "  Sort Key: published_at DESC NULLS LAST, review_id DESC",
+        "  Sort Method: quicksort  Memory: 25kB",
+        "  Buffers: shared hit=1",
+        "  ->  Seq Scan on reviews  (cost=0.00..1.09 rows=4 width=12) (actual time=0.006..0.006 rows=4 loops=1)",
+        "        Filter: (movie_id = 101)",
+        "        Rows Removed by Filter: 3",
+        "        Buffers: shared hit=1",
+        "Planning Time: 0.047 ms",
+        "Execution Time: 0.018 ms"
+      ]
+    },
+    "fans": {
+      "sql": "SELECT follower_id FROM follows\nWHERE followed_id = 101 ORDER BY follower_id",
+      "rows": [
+        [
+          102
+        ]
+      ],
+      "plan": [
+        "Sort  (cost=1.02..1.03 rows=1 width=4) (actual time=0.005..0.006 rows=1 loops=1)",
+        "  Sort Key: follower_id",
+        "  Sort Method: quicksort  Memory: 25kB",
+        "  Buffers: shared hit=1",
+        "  ->  Seq Scan on follows  (cost=0.00..1.01 rows=1 width=4) (actual time=0.004..0.004 rows=1 loops=1)",
+        "        Filter: (followed_id = 101)",
+        "        Buffers: shared hit=1",
+        "Planning Time: 0.031 ms",
+        "Execution Time: 0.010 ms"
+      ]
+    },
+    "votes": {
+      "sql": "SELECT movie_id, average_rating, rating_count,\n       star_1, star_2, star_3, star_4, star_5\nFROM movie_rating_stats WHERE movie_id = 101",
+      "rows": [
+        [
+          101,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "likes": {
+      "sql": "SELECT r.review_id, r.origin, s.like_count\nFROM reviews r JOIN review_like_stats s USING (review_id)\nWHERE r.movie_id = 103 ORDER BY r.review_id",
+      "rows": [
+        [
+          7,
+          "local",
+          1
+        ],
+        [
+          9,
+          "douban",
+          0
+        ]
+      ]
+    },
+    "ranking": {
+      "sql": "SELECT movie_id, average_rating, rating_count\nFROM public.movie_rating_stats\nWHERE rating_count > 0\nORDER BY average_rating DESC, rating_count DESC, movie_id ASC",
+      "rows": [
+        [
+          104,
+          "3.5000000000000000",
+          12
+        ],
+        [
+          106,
+          "3.5000000000000000",
+          2
+        ],
+        [
+          107,
+          "3.5000000000000000",
+          2
+        ],
+        [
+          105,
+          "3.4666666666666667",
+          15
+        ]
+      ]
+    },
+    "titles": {
+      "sql": "SELECT movie_id, title, raw_title, original_title,\n       CASE WHEN original_title IS NULL THEN 'unsplit' ELSE 'explicit' END AS title_status\nFROM public.movies ORDER BY movie_id",
+      "rows": [
+        [
+          101,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          102,
+          "同名测试片",
+          "同名测试片",
+          "Example",
+          "explicit"
+        ],
+        [
+          103,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          104,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          105,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          106,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          107,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          108,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          109,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          110,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ],
+        [
+          111,
+          "同名测试片",
+          "同名测试片",
+          null,
+          "unsplit"
+        ]
+      ]
+    }
+  },
+  "temporary_cluster_removed": true,
+  "catalog_deltas": [],
+  "groups": {
+    "D01": 2,
+    "D02": 38,
+    "D03": 39,
+    "D04": 22,
+    "D05": 23,
+    "D06": 27,
+    "D07": 17,
+    "D08": 29,
+    "D09": 20
+  },
+  "rejections": 98,
+  "case_deltas": [],
+  "seconds": 13.787
+}

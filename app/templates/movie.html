@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% macro movie_fields(back=here) %}{{hidden(back)}}<input type="hidden" name="movie_id" value="{{m.movie_id}}">{% endmacro %}
+{% block main %}
+<div class="crumb"><a href="/">电影</a> / {{m.title|compact}}</div>
+<div class="columns">
+<div>
+<div class="intro">{{poster(m)}}<div><h1>{{m.title}}</h1>
+<p class="muted">{{m.release_year}} 年</p>
+<p>导演　{{m.directors|join('、')}}</p>
+<div class="tags">{% for g in m.genres %}<a href="/?{{urlencode({'genre':g})}}">{{g}}</a>{% endfor %}</div>
+<p class="source">豆瓣初始评分　<strong class="star">{{m.douban_rating if m.douban_rating is not none else '—'}}</strong> / {{m.rating_scale or 10}} 分</p>
+</div></div>
+<section><h2>剧情简介</h2><div class="prose">{{m.summary}}</div></section>
+</div>
+<aside>
+<div class="panel stats"><h2>站内评分</h2>
+<p><strong class="score">{{'%.2f'|format(m.average_rating) if m.rating_count else '暂无评分'}}</strong> / 5 星　{{m.rating_count}} 人评分</p>
+{% for n in range(5,0,-1) %}{% set count=m['star_' ~ n] %}<div class="dist">{{n}} 星 <progress max="{{m.rating_count or 1}}" value="{{count}}"></progress><span>{{count}} 人</span></div>{% endfor %}
+</div>
+<div class="panel tools">
+{% if user %}
+<div class="between"><h3>观看状态</h3>{% if mine.status %}<form method="post" action="/actions/clear-status">{{movie_fields()}}<button class="text">清除状态</button></form>{% endif %}</div>
+<form method="post" action="/actions/status" class="row">{{movie_fields()}}
+{% for key,name in statuses.items() %}<button name="status" value="{{key}}" aria-pressed="{{'true' if mine.status==key else 'false'}}" class="{{'outline' if mine.status!=key}}">{{name}}</button>{% endfor %}</form>
+<div class="between"><h3>我的评分</h3>{% if mine.stars %}<form method="post" action="/actions/unrate">{{movie_fields()}}<button class="text">撤销评分</button></form>{% endif %}</div>
+<form method="post" class="row" action="/actions/{{'rerate' if mine.stars else 'rate'}}">{{movie_fields()}}
+<select name="stars" aria-label="星级" required><option value="">选择星级</option>
+{% for n in range(5,0,-1) %}<option value="{{n}}" {{'selected' if mine.stars==n}}>{{n}} 星</option>{% endfor %}</select>
+<button>{{'修改评分' if mine.stars else '提交评分'}}</button></form>
+<details><summary>加入片单</summary>
+{% if choices %}<form method="post" action="/actions/collect">{{movie_fields()}}
+<select name="list_id" aria-label="选择片单">{% for id,name in choices %}<option value="{{id}}">{{name}} · #{{id}}</option>{% endfor %}</select>
+<input name="recommendation" aria-label="推荐语" placeholder="推荐语（选填）"><button>确认加入</button></form>{% endif %}
+<a href="/lists?new=1#new">创建新片单</a></details>
+{% else %}<a href="/login?{{urlencode({'next':here})}}">登录后标记、评分或写短评 →</a>{% endif %}
+</div></aside>
+</div>
+<section id="reviews"><h2>全部短评 <small>{{m.review_count}}</small></h2>
+{% if user %}<form method="post" action="/actions/review" class="compose">{{movie_fields()}}
+<textarea name="body" aria-label="短评正文" placeholder="写下你的观影感受…" required></textarea><button>发表短评</button></form>{% endif %}
+{% for r in result['items'] %}
+<article class="review" id="r{{r.review_id}}">
+<div class="between">
+{% if r.origin=='douban' %}<span class="muted">豆瓣示例短评 · {{r.source_id}}</span>
+{% else %}<span><a href="/people/{{r.author_id}}">{{r.nickname}}</a>　<small>{{r.published_at|localtime}}</small></span>{% endif %}
+{% if user and r.author_id and r.author_id!=user.user_id %}
+<form method="post" action="/actions/{{'unlike' if r.review_id in liked else 'like'}}">{{hidden(here ~ '#r' ~ r.review_id)}}
+<input name="review_id" type="hidden" value="{{r.review_id}}"><button class="outline">{{'取消有用' if r.review_id in liked else '有用'}} {{r.like_count}}</button></form>
+{% else %}<small>有用 {{r.like_count}}</small>{% endif %}
+</div>
+<p class="prose">{{r.body}}</p>
+{% if user and r.author_id==user.user_id %}
+<details><summary>编辑短评</summary>
+<form method="post" action="/actions/edit-review">{{hidden(here ~ '#r' ~ r.review_id)}}<input type="hidden" name="review_id" value="{{r.review_id}}">
+<textarea name="body" aria-label="编辑正文" required>{{r.body}}</textarea><button>保存短评</button></form>
+<form method="post" action="/actions/delete-review">{{hidden('/movies/' ~ m.movie_id ~ '#reviews')}}<input type="hidden" name="review_id" value="{{r.review_id}}"><button class="danger">删除短评</button></form></details>
+{% endif %}</article>
+{% else %}<p class="empty">暂无短评</p>{% endfor %}
+{{pagination(result,{},'#reviews')}}</section>
+{% endblock %}

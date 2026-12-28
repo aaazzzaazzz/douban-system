@@ -1,0 +1,342 @@
+{
+  "before": {
+    "movies": 10,
+    "unique_movie_ids": 10,
+    "duplicate_movies": 0,
+    "comments": 30,
+    "unique_comment_ids": 30,
+    "duplicate_comments": 0,
+    "unique_director_names": 10,
+    "director_links": 10,
+    "unique_genres": 15,
+    "genre_links": 29,
+    "genre_counts": {
+      "冒险": 1,
+      "剧情": 10,
+      "动作": 1,
+      "动画": 1,
+      "历史": 1,
+      "同性": 1,
+      "喜剧": 1,
+      "奇幻": 1,
+      "悬疑": 1,
+      "惊悚": 1,
+      "战争": 2,
+      "爱情": 3,
+      "犯罪": 3,
+      "科幻": 1,
+      "音乐": 1
+    },
+    "missing_fields": 0,
+    "missing_by_field": {
+      "douban_id": 0,
+      "title": 0,
+      "year_or_date": 0,
+      "directors": 0,
+      "genres": 0,
+      "summary": 0,
+      "douban_rating": 0,
+      "rating_scale": 0,
+      "comments": 0,
+      "source_url": 0,
+      "source_mode": 0,
+      "captured_at": 0,
+      "time_basis": 0,
+      "sha256": 0,
+      "comments.source_id": 0,
+      "comments.text": 0
+    },
+    "invalid_ratings": 0,
+    "invalid_years": 0,
+    "empty_genres": 0,
+    "no_directors": 0,
+    "no_comments": 0
+  },
+  "after": {
+    "movies": 10,
+    "unique_movie_ids": 10,
+    "duplicate_movies": 0,
+    "comments": 30,
+    "unique_comment_ids": 30,
+    "duplicate_comments": 0,
+    "unique_director_names": 10,
+    "director_links": 10,
+    "unique_genres": 15,
+    "genre_links": 29,
+    "genre_counts": {
+      "冒险": 1,
+      "剧情": 10,
+      "动作": 1,
+      "动画": 1,
+      "历史": 1,
+      "同性": 1,
+      "喜剧": 1,
+      "奇幻": 1,
+      "悬疑": 1,
+      "惊悚": 1,
+      "战争": 2,
+      "爱情": 3,
+      "犯罪": 3,
+      "科幻": 1,
+      "音乐": 1
+    },
+    "missing_fields": 0,
+    "missing_by_field": {
+      "douban_id": 0,
+      "title": 0,
+      "release_year": 0,
+      "directors": 0,
+      "genres": 0,
+      "summary": 0,
+      "douban_rating": 0,
+      "rating_scale": 0,
+      "comments": 0,
+      "source_url": 0,
+      "source_mode": 0,
+      "captured_at": 0,
+      "time_basis": 0,
+      "sha256": 0,
+      "comments.source_id": 0,
+      "comments.text": 0
+    },
+    "invalid_ratings": 0,
+    "invalid_years": 0,
+    "empty_genres": 0,
+    "no_directors": 0,
+    "no_comments": 0
+  },
+  "rejected_records": 0,
+  "rejected_movies": 0,
+  "rejected_comments": 0,
+  "duplicates_removed": [],
+  "modified_field_count": 10,
+  "modified_by_field": {
+    "year_or_date": 10
+  },
+  "changes": [
+    {
+      "row": 1,
+      "douban_id": "1291546",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 2,
+      "douban_id": "1291561",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 3,
+      "douban_id": "1292001",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 4,
+      "douban_id": "1292052",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 5,
+      "douban_id": "1292063",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 6,
+      "douban_id": "1292223",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 7,
+      "douban_id": "1292720",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 8,
+      "douban_id": "1295124",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 9,
+      "douban_id": "1295644",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    },
+    {
+      "row": 10,
+      "douban_id": "1889243",
+      "field": "year_or_date",
+      "reason": "转换为整数 release_year，多项明确日期取最早年份"
+    }
+  ],
+  "per_movie": [
+    {
+      "row": 1,
+      "douban_id": "1291546",
+      "title_status": "unsplit",
+      "summary_chars_before": 226,
+      "summary_chars_after": 226,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 3,
+      "comment_chars": {
+        "138723107": 45,
+        "24303417": 27,
+        "21969686": 23
+      },
+      "complete": true
+    },
+    {
+      "row": 2,
+      "douban_id": "1291561",
+      "title_status": "unsplit",
+      "summary_chars_before": 342,
+      "summary_chars_after": 342,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 3,
+      "comment_chars": {
+        "6219240": 9,
+        "82042845": 15,
+        "33217331": 50
+      },
+      "complete": true
+    },
+    {
+      "row": 3,
+      "douban_id": "1292001",
+      "title_status": "unsplit",
+      "summary_chars_before": 271,
+      "summary_chars_after": 271,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 2,
+      "comment_chars": {
+        "11033009": 33,
+        "11636999": 27,
+        "565268377": 348
+      },
+      "complete": true
+    },
+    {
+      "row": 4,
+      "douban_id": "1292052",
+      "title_status": "unsplit",
+      "summary_chars_before": 402,
+      "summary_chars_after": 402,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 2,
+      "comment_chars": {
+        "32514679": 28,
+        "477351": 160,
+        "233959689": 11
+      },
+      "complete": true
+    },
+    {
+      "row": 5,
+      "douban_id": "1292063",
+      "title_status": "unsplit",
+      "summary_chars_before": 316,
+      "summary_chars_after": 316,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 4,
+      "comment_chars": {
+        "261128694": 43,
+        "28431864": 22,
+        "26757809": 47
+      },
+      "complete": true
+    },
+    {
+      "row": 6,
+      "douban_id": "1292223",
+      "title_status": "unsplit",
+      "summary_chars_before": 302,
+      "summary_chars_after": 302,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 4,
+      "comment_chars": {
+        "10696113": 14,
+        "231364894": 70,
+        "2207220": 15
+      },
+      "complete": true
+    },
+    {
+      "row": 7,
+      "douban_id": "1292720",
+      "title_status": "unsplit",
+      "summary_chars_before": 256,
+      "summary_chars_after": 256,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 2,
+      "comment_chars": {
+        "53981583": 29,
+        "142006": 33,
+        "85100454": 7
+      },
+      "complete": true
+    },
+    {
+      "row": 8,
+      "douban_id": "1295124",
+      "title_status": "unsplit",
+      "summary_chars_before": 329,
+      "summary_chars_after": 329,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 3,
+      "comment_chars": {
+        "411929050": 10,
+        "5457611": 16,
+        "47105042": 32
+      },
+      "complete": true
+    },
+    {
+      "row": 9,
+      "douban_id": "1295644",
+      "title_status": "unsplit",
+      "summary_chars_before": 226,
+      "summary_chars_after": 226,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 3,
+      "comment_chars": {
+        "21969705": 33,
+        "18736491": 22,
+        "6557336": 18
+      },
+      "complete": true
+    },
+    {
+      "row": 10,
+      "douban_id": "1889243",
+      "title_status": "unsplit",
+      "summary_chars_before": 497,
+      "summary_chars_after": 497,
+      "summary_identical": true,
+      "director_count": 1,
+      "genre_count": 3,
+      "comment_chars": {
+        "860606104": 45,
+        "861991583": 143,
+        "860585347": 141
+      },
+      "complete": true
+    }
+  ],
+  "input_sha256": "6fcd5c7c3cc78b6edff8694b40ab3bb9f791f97927117e96b446da567ee9e8ad",
+  "movies_sha256": "5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373"
+}

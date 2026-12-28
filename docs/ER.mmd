@@ -1,0 +1,74 @@
+erDiagram
+    direction TB
+    directors {
+        int director_id PK
+    }
+    genres {
+        int genre_id PK
+    }
+    movies {
+        int movie_id PK
+    }
+    movie_directors {
+        int movie_id PK, FK
+        int director_id PK, FK
+    }
+    movie_genres {
+        int movie_id PK, FK
+        int genre_id PK, FK
+    }
+    movie_sources {
+        int movie_id PK, FK
+    }
+    movie_statuses {
+        int user_id PK, FK
+        int movie_id PK, FK
+    }
+    ratings {
+        int user_id PK, FK
+        int movie_id PK, FK
+    }
+    users {
+        int user_id PK
+    }
+    reviews {
+        int review_id PK
+        int movie_id FK
+        int user_id FK
+        int source_movie_id FK
+    }
+    review_likes {
+        int review_id PK, FK
+        int user_id PK, FK
+    }
+    movie_lists {
+        int list_id PK
+        int owner_id FK
+    }
+    movie_list_items {
+        int list_id PK, FK
+        int movie_id PK, FK
+    }
+    follows {
+        int follower_id PK, FK
+        int followed_id PK, FK
+    }
+    movies ||--o{ movie_directors : "作品"
+    directors ||--o{ movie_directors : "署名"
+    movies ||--o{ movie_genres : "归类"
+    genres ||--o{ movie_genres : "类型"
+    movies ||--o| movie_sources : "采集来源"
+    users ||--o{ movie_statuses : "标记者"
+    movies ||--o{ movie_statuses : "状态对象"
+    users ||--o{ ratings : "投票人"
+    movies ||--o{ ratings : "被评电影"
+    movies ||..o{ reviews : "评述"
+    users |o..o{ reviews : "本地作者"
+    movie_sources |o..o{ reviews : "外评依据"
+    reviews ||--o{ review_likes : "获赞"
+    users ||--o{ review_likes : "点赞者"
+    users ||..o{ movie_lists : "创建者"
+    movie_lists ||--o{ movie_list_items : "所属片单"
+    movies ||--o{ movie_list_items : "收录"
+    users ||--o{ follows : "关注者"
+    users ||--o{ follows : "被关注者"
