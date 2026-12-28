@@ -18,3 +18,5 @@ __pycache__/
 # 项目完成报告单独提交到水杉，报告专用截图留在本地
 /docs/项目完成报告*
 /docs/screenshots/report/
+# AI 使用日志保存在本地
+/docs/AI日志.md

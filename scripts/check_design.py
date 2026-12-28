@@ -132,6 +132,9 @@ def main():
     cat = live["catalog"]
     verify(old["catalog"]==cat and not live["changed_inputs"] and not live["case_deltas"],"prior run")
     for f,h in live["files05_before"].items():
+        # 旧验收记录含本地日志摘要，仓库副本不需要这份日志。
+        if f == "docs/AI日志.md" and not (ROOT / f).exists():
+            continue
         data = (ROOT / f).read_bytes()
         verify(data,f)
         if f not in ("docs/AI日志.md","docs/进度.md","docs/需求对照.md"):
