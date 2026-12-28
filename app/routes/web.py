@@ -1,5 +1,4 @@
 """中文网页。读请求复用服务层，写请求见 web_forms。"""
-from functools import lru_cache
 from pathlib import Path
 import re
 from urllib.parse import urlencode
@@ -20,28 +19,18 @@ from app.services import interactions, lists, movies, records, social
 
 APP = Path(__file__).resolve().parents[1]
 STATIC = APP / "static"
-OFFLINE = APP.parent / "data/raw/offline"
+POSTERS = STATIC / "posters"
 router = APIRouter(include_in_schema=False, default_response_class=HTMLResponse)
 router.include_router(forms)
 templates = Jinja2Templates(directory=str(APP / "templates"))
 
 
-@lru_cache(maxsize=128)
 def poster_file(douban_id):
-    """仅允许已保存页面主图的数字文件名，绝不挂载原始目录。"""
+    """只在随站点发布的海报目录中查找数字编号的 WebP。"""
     if not re.fullmatch(r"[0-9]{1,18}", str(douban_id)):
         return None
-    page = OFFLINE / f"{douban_id}.html"
-    if not page.is_file() or page.resolve().parent != OFFLINE.resolve():
-        return None
-    doc = page.read_text(encoding="utf8", errors="ignore")
-    match = re.search(r'<img\b(?=[^>]*\brel="v:image")[^>]*\bsrc="\./' +
-                      str(douban_id) + r'_files/(p[0-9]+\.webp)"', doc)
-    if match:
-        file = OFFLINE / f"{douban_id}_files" / match[1]
-        if file.is_file() and file.resolve().is_relative_to(OFFLINE.resolve()):
-            return file
-    return None
+    path = POSTERS / f"{douban_id}.webp"
+    return path if path.is_file() and path.resolve().parent == POSTERS.resolve() else None
 
 
 @router.get("/posters/{douban_id}")

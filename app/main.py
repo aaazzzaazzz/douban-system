@@ -1,5 +1,6 @@
 """FastAPI 应用入口。"""
 from contextlib import closing
+import mimetypes
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -39,6 +40,8 @@ def create_app(
     application.include_router(lists_router)
     application.include_router(social_router)
     application.include_router(web_router)
+    # 部分 Windows 环境未注册 WebP，静态服务会将其当作纯文本。
+    mimetypes.add_type("image/webp", ".webp")
     application.mount("/static", StaticFiles(directory=STATIC), name="static")
     application.add_middleware(
         SessionMiddleware,

@@ -68,7 +68,10 @@ def test_two_browser_users(web_lab):
             page.goto(lab.url+"/")
             assert page.locator(".film").count()==10
         loaded = a.locator(".film img").evaluate_all("imgs=>imgs.filter(i=>i.naturalWidth>0).length")
-        assert loaded == a.locator(".film img").count()
+        assert loaded == a.locator(".film").count()
+        sources = a.locator(".film img").evaluate_all("imgs=>imgs.map(i=>i.getAttribute('src'))")
+        assert len(set(sources)) == loaded
+        assert all(src.startswith("/static/posters/") and src.endswith(".webp") for src in sources)
         lab.report["covers"] = loaded
         snap(a,"01-home",f"游客浏览 10 部电影，{loaded} 张本地海报加载完成")
         a.set_viewport_size({"width":390,"height":844})
@@ -199,6 +202,23 @@ def test_two_browser_users(web_lab):
         lab.report["end_counts"] = counts
         assert failures == []
         browser.close()
+
+
+def test_packaged_posters(web_lab):
+    movies = web_lab.sql("SELECT movie_id, douban_id FROM movie_sources")
+    assert len(movies) == 10
+    with web_lab.client() as client:
+        home = client.get("/").text
+        for mid, did in movies:
+            src = f"/static/posters/{did}.webp"
+            assert f'src="{src}"' in home
+            assert f'src="{src}"' in client.get(f"/movies/{mid}").text
+            image = client.get(src)
+            assert image.status_code == 200 and image.headers["content-type"] == "image/webp"
+            assert image.content[:4] == b"RIFF" and image.content[8:12] == b"WEBP"
+            assert client.get(f"/posters/{did}").content == image.content
+        assert client.get("/posters/invalid").status_code == 404
+        assert client.get("/posters/999999999999999999").status_code == 404
 
 
 def test_form_access(web_lab):

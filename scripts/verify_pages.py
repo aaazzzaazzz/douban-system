@@ -33,11 +33,11 @@ def verify(client):
         detail = read(card["href"])
         assert len(detail.select(".review")) >= 3 and len(detail.select(".dist")) == 5
         assert "站内评分" in detail.select_one(".stats").get_text()
-        if card.img:
-            read(card.img["src"],image=True)
-            posters += 1
-        else:
-            assert card.select_one(".fallback")
+        poster = card.select_one("img.poster")
+        assert poster and detail.select_one(".intro img.poster"), card["href"]
+        assert poster["src"] == detail.select_one(".intro img.poster")["src"], card["href"]
+        read(poster["src"],image=True)
+        posters += 1
     assert len(read("/?q=星际&genre=科幻").select(".film")) == 1
     assert not read("/?q=星际&genre=爱情").select(".film")
     for path in ["/lists","/people","/ranking","/register","/login"]:

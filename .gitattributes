@@ -2,6 +2,7 @@
 * text=auto eol=lf
 /docs/*.json -text
 *.png binary
+*.webp binary
 *.docx binary
 *.pdf binary
 /data/clean/*.json text eol=lf
