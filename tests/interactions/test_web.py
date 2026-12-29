@@ -83,9 +83,16 @@ def test_two_browser_users(web_lab):
         displayed(a,"没有找到匹配的电影")
         click(a,"科幻")
         assert a.locator(".film").count()==1
+        a.get_by_label("片名", exact=True).fill("星际")
+        button(a,"搜索")
+        assert a.locator(".filters .selected").inner_text() == "科幻"
+        assert a.locator(".film .filmline strong").all_text_contents() == ["星际穿越"]
         a.locator(".film").click()
+        assert set(a.locator(".tags a").all_text_contents()) == {"剧情", "冒险", "科幻"}
+        assert a.locator(".intro .source strong").inner_text() == "9.4"
         assert a.locator(".review").count()==3 and a.locator(".dist").count()==5
-        displayed(a,"暂无评分")
+        assert "0 人评分" in a.locator(".stats").inner_text()
+        assert a.locator(".stats .score").inner_text() == "暂无评分"
         assert not a.locator("form[action^='/actions/like']").count()
         snap(a,"02-guest","英文检索叠加爱情 0 部、科幻 1 部，详情 3 条外评和 5 档")
         click(a,"高分榜")
@@ -113,7 +120,9 @@ def test_two_browser_users(web_lab):
         button(b,"保存短评")
         b.reload()
         displayed(b,"重看时")
-        displayed(b,"5.00")
+        assert b.locator(".stats .score").inner_text() == "5.00"
+        assert "1 人评分" in b.locator(".stats").inner_text()
+        assert b.locator(".intro .source strong").inner_text() == "9.4"
         assert b.get_by_role("button",name="看过").get_attribute("aria-pressed")=="true"
         assert b.locator(".dist").first.inner_text().endswith("1 人")
         snap(b,"03-detail","乙切换三态，3 改 5 星，空白短评拒绝，发表修改后刷新仍在")
@@ -128,14 +137,16 @@ def test_two_browser_users(web_lab):
         b.get_by_label("选择电影").select_option(str(lab.mid))
         button(b,"添加电影")
         displayed(b,"已在片单中")
-        b.get_by_label("选择电影").select_option(index=1)
+        b.get_by_label("选择电影").select_option(label="霸王别姬")
         b.get_by_label("推荐语",exact=True).fill("戏里戏外。")
         button(b,"添加电影")
-        b.locator("summary").first.click()
-        b.get_by_label("修改推荐语").first.fill("周末细看。")
-        b.get_by_role("button",name="保存推荐语").first.click()
+        second = b.locator("article").filter(has_text="霸王别姬")
+        second.locator("summary").click()
+        second.get_by_label("修改推荐语").fill("周末细看。")
+        second.get_by_role("button",name="保存推荐语").click()
         b.reload()
-        displayed(b,"周末细看。")
+        assert second.locator(".prose").inner_text() == "周末细看。"
+        assert b.locator("article").filter(has_text="星际穿越").locator(".prose").inner_text() == "留意手表的细节。"
         displayed(b,"2 部电影")
         snap(b,"04-list","片单 2 部，重复加入被拒绝，修改推荐语后刷新可见")
         click(b,"我的记录")
@@ -178,6 +189,12 @@ def test_two_browser_users(web_lab):
         snap(a,"08-empty","甲取关后动态为空")
         movie(b)
         button(b,"撤销评分")
+        assert b.locator(".stats .score").inner_text() == "暂无评分"
+        assert "0 人评分" in b.locator(".stats").inner_text()
+        assert b.locator(".intro .source strong").inner_text() == "9.4"
+        assert b.get_by_role("button",name="看过").get_attribute("aria-pressed")=="true"
+        review = b.locator(".review").filter(has_text="重看时，最打动我的还是父女之间的时间差。")
+        assert "有用 1" in review.inner_text()
         button(b,"清除状态")
         click(b,"编辑短评")
         button(b,"删除短评")

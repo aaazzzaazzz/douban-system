@@ -1,4 +1,4 @@
-"""只做本机 GET 请求，核对第 14 轮网页。适用于正式示例数据。"""
+"""只做本机 GET 请求，核对开发库或临时演示库中的示例网页。"""
 import argparse
 import json
 from pathlib import Path
@@ -28,9 +28,15 @@ def verify(client):
     home = read("/")
     cards = home.select(".film")
     assert len(cards) == 10 and len(home.select(".filters a")) == 16
+    matched, = read("/?q=星际&genre=科幻").select(".film")
+    assert matched["title"] == "星际穿越 Interstellar"
+    assert matched["href"] in {card["href"] for card in cards}
     posters = 0
     for card in cards:
         detail = read(card["href"])
+        if card["href"] == matched["href"]:
+            assert {tag.get_text(strip=True) for tag in detail.select(".tags a")} == {"剧情", "冒险", "科幻"}
+            assert detail.select_one(".intro .source strong").get_text(strip=True) == "9.4"
         assert len(detail.select(".review")) >= 3 and len(detail.select(".dist")) == 5
         assert "站内评分" in detail.select_one(".stats").get_text()
         poster = card.select_one("img.poster")
@@ -38,7 +44,6 @@ def verify(client):
         assert poster["src"] == detail.select_one(".intro img.poster")["src"], card["href"]
         read(poster["src"],image=True)
         posters += 1
-    assert len(read("/?q=星际&genre=科幻").select(".film")) == 1
     assert not read("/?q=星际&genre=爱情").select(".film")
     for path in ["/lists","/people","/ranking","/register","/login"]:
         assert read(path).select_one("main")
@@ -50,10 +55,11 @@ def verify(client):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8000, help="开发库用 8000，临时演示用 8010")
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
     start = perf_counter()
-    with httpx.Client(base_url="http://127.0.0.1:8000",trust_env=False,timeout=15) as client:
+    with httpx.Client(base_url=f"http://127.0.0.1:{args.port}",trust_env=False,timeout=15) as client:
         report = verify(client)
     report["seconds"] = round(perf_counter()-start,3)
     args.output.parent.mkdir(exist_ok=True,parents=True)
