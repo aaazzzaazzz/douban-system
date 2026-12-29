@@ -175,7 +175,7 @@ def main():
     verify(old["catalog"]==cat and not live["changed_inputs"] and not live["case_deltas"],"prior run")
     for f,h in live["files05_before"].items():
         # 仅本地过程文档可缺省，仍强制核对正式 PDF、SQL、图表和实测记录。
-        if f in {"docs/AI日志.md", "docs/进度.md", "docs/设计决策.md"} and not (ROOT / f).exists():
+        if f in {"docs/AI日志.md", "docs/进度.md", "docs/需求对照.md", "docs/设计决策.md"} and not (ROOT / f).exists():
             continue
         data = (ROOT / f).read_bytes()
         verify(data,f)

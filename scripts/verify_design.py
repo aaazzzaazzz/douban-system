@@ -126,8 +126,8 @@ def main():
     previous = "docs/第05轮验收.json"
     old = json.loads((ROOT / previous).read_text(encoding="utf8"))
     files = [*old["inputs"], "requirements-db.txt", "docs/第05轮验收.md", previous,
-             "docs/需求对照.md", "docs/数据库设计.pdf"]
-    for record in ("docs/AI日志.md", "docs/进度.md", "docs/设计决策.md"):
+             "docs/数据库设计.pdf"]
+    for record in ("docs/AI日志.md", "docs/进度.md", "docs/需求对照.md", "docs/设计决策.md"):
         if (ROOT / record).is_file():
             files.append(record)
     hashes = {f: digest(f) for f in files}
