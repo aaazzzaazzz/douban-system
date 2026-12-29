@@ -10,7 +10,7 @@
 | 爬虫及解析 | [详情页清单](scripts/urls.txt) · [HTTP 获取与缓存](scripts/douban_source.py) · [字段提取](scripts/collect.py) · [离线解析](scripts/offline.py) |
 | 清洗与导入 | [清洗](scripts/clean.py) · [事务导入及校验](scripts/import_data.py) · [离线复验](scripts/replay_sample.py) |
 | 数据库与样例 | [schema.sql](schema.sql) · [授权](sql/roles.sql) · [清洗后 JSON](data/clean/movies.json) · [质量报告](data/clean/quality_report.json) |
-| 项目完成报告对应材料 | [分轮任务与代码](docs/开发与验收.md) · [数据库设计](docs/数据库设计.pdf) · [40 个业务场景](docs/测试用例.pdf) · [五组复测结果](docs/复测汇总.json) |
+| 项目完成报告对应材料 | [需求对照](docs/需求对照.md) · [分轮任务与代码](docs/开发与验收.md) · [数据库设计](docs/数据库设计.pdf) · [40 个业务场景](docs/测试用例.pdf) · [五组复测结果](docs/复测汇总.json) |
 
 **版本 0.14.0** 提供 37 个业务 API 操作，另有 `GET /health`。报告第五章的 144 项是五组复测结果的合计。采集清洗、数据库检查和设计文档核对已计入 T12，新增的 4 项离线复验测试单独统计。各轮原始验收记录保留当时的测试数量。
 
