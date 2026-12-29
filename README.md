@@ -9,7 +9,7 @@
 | 数据库设计 | [数据库设计.pdf](docs/数据库设计.pdf)，含完整 ER 图、字段字典、约束与索引说明 |
 | 测试用例 | [测试用例.pdf](docs/测试用例.pdf)，含 40 个场景和蓝色主题实测截图 |
 | 开发记录 | [数据库实测数据](docs/第06轮实测.json) · [报告复测结果](#报告复测结果) |
-| 代码与数据 | [建表脚本](schema.sql) · [授权脚本](sql/roles.sql) · [清洗数据](data/clean/movies.json) · [导入程序](scripts/import_data.py) · [采集脚本](scripts/collect.py) · [清洗说明](docs/数据清洗说明.md) |
+| 代码与数据 | [建表脚本](schema.sql) · [授权脚本](sql/roles.sql) · [清洗数据](data/clean/movies.json) · [导入程序](scripts/import_data.py) · [采集脚本](scripts/collect.py) · [清洗脚本](scripts/clean.py) |
 
 项目完成报告及 AI 使用日志单独提交至水杉。学生提出 14 张候选表，比较方案并确认互动拆表、评分统计、外评权限等业务规则。AI 协助核对需求、评审方案，按确认的设计编写 SQL、采集与导入脚本、后端和网页，并执行测试和修复。具体分工见项目完成报告第四部分。
 
