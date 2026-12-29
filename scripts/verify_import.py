@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import time
+import xml.etree.ElementTree as ET
 from contextlib import closing
 from dataclasses import replace
 from datetime import datetime
@@ -75,7 +76,7 @@ STEPS = {
     "T11": ["在同一个只读快照内查询统计视图、榜单与原表",
             "独立核对逐片五档票数、均分、逐评点赞数及榜单顺序",
             "临时库始终检查首次导入零互动，正式库按所选模式验收"],
-    "T12": ["重新执行 145 项原有采集清洗测试", "重新执行 217 项 PostgreSQL 数据库检查",
+    "T12": ["执行采集清洗测试，单列缺少本地原件的跳过项", "重新执行 217 项 PostgreSQL 数据库检查",
             "执行第 06 轮文档一致性核对并核对三组均 0 失败"],
 }
 
@@ -1034,6 +1035,58 @@ def run_command(args, timeout=600):
     }
 
 
+def collection_results(junit, root=ROOT):
+    """从 JUnit 逐项核对。只允许缺少未随仓库分发的原件导致的跳过。"""
+    batch = root / "data/interim/offline/20261223T064131675797Z/movies.json"
+    offline = root / "data/raw/offline"
+    has_pages = any(p.is_file() and p.suffix.lower() in {".html", ".htm"}
+                    for p in offline.glob("*"))
+    snapshot_names = {
+        "test_real_title_year_and_source", "test_real_summary_and_encoding",
+        "test_real_comment_ids_and_full_text",
+    }
+    movie_ids = {m["douban_id"] for m in json.loads(
+        (root / "data/clean/movies.json").read_text(encoding="utf-8")
+    )}
+    expected = {f"{name}[{mid}]" for name in snapshot_names for mid in movie_ids}
+    base, snapshots, skipped = set(), set(), []
+    batch_count = 0
+    for case in ET.parse(junit).iter("testcase"):
+        module = case.get("classname").split(".")[-1]
+        name = case.get("name")
+        key = f"{module}::{name}"
+        require(case.find("failure") is None and case.find("error") is None, key)
+        skip = case.find("skipped")
+        reason = skip.get("message", "") if skip is not None else ""
+        if key == "test_clean::test_real_relationships_and_text":
+            batch_count += 1
+            if batch.is_file():
+                require(skip is None, key)
+            else:
+                require(reason == "本机无指定原批次", (key, reason))
+        elif module == "test_real_snapshot":
+            if has_pages:
+                require(skip is None and name not in snapshots, key)
+                snapshots.add(name)
+            else:
+                test = name.split("[")[0]
+                require(reason.startswith("got empty parameter set") and
+                        test in snapshot_names and test not in snapshots, (key, reason))
+                snapshots.add(test)
+                reason = "本机无离线详情页及其来源元数据"
+        else:
+            require(skip is None and key not in base, (key, reason))
+            base.add(key)
+        if skip is not None:
+            skipped.append({"test": key, "reason": reason})
+    require(len(base) == 114 and batch_count == 1, (len(base), batch_count))
+    wanted = expected if has_pages else snapshot_names
+    require(snapshots == wanted, {"missing": sorted(wanted - snapshots),
+                                  "extra": sorted(snapshots - wanted)})
+    return {"passed": len(base) + batch_count + len(snapshots) - len(skipped),
+            "failed": 0, "skipped": len(skipped), "skip_details": skipped}
+
+
 def t12(pg_bin):
     outcome = {"steps": {}}
     check = run_command([sys.executable, "-B", "-X", "utf8", "scripts/check_design.py"])
@@ -1060,18 +1113,16 @@ def t12(pg_bin):
         "tests/test_clean.py", "tests/test_collect.py", "tests/test_collection_021.py",
         "tests/test_offline_audit.py", "tests/test_real_snapshot.py",
     ]
-    pytest = run_command([
-        sys.executable, "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider",
-        "--tb=short", *old_tests,
-    ])
-    require(pytest["returncode"] == 0, pytest)
-    passed = re.search(r"(\d+) passed", pytest["stdout"])
-    failed = re.search(r"(\d+) failed", pytest["stdout"])
-    skipped = re.search(r"(\d+) skipped", pytest["stdout"])
-    require(passed is not None and int(passed.group(1)) == 145, pytest["stdout"])
-    require(failed is None and skipped is None, pytest["stdout"])
-    outcome["steps"]["previous_145_tests"] = {
-        "returncode": pytest["returncode"], "passed": 145, "failed": 0, "skipped": 0,
+    with tempfile.TemporaryDirectory(prefix="douban-t12-") as temp:
+        junit = Path(temp) / "collection.xml"
+        pytest = run_command([
+            sys.executable, "-B", "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider",
+            "--tb=short", f"--junitxml={junit}", *old_tests,
+        ])
+        require(pytest["returncode"] == 0, pytest)
+        results = collection_results(junit)
+    outcome["steps"]["collection_cleaning"] = {
+        "returncode": pytest["returncode"], **results,
         "seconds": pytest["seconds"], "summary": pytest["stdout"].strip().splitlines()[-1],
     }
     return outcome
@@ -1186,8 +1237,9 @@ def main(argv=None):
             started = time.perf_counter()
             actual = t12(bindir)
             add(out, "T12", "完整回归测试", "子进程",
-                "此前 145 项、217 项数据库检查、第 06 轮文档核对",
-                "三组全部通过且无失败/跳过/未执行", actual, started)
+                "采集清洗、217 项数据库检查、第 06 轮文档核对",
+                "三组均执行，仅允许缺少原始批次或网页时跳过相应测试", actual, started)
+            print("T12 collection_cleaning:", actual["steps"]["collection_cleaning"]["summary"])
         else:
             out["tests"].append({
                 "id": "T12", "name": "完整回归测试", "result": "NOT_EXECUTED",

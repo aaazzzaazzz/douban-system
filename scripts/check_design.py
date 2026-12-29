@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # 发布版不包含 Markdown 原稿。以已核对的文件摘要识别版本，不将其当作 PDF 文本解析。
 RELEASE_HASHES = {
-    "docs/数据库设计.pdf": "c1bd7c2360f7d606fa5a3aed88bb2cbd644da4f6d0e9c971d8a86e52a4edc843",
+    "docs/数据库设计.pdf": "fcd3dd3b52b18b177293620c5308d4098c6b58a41536f56fae800f6b6eb11e6f",
     "docs/ER.mmd": "42a3d6bf929182d3aad91a78c6f00b7b8f0552ca451d9f4ffe1f8cbcfc13530b",
     "docs/第06轮实测.json": "347072f76a6db088bacf6014b2d78a9e05d5eac506d49a8b4f9dc18d74341912",
 }
