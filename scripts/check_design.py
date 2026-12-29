@@ -168,14 +168,17 @@ def main():
                f"{name} 与已核对的版本不同，请重新核对设计和验收依据")
     graph, ddl = read("docs/ER.mmd"), read("schema.sql")
     manuscript = "docs/数据库设计.md"
-    link_sources = ["docs/第06轮核对.md"]
+    link_sources = ["README.md"]
+    if (ROOT / "docs/第06轮核对.md").is_file():
+        link_sources.append("docs/第06轮核对.md")
     old = json.loads(read("docs/第05轮验收.json"))
     live = json.loads(read("docs/第06轮实测.json"))
     cat = live["catalog"]
     verify(old["catalog"]==cat and not live["changed_inputs"] and not live["case_deltas"],"prior run")
     for f,h in live["files05_before"].items():
         # 仅本地过程文档可缺省，仍强制核对正式 PDF、SQL、图表和实测记录。
-        if f in {"docs/AI日志.md", "docs/进度.md", "docs/需求对照.md", "docs/设计决策.md"} and not (ROOT / f).exists():
+        if f in {"docs/AI日志.md", "docs/进度.md", "docs/需求对照.md", "docs/设计决策.md",
+                 "docs/第05轮验收.md"} and not (ROOT / f).exists():
             continue
         data = (ROOT / f).read_bytes()
         verify(data,f)
@@ -244,10 +247,13 @@ def main():
             verify(sum(tag in a.get("class","").split() for a in root.iter())==n,(f,tag))
     for f in link_sources:
         s = read(f)
-        verify(not re.search(r"[A-Za-z]:[\\/](?!/)|postgres(?:ql)?://|PGPASSWORD",s),f)
+        if f.startswith("docs/"):
+            verify(not re.search(r"[A-Za-z]:[\\/](?!/)|postgres(?:ql)?://|PGPASSWORD",s),f)
         for link in re.findall(r"\]\(([^)]+)\)",s):
-            p = (ROOT/"docs"/link).resolve()
-            verify(p.is_relative_to(ROOT) and p.is_file(),link)
+            if f == "README.md" and link.startswith(("https://", "http://", "#")):
+                continue
+            p = ((ROOT / f).parent / link.split("#", 1)[0]).resolve()
+            verify(p.is_relative_to(ROOT) and (p.is_dir() if link.endswith("/") else p.is_file()),link)
     print("PDF, DDL and ER digests, permissions, recorded cases, sources, links OK")
 
 

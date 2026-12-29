@@ -8,8 +8,8 @@
 | --- | --- |
 | 数据库设计 | [数据库设计.pdf](docs/数据库设计.pdf)，含完整 ER 图、字段字典、约束与索引说明 |
 | 测试用例 | [测试用例.pdf](docs/测试用例.pdf)，含 40 个场景和蓝色主题实测截图 |
-| 开发记录 | [数据库核对记录](docs/第06轮核对.md) · [报告复测结果](#报告复测结果) |
-| 代码与数据 | [建表脚本](schema.sql) · [授权脚本](sql/roles.sql) · [清洗数据](data/clean/movies.json) · [导入程序](scripts/import_data.py) · [采集说明](docs/采集说明.md) · [清洗说明](docs/数据清洗说明.md) |
+| 开发记录 | [数据库实测数据](docs/第06轮实测.json) · [报告复测结果](#报告复测结果) |
+| 代码与数据 | [建表脚本](schema.sql) · [授权脚本](sql/roles.sql) · [清洗数据](data/clean/movies.json) · [导入程序](scripts/import_data.py) · [采集脚本](scripts/collect.py) · [清洗说明](docs/数据清洗说明.md) |
 
 项目完成报告及 AI 使用日志单独提交至水杉。学生提出 14 张候选表，比较方案并确认互动拆表、评分统计、外评权限等业务规则。AI 协助核对需求、评审方案，按确认的设计编写 SQL、采集与导入脚本、后端和网页，并执行测试和修复。具体分工见项目完成报告第四部分。
 
@@ -48,14 +48,10 @@ T12 在上表只计一次。复测机保留原始网页和采集批次，T12 内
 
 - 老师任务书最高依据：《大作业二：豆瓣系统开发.pdf》7 页，原件不在仓库中。
 - [数据库设计](docs/数据库设计.pdf) · [测试用例](docs/测试用例.pdf)
-- [第 14 轮网页验收及截图](docs/第14轮验收.md) · [实测结果](docs/第14轮验收.json)
-- [第 13 轮社区互动验收](docs/第13轮验收.md) · [实测结果](docs/第13轮验收.json)
-- [第 12 轮片单验收](docs/第12轮验收.md) · [实测结果](docs/第12轮验收.json)
-- [第 11 轮评分统计与榜单验收](docs/第11轮验收.md) · [实测结果](docs/第11轮验收.json)
-- [第 10 轮互动验收](docs/第10轮验收.md) · [实测结果](docs/第10轮验收.json)
-- [第 09 轮电影检索验收](docs/第09轮验收.md) · [实测结果](docs/第09轮验收.json)
-- [第 08.1 轮修复与验收](docs/第08.1轮验收.md) · [回归证据](docs/第08.1轮验收.json)
-- [第 08 轮验收记录](docs/第08轮验收.md) · [第 08 轮实测 JSON](docs/第08轮验收.json)
+- [第 14 轮网页实测](docs/第14轮验收.json) · [当轮截图](docs/screenshots/round14/)
+- [第 13 轮社区互动](docs/第13轮验收.json) · [第 12 轮片单](docs/第12轮验收.json) · [第 11 轮统计与榜单](docs/第11轮验收.json)
+- [第 10 轮互动](docs/第10轮验收.json) · [第 09 轮电影检索](docs/第09轮验收.json)
+- [第 08.1 轮维护回归](docs/第08.1轮验收.json) · [第 08 轮认证](docs/第08轮验收.json)
 - [第 07 轮导入与回归实测记录](docs/第07轮验收.json)
 
 ## 1. 当前唯一正式数据源
@@ -74,7 +70,7 @@ T12 在上表只计一次。复测机保留原始网页和采集批次，T12 内
 5c3f312b55500f6c6d798e681687f1523e84d3b03d101e692867d9b99af1b373
 ```
 
-采集来自本机 Chrome 保存的公开详情页，经程序离线解析和清洗。在线采集曾收到指向安全验证的 HTTP 302 后停止；本批采集方式为 `offline`，时间依据为 `confirmed_file_mtime`。这一点在课程报告中必须如实说明。
+在线脚本遇到指向安全验证的 HTTP 302 后停止。首部电影验证后，经学生授权，AI 在 Chrome 中逐一保存其余 9 部电影的公开详情页。程序对 10 份网页离线解析并清洗。学生确认原文件修改时间即浏览器保存时间，故本批记录为 `offline` 和 `confirmed_file_mtime`。原始网页不随仓库分发。
 
 ## 2. 环境要求与依赖
 
@@ -168,7 +164,7 @@ python -B -X utf8 scripts/dev_db.py stop
 | 业务触发器 | 2 |
 | 行级安全策略 | 5 |
 
-[第 05 轮验收](docs/第05轮验收.md)、[第 05 轮 JSON](docs/第05轮验收.json) 和 [第 06 轮核对](docs/第06轮核对.md) 保留原始证据。第 07 轮通过重复导入验证幂等性，未清空数据。
+[第 05 轮数据库检查](docs/第05轮验收.json)和[第 06 轮实库核对](docs/第06轮实测.json)保留原始结果。AI 在修复[特殊数值测试](scripts/db_cases.py)时改用文本传参并在 PostgreSQL 中显式转换，分别验证 `NaN`、`Infinity` 和 `-Infinity`。第 07 轮通过重复导入验证幂等性，未清空数据。
 
 ## 5. 正式导入程序
 
@@ -340,7 +336,7 @@ python -B -X utf8 -m pytest -q -rs -p no:cacheprovider --tb=short tests/auth
 python -B -X utf8 scripts/verify_auth.py --pg-bin $bin --output data\interim\db08\auth-new.json
 ```
 
-`tests/auth` 每次新建一次性 PostgreSQL 集群，不使用 `new_douban_dev` 写入测试用户；`scripts/verify_auth.py` 运行认证套件并重新运行第 07 轮 T01–T12 回归。第 08 轮最终实际结果见 [第 08 轮验收](docs/第08轮验收.md) 和 [第 08 轮验收 JSON](docs/第08轮验收.json)。
+`tests/auth` 每次新建一次性 PostgreSQL 集群，不使用 `new_douban_dev` 写入测试用户；`scripts/verify_auth.py` 运行认证套件并重新运行第 07 轮 T01–T12 回归。第 08 轮最终实际结果见 [第 08 轮验收 JSON](docs/第08轮验收.json)。
 
 ## 7. 目录与职责
 
@@ -361,7 +357,6 @@ python -B -X utf8 scripts/verify_auth.py --pg-bin $bin --output data\interim\db0
 | [tests/auth/](tests/auth/) | 第 08 轮真实 PostgreSQL 认证、CSRF、记录和权限测试 |
 | [tests/](tests/) | 原有采集、清洗测试与数据库 smoke/catalog 夹具 |
 | [docs/第07轮验收.json](docs/第07轮验收.json) | 第 07 轮机器可读测试证据 |
-| [docs/第08轮验收.md](docs/第08轮验收.md) | 第 08 轮人工可读验收记录 |
 | [docs/第08轮验收.json](docs/第08轮验收.json) | 第 08 轮机器可读测试证据 |
 
 ## 8. 第 09 轮电影浏览与检索
@@ -486,7 +481,13 @@ python -B -X utf8 scripts/demo_interactions.py --pg-bin 'D:\PostgreSQL\14\bin'
 
 模板和样式位于 app/templates、app/static。浏览器只用普通 HTML/CSS 和表单，不依赖 Node、外部脚本或本地存储。业务记录由 PostgreSQL 提供。[海报目录](app/static/posters/)按豆瓣电影 ID 保存对应详情页的 WebP 主图，例如 `1292052.webp`。首页、榜单与详情页直接读取本地静态文件，缺图时显示片名。原始 HTML 和浏览器附属资源目录不随仓库发布。
 
-自动化浏览器复查需要本机 Chrome 和单独的 Playwright 测试依赖，见[第 14 轮实测步骤](docs/第14轮验收.md)。未安装 Playwright 时浏览器用例单独跳过，普通网页服务无需此依赖。
+[浏览器与表单测试](tests/interactions/test_web.py)使用一次性 PostgreSQL 集群。浏览器用例需要本机 Chrome 和 Playwright，缺少 Playwright 时单独跳过。普通网页服务无需此依赖。在已安装项目依赖的虚拟环境中运行以下命令，按实际安装位置调整 PostgreSQL 路径。
+
+```powershell
+python -m pip install "playwright==1.55.0"
+$env:DOUBAN_TEST_PG_BIN = 'D:\PostgreSQL\14\bin'
+python -B -X utf8 -m pytest -q -rs -p no:cacheprovider tests/interactions/test_web.py
+```
 
 ## 14. 当前边界与已知限制
 
