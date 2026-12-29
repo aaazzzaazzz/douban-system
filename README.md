@@ -1,6 +1,21 @@
 # 新豆瓣电影系统
 
-[配置与本地运行](#配置与本地运行) · [PostgreSQL 数据库设计](#postgresql-数据库设计)
+[数据采集与处理](#数据采集与处理) · [配置与本地运行](#配置与本地运行) · [采集与清洗复验](#采集与清洗复验) · [PostgreSQL 数据库设计](#postgresql-数据库设计)
+
+本项目用 FastAPI 和 PostgreSQL 实现电影检索、评论、评分和片单。网页由 Jinja2 渲染。**演示时无需访问豆瓣**，完成环境配置后，可直接执行第 6 步，从 10 份 HTML 片段现场解析电影和 30 条短评，清洗、建表、导入并启动网站。
+
+| 内容 | 入口 |
+| --- | --- |
+| 后端与前端 | [FastAPI](app/main.py) · [路由](app/routes/) · [网页模板](app/templates/) · [样式与海报](app/static/) |
+| 爬虫及解析 | [详情页清单](scripts/urls.txt) · [HTTP 获取与缓存](scripts/douban_source.py) · [字段提取](scripts/collect.py) · [离线解析](scripts/offline.py) |
+| 清洗与导入 | [清洗](scripts/clean.py) · [事务导入及校验](scripts/import_data.py) · [离线复验](scripts/replay_sample.py) |
+| 数据库与样例 | [schema.sql](schema.sql) · [授权](sql/roles.sql) · [清洗后 JSON](data/clean/movies.json) · [质量报告](data/clean/quality_report.json) |
+
+## 数据采集与处理
+
+项目提供在线试采和离线快照解析两种入口。在线试采遇到 HTTP 302 安全验证跳转后停止。**本批 10 部电影和 30 条短评全部来自浏览器保存的豆瓣公开详情页**，来源标记为 `offline`，采集时间取自经确认的原件保存时间。
+
+脚本使用 Python 和 BeautifulSoup 批量提取电影信息，每部电影按页面顺序保留前三条有效短评。数据经过去重、格式规范化和完整性校验后导入 PostgreSQL。豆瓣评分取自保存时的页面，站内评分由用户另行投票计算。
 
 ## 配置与本地运行
 
@@ -15,7 +30,7 @@ $pgBin = 'D:\PostgreSQL\14\bin'
 python --version
 & "$pgBin\initdb.exe" --version
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-db.txt -r requirements-web.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-db.txt -r requirements-web.txt -r requirements-collect.txt
 ```
 
 网页和接口由同一进程提供，无需安装 Node.js。仓库已包含[清洗后的电影数据](data/clean/movies.json)和[海报](app/static/posters/)，无需重新采集。
@@ -77,13 +92,68 @@ $env:DOUBAN_SESSION_SECRET = .\.venv\Scripts\python.exe -c "import secrets; prin
 .\.venv\Scripts\python.exe -B -X utf8 scripts/dev_db.py status
 ```
 
-### 6. 可选的临时演示
+### 6. 离线演示全流程
 
-在完成第 1 步的窗口中运行下列命令，脚本会自动建立临时 PostgreSQL 集群、建表、导入数据并启动[演示首页](http://127.0.0.1:8010/)。按 `Ctrl+C` 正常退出后，临时账号和互动记录随演示库一起清理。
+在完成第 1 步的窗口中执行以下命令。无需先建开发库。程序现场解析片段、清洗并比对结果，通过后建立临时 PostgreSQL 14 集群，执行建表和授权脚本，将**本次生成的 JSON** 导入临时库并启动网页。
 
 ```powershell
-.\.venv\Scripts\python.exe -B -X utf8 scripts/demo_interactions.py --pg-bin $pgBin
+.\.venv\Scripts\python.exe -B -X utf8 scripts/demo_interactions.py --pg-bin $pgBin --replay
 ```
+
+打开[演示首页](http://127.0.0.1:8010/)，搜索“星际”并选择“科幻”，应只看到《星际穿越》。点进详情可查看 3 条外部短评。[列表接口](http://127.0.0.1:8010/api/movies) 的 `total` 应为 10。按 `Ctrl+C` 正常退出后，临时库及互动记录会清理，复验文件保留在 `data/interim/replay/`。要保留账号和互动，请用第 2–4 步。
+
+去掉 `--replay` 可以跳过解析和清洗，直接从 `data/clean/` 启动临时演示。两种方式都不会读写开发库。
+
+## 采集与清洗复验
+
+### 只演示数据处理
+
+这一部分只需 Python 3.12 和 `requirements-collect.txt` 中的依赖，不依赖数据库。在项目根目录执行以下命令。
+
+```powershell
+python -m pip install -r requirements-collect.txt
+python -B -X utf8 -m scripts.replay_sample
+```
+
+已完成第 1 步时，直接用 `.\.venv\Scripts\python.exe` 执行第二条命令即可。
+
+1. [样例目录](data/sample/)只保留提取字段所需的 HTML 结构和文本，去掉了作者主页、头像、脚本及其他页面资源。[清单](data/sample/manifest.json)分别记录浏览器原件和片段的 SHA-256。复验校验片段，原件摘要沿用采集记录，完整网页仅在本机留存。
+2. 复验调用爬虫共用的详情页解析函数，提取片名、年份、导演、类型、简介、评分和短评。输出目录由终端打印，每次新建一个批次。批次根目录的 `movies.json` 是清洗前结果。
+3. 清洗脚本核对来源、评分和必填字段，按来源 ID 检查重复与冲突，并将年份转为整数。例如，`(1994)` 会转为 `1994`。本批转换 10 个年份，拒绝记录 0 条。
+4. 程序核对清洗前的输入摘要，并将批次内 `clean/` 下的电影 JSON、质量报告和[拒绝清单](data/clean/rejected_records.json)与仓库文件逐字节比较。任一不符即停止，不覆盖已有样例。
+
+### 如何复核采集清洗测试
+
+完成第 1 步后，在项目根目录运行下列命令。第一条执行项目完成报告中 T12 的采集清洗部分，第二条单独检查新增的离线复验功能。两条命令均无需启动 PostgreSQL。
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 -m pytest -q -rs tests/test_clean.py tests/test_collect.py tests/test_collection_021.py tests/test_offline_audit.py tests/test_real_snapshot.py
+.\.venv\Scripts\python.exe -B -X utf8 -m pytest -q -rs tests/test_replay_sample.py
+```
+
+| 测试环境 | 原采集清洗测试 | 新增离线复验测试 |
+| --- | --- | --- |
+| 从仓库全新下载，仅有随附片段 | 114 项通过，4 项跳过 | 4 项通过 |
+| 保有全部 10 份原始页面、来源记录及指定原始批次的开发环境 | 145 项通过 | 4 项通过 |
+
+有完整原件时，3 组网页测试各对 10 部电影执行一次，另有 1 项核对指定原始批次，共计 `114 + 3 × 10 + 1 = 145` 项。全新下载时缺少这些原件，pytest 将每组网页测试各记为 1 项跳过，加上原始批次检查共跳过 4 项。随附片段用于离线复验，不能代替完整原件。新增的 4 项测试单独统计，未计入报告中的历史结果。
+
+### 使用自备页面或试采
+
+有权使用的浏览器保存页可放入 `data/raw/offline/`，按条目 ID 命名为 UTF-8 HTML。已有同名来源 JSON 时直接运行第一条命令。首次处理且确认修改时间就是保存时间时，才加 `--confirm-mtime`。下列命令中将 `<批次目录>` 替换为终端打印的 `report.json` 所在目录，确认无失败且有完整记录后再清洗。
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 -m scripts.offline
+.\.venv\Scripts\python.exe -B -X utf8 -m scripts.clean --input "<批次目录>\movies.json" --output-dir "<批次目录>\clean"
+```
+
+如需测试在线入口，在允许采集的前提下，可单独运行以下命令。
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 -m scripts.collect --mode online --limit 1 --retries 0
+```
+
+在线模式优先读已有缓存。首次请求先检查 robots.txt，遇到验证页、拒绝访问或限流会停止。查看 `data/interim/online/` 对应批次的 `report.json` 和 `failures.json`，仅在产生完整 `movies.json` 后使用上述清洗命令。正式导入入口固定核验随仓库发布的离线批次及其摘要，新批次的试采和清洗不会自动替换或写入开发库。
 
 ---
 

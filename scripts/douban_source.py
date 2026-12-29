@@ -184,7 +184,7 @@ class Source:
             captured = now()
             soup = check_page(raw.decode("utf-8-sig"), movie_id)
             meta = dict(url=url, captured_at=captured, sha256=hashlib.sha256(raw).hexdigest(),
-                        fetched_url=self.requests[-1]["url"])
+                        fetched_url=self.requests[-1]["url"], time_basis="response_time")
             save(page, raw)
             save(sidecar, meta)
             return soup, meta, "online"
@@ -201,5 +201,6 @@ class Source:
         if (self.mode == "online" or "sha256" in meta) and meta.get("sha256") != digest:
             raise StopCollection("快照校验失败")
         soup = check_page(raw.decode("utf-8-sig"), movie_id)
-        return soup, dict(url=url, captured_at=stamp, sha256=digest), (
+        basis = meta.get("time_basis", "existing_sidecar")
+        return soup, dict(url=url, captured_at=stamp, sha256=digest, time_basis=basis), (
             "offline" if self.mode == "offline" else "cache")
